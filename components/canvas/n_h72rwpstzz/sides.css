@@ -1,0 +1,76 @@
+/* Full-width hairline: logo left, tagline right, both resting on one loading line that crosses the screen's exact middle, margin to margin.
+   The fire is the shared one, untouched. Self-contained. */
+.splash-horizon-take {
+  display: contents;
+  --side: clamp(20px, 4.5vw, 96px);
+  --size: clamp(18px, 2.2vw, 34px);
+  --top: calc(50% - var(--size) * 2.9);   /* two tagline lines (2.2) and .7 of clear space above the line */
+  --glide: cubic-bezier(.25, .6, .3, 1);
+  --run: 5.4s;
+}
+.splash-horizon-take .page-splash .splash-tagline { display: none; }
+
+.splash-horizon-take .page-splash.with-tagline .splash-brand {
+  position: absolute; left: var(--side); top: calc(var(--top) + var(--size) * .55); transform: translateY(-50%);   /* "OriginKit" shares the tagline's first line */
+  gap: .24em; white-space: nowrap;
+  font-size: var(--size); letter-spacing: -0.04em;
+}
+/* the mark's own empty edge is pulled out, so the flame itself starts on the margin, flush with the line */
+.splash-horizon-take .page-splash.with-tagline .splash-brand img {
+  width: 1.55em; height: 1.55em; margin-left: -.1em;
+  animation: splash-horizon-in 1.5s var(--glide) .1s both;
+}
+.splash-horizon-take .page-splash.with-tagline .splash-word { animation: splash-horizon-in 1.5s var(--glide) .2s both; }
+
+.splash-horizon__tagline {
+  position: fixed; right: var(--side); top: var(--top); z-index: 4; pointer-events: none;
+  margin: 0; text-align: left; color: #FFF;
+  font: 500 var(--size)/1.1 Inter, var(--font-ui), system-ui, sans-serif; letter-spacing: -0.03em;
+}
+.splash-horizon__line { display: block; white-space: nowrap; }
+.splash-horizon__word {
+  display: inline-block; will-change: opacity, transform, filter;
+  animation: splash-horizon-in 1.5s var(--glide) both;
+  animation-delay: calc(.35s + var(--i) * 70ms);   /* reads left to right, line one into line two */
+}
+@keyframes splash-horizon-in {
+  from { opacity: 0; transform: translateY(.2em); filter: blur(7px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* the horizon: a barely-there track that stays, and one bright fill that crosses it, fades out completely, then runs again,
+   so the loaded and unloaded parts always read apart. */
+.splash-horizon__loader {
+  position: fixed; left: var(--side); right: var(--side); top: calc(50% - .75px); height: 1.5px;
+  z-index: 4; pointer-events: none;
+  clip-path: inset(-6px 0);   /* cuts the fills at the margins, leaves the glint its height */
+}
+.splash-horizon__loader::before {
+  content: ""; position: absolute; inset: 0; background: rgb(237 237 237 / .12);
+}
+.splash-horizon__fill {
+  position: absolute; inset: 0; background: rgb(255 255 255 / .9);
+  will-change: transform, opacity;
+  animation: splash-horizon-fill var(--run) .6s infinite both;
+}
+.splash-horizon__fill::after {
+  content: ""; position: absolute; right: 0; top: 50%; width: 56px; height: 5px; transform: translateY(-50%);
+  background: radial-gradient(farthest-side at 100% 50%, rgb(255 255 255 / .9), transparent);
+}
+@keyframes splash-horizon-fill {
+  0%   { transform: translateX(-100%); opacity: 1; animation-timing-function: cubic-bezier(.4, .15, .5, .95); }
+  70%  { transform: none; opacity: 1; animation-timing-function: ease-in-out; }
+  90%, 100% { transform: none; opacity: 0; }
+}
+
+/* phones keep the two sides, at a size that leaves clear space between them */
+@media (max-width: 600px) {
+  .splash-horizon-take { --size: clamp(14px, 4.1vw, 18px); --run: 4.6s; }
+  .splash-horizon__fill::after { width: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash-horizon__word,
+  .splash-horizon__fill,
+  .splash-horizon-take .page-splash.with-tagline .splash-brand img,
+  .splash-horizon-take .page-splash.with-tagline .splash-word { animation: none; }
+}

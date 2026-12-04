@@ -1,0 +1,242 @@
+{
+  "version": 2,
+  "name": "Add this as anew",
+  "theme": {
+    "preset": "paper",
+    "fontSans": "Geist",
+    "fontDisplay": "Geist",
+    "colors": {
+      "background": "#fafaf9",
+      "foreground": "#18181b",
+      "muted": "#71717a",
+      "border": "#e4e4e7",
+      "accent": "#18181b",
+      "accentForeground": "#fafaf9",
+      "surface": "#f1f1ef",
+      "secondary": "#52525b"
+    },
+    "radius": 8
+  },
+  "brief": "",
+  "tagline": "AI website builder",
+  "settings": {
+    "title": "OriginKit — AI website builder",
+    "description": "The OriginKit builder app's screens: splash, log in, home, the draft editor, form data and settings, in a dark interface.",
+    "language": "en"
+  },
+  "pages": [
+    {
+      "id": "home",
+      "path": "/",
+      "title": "Home",
+      "sections": [
+        {
+          "id": "4ba041fa-5241-4db4-8600-5799fe03ff45",
+          "slug": "screen-splash",
+          "props": {},
+          "themeMatched": true
+        }
+      ],
+      "description": "OriginKit's splash opening, with switchers to compare three tagline layouts and animations, plus hairline and orbit spinner loaders."
+    },
+    {
+      "id": "8becf659-a985-4cd0-9f15-7314fbb26bfe",
+      "path": "/home-projects",
+      "title": "Home with projects",
+      "sections": [
+        {
+          "id": "77de429f-6d9d-47a6-ab22-ffc8fc6f60b4",
+          "slug": "screen-home-projects",
+          "props": {},
+          "themeMatched": true
+        }
+      ]
+    },
+    {
+      "id": "c28c9320-5906-49af-a4ee-c4e1a9ac25d4",
+      "path": "/splash",
+      "title": "Splash",
+      "sections": [
+        {
+          "id": "4513e018-c62b-4809-a2b5-e996aeb75cca",
+          "slug": "screen-splash",
+          "props": {},
+          "themeMatched": true
+        }
+      ]
+    },
+    {
+      "id": "ae2ce610-c106-4640-8a69-989a49a02aca",
+      "path": "/login",
+      "title": "Log in",
+      "sections": [
+        {
+          "id": "8c4ef9cb-de70-40dd-943e-9850a6075c0b",
+          "slug": "screen-login",
+          "props": {},
+          "themeMatched": true
+        }
+      ]
+    },
+    {
+      "id": "fdbfb50b-f930-46cb-9c29-ce39f9b43a77",
+      "path": "/login-split",
+      "title": "Log in split",
+      "sections": [
+        {
+          "id": "9184a16f-f5ff-49ea-adc4-33ee9641efc0",
+          "slug": "screen-login-split",
+          "props": {},
+          "themeMatched": true
+        }
+      ]
+    },
+    {
+      "id": "d8687b0d-5128-4fad-9446-3d39c73eedac",
+      "path": "/draft-new",
+      "title": "Draft blank",
+      "sections": [
+        {
+          "id": "b2e8aa75-d83b-46bb-9952-e7e3792a25b5",
+          "slug": "screen-draft-new",
+          "props": {},
+          "themeMatched": true
+        }
+      ]
+    },
+    {
+      "id": "0142e4a6-37c7-41a7-ba2e-13eeb0151605",
+      "path": "/draft",
+      "title": "Draft editor",
+      "sections": [
+        {
+          "id": "5e91c28e-30ab-4a35-934a-fc15b915c4ce",
+          "slug": "screen-draft",
+          "props": {},
+          "themeMatched": true
+        }
+      ]
+    },
+    {
+      "id": "611200f2-d8a3-4c6f-ae24-a705e3507cdf",
+      "path": "/draft-data",
+      "title": "Draft data",
+      "sections": [
+        {
+          "id": "02b1b384-b74a-4cc9-85dc-c788f01b994e",
+          "slug": "screen-draft-data",
+          "props": {},
+          "themeMatched": true
+        }
+      ]
+    },
+    {
+      "id": "4c846bb4-1334-44ef-bb4e-f300e6bcdca8",
+      "path": "/settings",
+      "title": "Settings usage",
+      "sections": [
+        {
+          "id": "8691ec04-100d-46e0-a759-a097ea7d8072",
+          "slug": "screen-settings",
+          "props": {},
+          "themeMatched": true
+        }
+      ]
+    },
+    {
+      "id": "f8f3c1cc-b5f1-47fe-8a1d-86ad64b3e1f1",
+      "path": "/settings-account",
+      "title": "Settings account",
+      "sections": [
+        {
+          "id": "a18a8790-83d6-4415-8c95-2a23c96bdea2",
+          "slug": "screen-settings-account",
+          "props": {},
+          "themeMatched": true
+        }
+      ]
+    },
+    {
+      "id": "42f75a2f-99c1-4b74-a782-e357c9dda7e2",
+      "path": "/draft-analytics",
+      "title": "Draft analytics",
+      "sections": [
+        {
+          "id": "1e58919f-1cbb-4414-a0c6-470e432b1bf7",
+          "slug": "screen-draft-analytics",
+          "props": {},
+          "themeMatched": true
+        }
+      ]
+    },
+    {
+      "id": "3680d310-a987-4b42-8e67-e355c153e25c",
+      "path": "/draft-canvas",
+      "title": "Draft canvas",
+      "sections": [
+        {
+          "id": "1452adb5-11d8-4b59-a0b5-157dc063d9c0",
+          "slug": "screen-draft-canvas",
+          "props": {},
+          "themeMatched": true
+        }
+      ]
+    },
+    {
+      "id": "999c1ad0-9821-45c1-8767-2edd91ecc45e",
+      "path": "/states",
+      "title": "States",
+      "sections": [
+        {
+          "id": "c2d91f56-591e-4f97-a0a1-100d2a6826b9",
+          "slug": "screen-states",
+          "props": {},
+          "themeMatched": true
+        }
+      ]
+    },
+    {
+      "id": "425c2adf-52fb-41e7-8858-4ff58b0000f8",
+      "path": "/home-new",
+      "title": "Home new user",
+      "sections": [
+        {
+          "id": "f280e6b4-9100-42a0-9296-0e4da291b07d",
+          "slug": "screen-home",
+          "props": {},
+          "themeMatched": true
+        }
+      ],
+      "description": "OriginKit's home screen for a new user: describe what you're launching, import from GitHub, upload a folder or start a blank draft."
+    },
+    {
+      "id": "add356ff-bc19-4a02-80be-fa9f95a4ae8e",
+      "path": "/default-loader",
+      "title": "Default loader",
+      "sections": [
+        {
+          "id": "9ea44dfb-41d4-46b9-b25e-41c0098682e4",
+          "slug": "screen-default-loader",
+          "props": {},
+          "themeMatched": true
+        }
+      ],
+      "description": "OriginKit's default loader: monochrome light shafts behind the logo and the tagline “If you can imagine it, you can build it.”"
+    },
+    {
+      "id": "30bd3db0-717b-4ea8-bc50-e71a78d1fa28",
+      "path": "/login-opening",
+      "title": "Log in with opening",
+      "sections": [
+        {
+          "id": "3c1766a3-391c-457c-9f9f-bb4cf056e992",
+          "slug": "idea-first",
+          "props": {},
+          "themeMatched": true,
+          "name": "Idea first"
+        }
+      ],
+      "description": "Log in to OriginKit: the opening animation plays, then you log in, describe your idea and start creating your website with AI."
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+/* Version history (VersionHistory.jsx). Tokens only. 300 wide, radius 16, bg-1 in a line-3 ring with the popup's shadow; a 40 header over a line-2 rule.
+   The list 312 tall at most, 8 in. Rows radius 10, 10 × 12 in, 12 from the dot to the words; title text-1 500 13.5/19.5, when · who text-3 12/16,
+   what it touched text-4. Colour only where it means something: amber Claude, green Published. */
+.vh { position: relative; width: 300px; box-sizing: border-box; padding: 1px; border-radius: var(--r-xl); background: var(--bg-1); color: var(--text-2); font: 13.5px/19.5px var(--font-ui); letter-spacing: -.15px; text-align: left;
+  box-shadow: inset 0 0 0 1px var(--border-3), 0 18px 48px rgb(0 0 0 / .55); }
+.vh button { font: inherit; letter-spacing: inherit; border: 0; background: none; color: inherit; cursor: pointer; }
+.vh :is(button, [tabindex]):focus-visible { outline: 1px solid var(--focus); outline-offset: -1px; }
+.vh svg.lucide { flex: none; stroke-width: 1.6; }
+
+.vh > header { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px 0 7px; box-shadow: inset 0 -1px 0 var(--border-2); transition: box-shadow .15s; }
+.vh > header b { color: var(--text-1); font-weight: 600; }
+.vh > header .n { margin-left: auto; color: var(--text-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+.vh.scrolled > header { position: relative; z-index: 2; box-shadow: inset 0 -1px 0 var(--border-3), 0 6px 12px -6px rgb(0 0 0 / .5); }   /* scrolled: the list goes on above */
+.vh-back { display: grid; place-items: center; width: 26px; height: 26px; border-radius: var(--r-md); color: var(--text-3) !important; transition: background-color .15s, color .15s; }
+.vh-back:hover { background: var(--bg-3) !important; color: var(--text-1) !important; } .vh-back svg.lucide { width: 15px; height: 15px; }
+
+/* the timeline: one line down each day, the day's label on it */
+.vh-list { max-height: 312px; overflow-y: auto; margin: 0; padding: 8px 8px 16px; scrollbar-width: thin; scrollbar-color: var(--border-3) transparent; }
+.vh-list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.vh-list li, .vh-list section { min-width: 0; }
+.vh-list section { position: relative; }
+.vh-list section::before { content: ''; position: absolute; left: 15px; top: 10px; bottom: 0; width: 1px; background: var(--border-2); }
+.vh-list section:last-child::before { bottom: 24px; }
+.vh-list h4 { position: relative; z-index: 1; margin: 4px 0 2px; padding: 0 12px; }
+.vh-list h4 span { display: inline-block; margin-left: -8px; padding: 2px 8px; border-radius: 4px; background: var(--bg-1); color: var(--text-3); font: 500 11px/16px var(--font-ui); }
+
+.vh-row { position: relative; display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; border-radius: var(--r-md); cursor: pointer; transition: background-color .15s; }
+.vh-row:hover { background: var(--bg-2); }
+.vh-row.sel, .vh-row.sel:hover { background: var(--bg-3); box-shadow: inset 0 0 0 1px var(--border-3); }   /* picked: raised as a card */
+.vh-words { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.vh-words > b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-1); font-weight: 500; }
+.vh-meta { display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--text-3); font: 12px/16px var(--font-ui); white-space: nowrap; }
+.vh-meta i { font-style: normal; color: var(--text-4); }
+.vh-did { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-4); font: 12px/16px var(--font-ui); }
+.vh-tags { display: flex; gap: 6px; margin-top: 6px; }
+.vh-curpill { display: inline-flex; align-items: center; gap: 5px; height: 18px; padding: 0 7px; border-radius: 4px; background: var(--bg-4); box-shadow: inset 0 0 0 1px var(--border-3); color: var(--text-1); font: 500 11px/16px var(--font-ui); }
+.vh-curpill::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--text-1); }
+.vh-pub { height: 18px; padding: 0 7px; border-radius: 4px; background: var(--success-bg); color: var(--success-fg); font: 500 11px/18px var(--font-ui); }
+
+/* the dots: by who; a 3px gap of the row's own colour keeps them off the line */
+.vh-dot { position: relative; z-index: 1; flex: none; width: 8px; height: 8px; margin: 6px 0 0 -.5px; border-radius: 50%; background: var(--bg-6); --gap: var(--bg-1); box-shadow: 0 0 0 3px var(--gap); }
+.vh-row:hover .vh-dot { --gap: var(--bg-2); } .vh-row.sel .vh-dot { --gap: var(--bg-3); }
+.vh-row.ai .vh-dot { background: var(--warning-fg); }
+.vh-row.cur:not(.sync) .vh-dot { background: var(--text-1); }
+.vh-row.sync .vh-dot { background: var(--gap); box-shadow: inset 0 0 0 1.5px var(--text-3), 0 0 0 3px var(--gap); }
+.vh-row.sync.cur .vh-dot { box-shadow: inset 0 0 0 1.5px var(--text-1), 0 0 0 3px var(--gap); }
+
+/* the picked version's actions: one joined 28px control on the card, a step up with a line; its outline drawn over the parts */
+.vh-bar { position: relative; display: flex; height: 28px; margin-top: 10px; border-radius: var(--r-md); background: var(--bg-4); overflow: hidden; }
+.vh-bar::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--border-4); pointer-events: none; }
+.vh-bar button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; color: var(--text-2) !important; font-size: 12px !important; font-weight: 500 !important; transition: background-color .15s, color .15s; }
+.vh-bar button + button { box-shadow: inset 1px 0 0 var(--border-4); }
+.vh-bar button:hover { background: var(--bg-5) !important; color: var(--text-1) !important; } .vh-bar button:active { background: var(--bg-6) !important; }
+.vh-bar button:focus-visible { outline: 0; box-shadow: inset 0 0 0 1px var(--focus); }
+.vh-bar svg.lucide { width: 13px; height: 13px; color: var(--text-3); transition: color .15s; } .vh-bar button:hover svg.lucide { color: var(--text-1); }
+
+/* Restore asks in the row */
+.vh-ask { display: grid; gap: 8px; margin-top: 10px; }
+.vh-ask p { margin: 0; color: var(--text-2); font: 12px/17.5px var(--font-ui); text-wrap: pretty; }
+.vh-ask div { display: flex; justify-content: flex-end; gap: 6px; }
+.vh-ask button { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: var(--r-md); font-size: 12px !important; font-weight: 500 !important; }
+.vh-quiet { color: var(--text-2) !important; } .vh-quiet:hover:not(:disabled) { background: var(--bg-5) !important; color: var(--text-1) !important; } .vh-quiet:disabled { color: var(--text-4) !important; cursor: default; }
+.vh-go { background: var(--action-bg) !important; color: var(--action-fg) !important; } .vh-go:hover { background: var(--action-bg-hover) !important; } .vh-go[aria-busy="true"] { cursor: progress; }
+.vh-spin { width: 13px !important; height: 13px !important; animation: vh-spin .8s linear infinite; }
+@keyframes vh-spin { to { transform: rotate(360deg); } }
+
+/* small changes, folded */
+.vh-stack > button { display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 10px 12px; border-radius: var(--r-md); transition: background-color .15s; }
+.vh-stack > button:hover { background: var(--bg-3); }
+.vh-stack .chev { position: relative; z-index: 1; width: 14px; height: 14px; margin: 3px -3px 0; border-radius: 50%; background: var(--bg-1); color: var(--text-3); transition: transform .15s cubic-bezier(.2, .8, .2, 1); }
+.vh-stack > button:hover .chev { background: var(--bg-3); } .vh-stack.open .chev { transform: rotate(90deg); }
+.vh-stack > button > span { display: grid; min-width: 0; }
+.vh-stack b { color: var(--text-2); font-weight: 400; } .vh-stack > button:hover b { color: var(--text-1); }
+.vh-stack > button em { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-3); font: 12px/17.5px var(--font-ui); font-style: normal; }
+.vh-stack > ul { margin-top: 2px; }
+
+/* more below: a fade to the popover's colour, "N older ⌄" on it */
+.vh-more { position: absolute; left: 1px; right: 1px; bottom: 1px; z-index: 2; display: flex; justify-content: center; align-items: flex-end; height: 64px; box-sizing: border-box; padding-bottom: 10px;
+  border-radius: 0 0 15px 15px; background: linear-gradient(rgb(30 30 31 / 0), var(--bg-1) 70%); pointer-events: none; animation: vh-fade .15s ease-out; }
+@keyframes vh-fade { from { opacity: 0; } }
+.vh-more button { pointer-events: auto; display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px 0 10px; border-radius: var(--r-pill); background: var(--bg-4) !important;
+  box-shadow: inset 0 0 0 1px var(--border-4), 0 4px 12px rgb(0 0 0 / .35); color: var(--text-2) !important; font: 500 12px/16px var(--font-ui) !important; transition: background-color .15s, color .15s; }
+.vh-more button:hover { background: var(--bg-5) !important; color: var(--text-1) !important; } .vh-more svg.lucide { width: 13px; height: 13px; }
+
+/* loading · empty */
+.vh-skel { display: flex; gap: 12px; padding: 10px 12px; } .vh-skel > i { width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: var(--bg-4); }
+.vh-skel span { flex: 1; display: grid; gap: 8px; } .vh-skel span i { height: 10px; border-radius: 4px; background: var(--bg-3); animation: vh-pulse 1.2s ease-in-out infinite alternate; } .vh-skel span i + i { width: 55%; }
+@keyframes vh-pulse { to { opacity: .5; } }
+.vh-none { margin: 0; padding: 20px 18px 22px; color: var(--text-3); text-align: center; text-wrap: balance; font-size: 13px; }
+
+/* after a restore: a toast at the bottom centre with Undo */
+.vh-toast { position: fixed; left: 50%; bottom: 48px; z-index: 1100; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 6px 0 14px; transform: translateX(-50%);
+  border-radius: var(--r-lg); background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--border-3), 0 12px 32px rgb(0 0 0 / .5); color: var(--text-1); font: 13.5px var(--font-ui); letter-spacing: -.15px; white-space: nowrap; animation: vh-toast-in .2s cubic-bezier(.2, .8, .2, 1); }
+@keyframes vh-toast-in { from { opacity: 0; transform: translate(-50%, 8px); } }
+.vh-toast svg.lucide { width: 15px; height: 15px; color: var(--success-fg); stroke-width: 1.8; }
+.vh-toast button { height: 28px; padding: 0 10px; border: 0; border-radius: var(--r-md); background: none; color: var(--text-2); font: 500 13px var(--font-ui); cursor: pointer; }
+.vh-toast button:hover { background: var(--bg-4); color: var(--text-1); } .vh-toast button:focus-visible { outline: 1px solid var(--focus); }
+
+@media (prefers-reduced-motion: reduce) { .vh *, .vh-toast { transition: none !important; animation: none !important; } .vh-spin { animation: vh-spin 2.4s linear infinite !important; } }
+
+/* Claude, when it's named as who made a version: its mark before the word (the owner's call, 3 Dec 2026: Claude's icon wherever it's needed) */
+.vh-by { display: inline-flex; align-items: center; gap: 4px; }
+.vh-by .vh-claude { width: 12px; height: 12px; flex: none; background: var(--brand-claude); -webkit-mask: url('/assets/brands/claude.svg') center / contain no-repeat; mask: url('/assets/brands/claude.svg') center / contain no-repeat; }   /* the mark in Claude's own orange */

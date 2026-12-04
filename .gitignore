@@ -1,0 +1,9 @@
+node_modules
+.next
+.turbo
+next-env.d.ts
+*.tsbuildinfo
+
+# OriginKit Builder: where this site is published
+.originkit/publish.json
+.originkit/

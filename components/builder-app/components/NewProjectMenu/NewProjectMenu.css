@@ -1,0 +1,39 @@
+/* "New" dropdown — Chat · From a folder · From a GitHub repository (tokens from /ds/tokens.css) */
+.split { position: relative; }
+.split .more[aria-expanded="true"] { background: var(--bg-5, #363638); }   /* pressed: clearly above the button fill */
+.split .more[aria-expanded="true"] svg.lucide { transform: rotate(180deg); }
+.split .more svg.lucide { transition: transform .15s; }
+.new-menu { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 30; padding: 6px;
+  background: var(--surface-overlay, #242426); border: 1px solid var(--border-3, #404041); border-radius: var(--r-xl, 12px);
+  box-shadow: 0 18px 40px rgb(0 0 0 / .45); animation: nm-in .14s ease-out; }
+.new-menu[hidden] { display: none; }
+@keyframes nm-in { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .new-menu { animation: none; } }
+.new-menu .nm-item { display: flex; align-items: center; gap: 12px; width: 100%; height: 36px; padding: 0 10px;
+  border-radius: var(--r-md, 6px); color: var(--text-2, #BDBDBD); font: 400 14px var(--font-ui, inherit); text-align: left; background: none; border: 0; cursor: pointer; }
+.new-menu .nm-item:hover, .new-menu .nm-item:focus-visible { background: var(--row-hover); color: var(--text-1, #EDEDED); outline: none; }
+.new-menu .nm-item svg { width: 16px; height: 16px; flex: none; color: var(--text-3, #8F8F8F); }
+.new-menu .nm-item:hover svg, .new-menu .nm-item:focus-visible svg { color: var(--text-1, #EDEDED); }
+.new-menu .nm-sep { height: 1px; margin: 6px 4px; background: var(--border-2); }   /* border-2: reads on the overlay grey without shouting */
+.new-menu .nm-label { padding: 4px 10px 6px; color: var(--text-3, #8F8F8F); font-size: 12px; }
+.new-menu .nm-repo { display: grid; gap: 8px; padding: 6px 4px 4px; }
+.new-menu .nm-repo[hidden] { display: none; }
+.new-menu .nm-repo input { height: 34px; padding: 0 10px; border-radius: var(--r-md, 6px); background: var(--bg-0, #19191B);
+  border: 1px solid var(--border-2, #333335); color: var(--text-1, #EDEDED); outline: none; font: 13px var(--font-ui, inherit); }
+.new-menu .nm-repo input:focus { border-color: var(--border-3, #474749); }
+.new-menu .nm-repo input[aria-invalid="true"] { border-color: var(--danger-border, rgb(240 113 107 / .28)); }
+.new-menu .nm-repo .nm-row { display: flex; gap: 6px; justify-content: flex-end; }
+.new-menu .nm-btn { height: 30px; padding: 0 12px; border-radius: var(--r-md, 6px); font: 500 13px var(--font-ui, inherit); cursor: pointer; border: 0; }
+.new-menu .nm-btn.ghost { background: none; color: var(--text-2, #BDBDBD); }
+.new-menu .nm-btn.ghost:hover { background: var(--row-hover); }
+.new-menu .nm-btn.primary { background: var(--btn-primary-bg, #2A2A2C); color: var(--btn-primary-fg, #F2F2F2); border: 1px solid var(--btn-primary-border, #333335); }
+.new-menu .nm-btn.primary:disabled { color: var(--btn-disabled-fg); cursor: not-allowed; }
+.new-menu .nm-status { padding: 6px 10px 2px; color: var(--success-fg, #5CC98A); font-size: 12px; }
+.new-menu .nm-status[hidden] { display: none; }
+/* let the menu escape the split button (it clips for its rounded corners) */
+.split { overflow: visible; }
+.split .main-act { border-radius: calc(var(--r-md) - 1px) 0 0 calc(var(--r-md) - 1px); }
+.split .more { border-radius: 0 calc(var(--r-md) - 1px) calc(var(--r-md) - 1px) 0; }
+
+/* rows never touch */
+.new-menu .nm-item + .nm-item { margin-top: 2px; }

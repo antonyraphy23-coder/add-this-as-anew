@@ -1,0 +1,32 @@
+/* The mark just above the screen's centre, the tagline under it, the orbit loader at the bottom, over the shared fire. Self-contained. */
+.splash-mono-take {
+  display: contents;
+  --mark: clamp(52px, 5.3vw, 90px);
+  --rest: 42%;   /* where the mark rests: a little above the middle, the tagline follows it */
+  --glide: cubic-bezier(.25, .6, .3, 1);
+}
+.splash-mono-take .page-splash :is(.splash-tagline, .splash-brand) { display: none; }   /* both are set below */
+
+.splash-mono__mark {
+  position: fixed; left: 50%; top: var(--rest); z-index: 4; width: var(--mark); height: var(--mark);
+  margin: calc(var(--mark) / -2) 0 0 calc(var(--mark) / -2); pointer-events: none;
+  animation: splash-mono-in 1.5s var(--glide) .9s both;
+}
+.splash-mono__tagline {
+  position: fixed; left: 0; right: 0; top: calc(var(--rest) + var(--mark) / 2 + 22px); z-index: 4; margin: 0; padding: 0 20px;
+  text-align: center; text-wrap: balance; pointer-events: none; color: #D6D6D6;
+  font: 500 clamp(17px, 1.7vw, 28px)/1.3 Inter, var(--font-ui), system-ui, sans-serif; letter-spacing: -0.02em;
+}
+.splash-mono__line { display: block; }
+.splash-mono__line:first-child { color: #8F8F8F; }   /* the first line is quieter, so "you can build it." stands out */
+.splash-mono__word { display: inline-block; animation: splash-mono-in 1.5s var(--glide) both; animation-delay: calc(1.3s + var(--i) * 70ms); }
+@keyframes splash-mono-in {
+  from { opacity: 0; transform: translateY(.2em); filter: blur(7px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* the loaders are the shared ones: the orbit waits for the mark and tagline, the hairline sits where the orbit does */
+.splash-mono-take .splash-lockup__orbit { animation-delay: 1.8s; }
+.splash-mono-take .splash-sides__loader { position: fixed; left: calc(50% - 80px); bottom: max(56px, 9vh); z-index: 4; width: 160px; margin: 0; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) { .splash-mono__mark, .splash-mono__word { animation: none; } }

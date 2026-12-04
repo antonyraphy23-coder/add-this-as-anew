@@ -1,0 +1,50 @@
+/* Ember sweep: logo top, tagline centre, loader bottom, all on one centre line.
+   The tagline is lit letter by letter by a band of the flame's colours, once, then stays pure white.
+   Scoped on its own class as well as the shared ones, so it wins whatever order the canvas styles load in. */
+.splash-ember-take { --edge: max(56px, 9vh); }
+
+.splash-ember-take.splash-caps-take.splash-emerge-take .page-splash.with-tagline .splash-brand {
+  position: absolute; top: var(--edge); left: 50%;
+  transform: translateX(calc(-50% - 1px)); /* the mark has a little empty space on its left: this centres what you see */
+  gap: 7px; font-size: 32px; white-space: nowrap;
+}
+.splash-ember-take.splash-emerge-take .page-splash .splash-brand img { width: 36px; height: 36px; }
+
+.splash-ember-take.splash-emerge-take .splash-emerge {
+  top: 50%; transform: translate(-50%, -50%);
+  font-family: Inter, var(--font-ui), system-ui, sans-serif; font-style: normal; font-weight: 500;
+  width: 10.0714em; flex-shrink: 0; gap: 0; /* 423px at 42px: two lines */
+  font-size: min(42px, 8.6vw); /* 42px, easing down on phones with the width in step */
+  line-height: 1.1; letter-spacing: -0.03em; /* -1.26px at 42px */
+  color: #FFF; text-align: center;
+}
+
+/* The sweep: each letter catches at the band's deep orange edge, burns through to yellow, and cools to white.
+   --i runs on from line one into line two, so one band crosses both. The last letter settles at about 2.5s,
+   before the loader says Ready. Only colour changes, so the letters never move. */
+.splash-ember-take .splash-ember__letter {
+  color: #FFF;
+  animation: splash-ember-sweep .95s linear both;
+  animation-delay: calc(.3s + var(--i) * 33ms);
+}
+@keyframes splash-ember-sweep {
+  0%   { color: rgb(240 68 14 / 0); }
+  18%  { color: #F0440E; }
+  42%  { color: #FF8A1F; }
+  68%  { color: #FFCF56; }
+  100% { color: #FFF; }
+}
+
+/* the loader finishes on "Ready" and stays, so the bottom of the composition never empties */
+.splash-ember-take.splash-emerge-take .splash-orbit-loader {
+  bottom: var(--edge);
+  animation: splash-orbit-in 1s cubic-bezier(.45, 0, .25, 1) .4s both;
+}
+
+@media (max-width: 480px) {
+  .splash-ember-take.splash-caps-take.splash-emerge-take .page-splash.with-tagline .splash-brand { font-size: 28px; gap: 6px; }
+  .splash-ember-take.splash-emerge-take .page-splash .splash-brand img { width: 32px; height: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash-ember-take .splash-ember__letter { animation: none; }
+}

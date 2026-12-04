@@ -1,0 +1,26 @@
+/* Smoother arrival for "Logo top, loader bottom": the words no longer pop up from half size. Each one drifts up a few
+   pixels out of a soft blur, on one long curve with no mid-way change of pace, and overlaps its neighbours so the
+   two lines read as a single slow breath. The logo moves on the same curve. */
+.splash-poles-take.is-smooth { --glide: cubic-bezier(.25, .6, .3, 1); }
+.splash-poles-take.is-smooth .splash-emerge__word {
+  will-change: opacity, transform, filter;
+  animation: splash-smooth-word 1.5s var(--glide) both;
+  animation-delay: calc(.25s + var(--d, 0) * 55ms);
+}
+.splash-poles-take.is-smooth .splash-emerge__line:nth-child(2) .splash-emerge__word { animation-delay: calc(.43s + var(--d, 0) * 55ms); }
+@keyframes splash-smooth-word {
+  from { opacity: 0; transform: translateY(.2em) scale(.97); filter: blur(7px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+.splash-poles-take.is-smooth .page-splash.with-tagline .splash-brand img,
+.splash-poles-take.is-smooth .page-splash.with-tagline .splash-word { animation: splash-smooth-logo 1.5s var(--glide) .1s both; }
+@keyframes splash-smooth-logo {
+  from { opacity: 0; transform: translateY(6px); filter: blur(5px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash-poles-take.is-smooth .splash-emerge__line .splash-emerge__word,
+  .splash-poles-take.is-smooth .splash-emerge__line:nth-child(2) .splash-emerge__word,
+  .splash-poles-take.is-smooth .page-splash.with-tagline .splash-brand img,
+  .splash-poles-take.is-smooth .page-splash.with-tagline .splash-word { animation: none; }
+}

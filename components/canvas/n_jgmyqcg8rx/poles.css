@@ -1,0 +1,49 @@
+/* Mask reveal: logo top, tagline on the exact middle, loader bottom, all on one centre line.
+   Each tagline line rises from behind a hidden edge, line one then line two, once on load. */
+.splash-maskrise-take { --edge: max(56px, 9vh); }
+
+.splash-maskrise-take.splash-caps-take.splash-emerge-take .page-splash.with-tagline .splash-brand {
+  position: absolute; top: var(--edge); left: 50%;
+  transform: translateX(calc(-50% - 1px)); /* the mark has a little empty space on its left: this centres what you see */
+  gap: 7px; font-size: 32px; white-space: nowrap;
+}
+.splash-maskrise-take.splash-emerge-take .page-splash .splash-brand img { width: 36px; height: 36px; }
+
+.splash-maskrise-take.splash-emerge-take .splash-emerge {
+  top: 50%; transform: translate(-50%, -50%);
+  font-family: Inter, var(--font-ui), system-ui, sans-serif; font-style: normal; font-weight: 500;
+  width: 10.0714em; flex-shrink: 0; gap: 0; /* 423px at 42px: two lines */
+  font-size: min(42px, 8.6vw); /* 42px, easing down on phones with the width in step */
+  line-height: 1.1; letter-spacing: -0.03em; /* -1.26px at 42px */
+  color: #FFF; text-align: center;
+}
+
+/* the hidden edge: it sits below the line box, so descenders and commas are never cut,
+   and being a clip-path it takes no space and leaves the 110% line height alone */
+.splash-maskrise-take .splash-maskrise__line {
+  display: block; white-space: nowrap;
+  clip-path: inset(-0.1em -0.2em -0.2em);
+}
+.splash-maskrise-take .splash-maskrise__text {
+  display: block;
+  animation: splash-maskrise-up 1.1s cubic-bezier(.16, 1, .3, 1) .3s both;
+}
+.splash-maskrise-take .splash-maskrise__line.is-second .splash-maskrise__text { animation-delay: .75s; }
+@keyframes splash-maskrise-up {
+  from { transform: translateY(1.4em); } /* line box + the room below it: fully behind the edge */
+  to   { transform: none; }
+}
+
+/* the loader finishes on "Ready" and stays, so the bottom of the composition never empties */
+.splash-maskrise-take.splash-emerge-take .splash-orbit-loader {
+  bottom: var(--edge);
+  animation: splash-orbit-in 1s cubic-bezier(.45, 0, .25, 1) .4s both;
+}
+
+@media (max-width: 480px) {
+  .splash-maskrise-take.splash-caps-take.splash-emerge-take .page-splash.with-tagline .splash-brand { font-size: 28px; gap: 6px; }
+  .splash-maskrise-take.splash-emerge-take .page-splash .splash-brand img { width: 32px; height: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash-maskrise-take .splash-maskrise__line .splash-maskrise__text { animation: none; transform: none; }
+}

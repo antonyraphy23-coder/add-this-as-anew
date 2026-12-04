@@ -1,0 +1,72 @@
+/* ── Emerge, pulse & shimmer ──
+   The logo is the loader. Until ~2.9s everything is held back: the flame mark breathes in grey,
+   the wordmark and tagline sit dimmed, and a sheen sweeps across "Starting up".
+   At 2.9s it all resolves together: colour in the mark, full brightness, "Ready". */
+
+/* the mark: grey, breathing (two slow breaths), then its colour comes in */
+.splash-caps-take.splash-emerge-take.splash-pulse-take .page-splash.with-tagline .splash-brand img {
+  animation:
+    splash-pulse-breathe 1.45s ease-in-out 0s 2,
+    splash-pulse-resolve .8s cubic-bezier(.16, 1, .3, 1) 2.9s forwards !important;
+}
+/* the wordmark and the tagline wait dimmed, then brighten with the mark */
+.splash-caps-take.splash-emerge-take.splash-pulse-take .page-splash.with-tagline .splash-word {
+  animation: splash-pulse-dim-in .8s cubic-bezier(.16, 1, .3, 1) .2s both,
+             splash-pulse-bright .8s cubic-bezier(.16, 1, .3, 1) 2.9s forwards !important;
+}
+.splash-pulse-take .splash-emerge {
+  animation: splash-pulse-bright .8s cubic-bezier(.16, 1, .3, 1) 2.9s both;
+  --dim: .5;
+}
+
+@keyframes splash-pulse-breathe {
+  0%, 100% { opacity: .3;  filter: grayscale(1); }
+  50%      { opacity: .65; filter: grayscale(1); }
+}
+@keyframes splash-pulse-resolve {
+  from { opacity: .3; filter: grayscale(1); }
+  to   { opacity: 1;  filter: grayscale(0); }
+}
+@keyframes splash-pulse-dim-in {
+  from { opacity: 0; transform: translateX(-6px); filter: blur(2px); }
+  to   { opacity: .5; transform: none; filter: blur(0); }
+}
+@keyframes splash-pulse-bright {
+  from { opacity: var(--dim, .5); }
+  to   { opacity: 1; }
+}
+
+/* the status: no ring now, only the label, with a sheen of light running across it while it loads */
+.splash-pulse-take .splash-shimmer {
+  position: relative; overflow: hidden;
+}
+.splash-pulse-take .splash-shimmer__base { color: rgb(237 237 237 / .5); }
+.splash-pulse-take .splash-shimmer__sweep {
+  position: absolute; top: 0; bottom: 0; left: -200%; width: 300%;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 38%, #000 50%, transparent 62%);
+          mask-image: linear-gradient(90deg, transparent 38%, #000 50%, transparent 62%);
+  animation: splash-shimmer-sweep 1.2s linear infinite;
+}
+/* the bright copy sits over the base text and moves the other way, so only the band travels */
+.splash-pulse-take .splash-shimmer__peak {
+  position: absolute; top: 0; left: 66.6667%; width: 33.3333%;
+  box-sizing: border-box; padding-left: 0.28em;
+  color: #fff; white-space: nowrap;
+  animation: splash-shimmer-hold 1.2s linear infinite;
+}
+@keyframes splash-shimmer-sweep { from { transform: translateX(0); } to { transform: translateX(66.6667%); } }
+@keyframes splash-shimmer-hold  { from { transform: translateX(0); } to { transform: translateX(-200%); } }
+
+@media (max-width: 480px) {
+  .splash-pulse-take .splash-shimmer__peak { padding-left: 0.24em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-caps-take.splash-emerge-take.splash-pulse-take .page-splash.with-tagline .splash-brand img,
+  .splash-caps-take.splash-emerge-take.splash-pulse-take .page-splash.with-tagline .splash-word { animation: none !important; }
+  .splash-pulse-take .splash-emerge,
+  .splash-pulse-take .splash-shimmer__sweep,
+  .splash-pulse-take .splash-shimmer__peak { animation: none; }
+  .splash-pulse-take .splash-shimmer__sweep { display: none; }
+}

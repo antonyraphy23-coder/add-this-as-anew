@@ -1,0 +1,147 @@
+/* Layers panel inside the draft workspace, left of the canvas (Figma / Framer style). Tokens only. */
+:is(.page-draft, .page-draft-new) .workspace.with-outline { grid-template-columns: 264px minmax(0, 1fr) 340px; }
+:is(.page-draft, .page-draft-new) .layers-panel { position: relative; display: grid; grid-template-rows: 48px minmax(0, 1fr); min-width: 0;
+  animation: ol-in .2s cubic-bezier(.16, 1, .3, 1); }
+@keyframes ol-in { from { opacity: 0; transform: translateX(-6px); } }
+@media (prefers-reduced-motion: reduce) { :is(.page-draft, .page-draft-new) .layers-panel { animation: none; } }
+:is(.page-draft, .page-draft-new) .ol-body { border-right: 1px solid var(--border-2); overflow-y: auto; padding: 6px 6px 16px; scrollbar-width: thin; font-size: var(--fs-sm); }
+
+/* header: title + search */
+:is(.page-draft, .page-draft-new) .ol-title { flex: 1; padding-left: 6px; font-weight: 500; font-size: var(--fs-sm); color: var(--text-1); }
+:is(.page-draft, .page-draft-new) .ol-head { position: relative; display: flex; align-items: center; gap: 6px; padding: 0 8px 0 10px; }
+/* line under the header: inset 10px from both panel edges, so it doesn't touch them */
+:is(.page-draft, .page-draft-new) .ol-head::before { content: ''; position: absolute; left: 10px; right: 10px; bottom: 0; height: 1px; border-radius: 1px; background: var(--border-3); }
+/* header divider: a short centred line instead of a full-height edge (below the header the edge runs full height) */
+:is(.page-draft, .page-draft-new) .ol-head::after { content: ''; position: absolute; right: -1px; top: 10px; bottom: 10px; width: 1px; border-radius: 1px; background: var(--border-2); }
+:is(.page-draft, .page-draft-new) .ol-head .icon-btn, :is(.page-draft, .page-draft-new) .ly-sec .icon-btn { width: 26px; height: 26px; }
+:is(.page-draft, .page-draft-new) .ol-head .icon-btn svg.lucide, :is(.page-draft, .page-draft-new) .ly-sec .icon-btn svg.lucide { width: 14px; height: 14px; }
+
+/* section labels (Pages, Layers) */
+:is(.page-draft, .page-draft-new) .ly-sec { display: flex; align-items: center; justify-content: space-between; height: 32px; padding: 0 2px 0 10px; margin-top: 6px;
+  font-size: var(--fs-xs); font-weight: 500; color: var(--text-3); }
+:is(.page-draft, .page-draft-new) .ly-sec em { font-style: normal; color: var(--text-4); margin-left: 4px; }
+:is(.page-draft, .page-draft-new) .ly-sec .icon-btn { color: var(--text-3); }   /* always visible (the only Add page / Add section buttons now) */
+:is(.page-draft, .page-draft-new) .ly-sec .icon-btn:hover { color: var(--text-1); }
+
+/* pages */
+:is(.page-draft, .page-draft-new) .ly-pages, :is(.page-draft, .page-draft-new) .ly-tree, :is(.page-draft, .page-draft-new) .ly-tree ul { list-style: none; margin: 0; padding: 0; }
+:is(.page-draft, .page-draft-new) .ly-pages { padding-bottom: 8px; border-bottom: 1px solid var(--border-3); }
+:is(.page-draft, .page-draft-new) .ly-page { display: flex; align-items: center; gap: 8px; width: 100%; height: 28px; padding: 0 10px; border: 0; border-radius: var(--r-md);
+  background: none; color: var(--text-2); font: inherit; text-align: left; cursor: pointer; }
+:is(.page-draft, .page-draft-new) .ly-page svg.lucide { width: 14px; height: 14px; color: var(--text-3); }
+:is(.page-draft, .page-draft-new) .ly-page:hover { background: var(--bg-4); color: var(--text-1); }
+:is(.page-draft, .page-draft-new) .ly-page.sel { color: var(--text-1); font-weight: 500; }
+:is(.page-draft, .page-draft-new) .ly-page.sel svg.lucide { color: var(--text-1); }
+
+/* layer rows: 28px, indent 14px per level, faint guide lines */
+:is(.page-draft, .page-draft-new) .ly-row { position: relative; display: flex; align-items: center; gap: 4px; height: 28px; padding: 0 4px 0 calc(4px + var(--depth) * 14px);
+  border-radius: var(--r-md); color: var(--text-2); cursor: default; user-select: none; }
+:is(.page-draft, .page-draft-new) .ly-row:hover { background: var(--bg-4); }
+:is(.page-draft, .page-draft-new) .ly-row.sel { background: var(--bg-5); color: var(--text-1); }
+:is(.page-draft, .page-draft-new) .ly-guide { position: absolute; top: 0; bottom: 0; left: calc(13px + var(--i) * 14px); width: 1px; background: var(--border-3); }
+:is(.page-draft, .page-draft-new) .ly-caret { width: 18px; height: 18px; flex: none; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-3); cursor: pointer; }
+:is(.page-draft, .page-draft-new) .ly-caret svg.lucide { width: 12px; height: 12px; transition: transform .12s; }
+:is(.page-draft, .page-draft-new) .ly-caret svg.lucide.open { transform: rotate(90deg); }
+:is(.page-draft, .page-draft-new) .ly-caret.none { visibility: hidden; }
+:is(.page-draft, .page-draft-new) .ly-icon { width: 14px; height: 14px; flex: none; color: var(--text-3); }
+:is(.page-draft, .page-draft-new) .ly-row.t-frame .ly-icon, :is(.page-draft, .page-draft-new) .ly-row.t-component .ly-icon { color: var(--text-2); }
+:is(.page-draft, .page-draft-new) .ly-row.t-frame > .ly-name { font-weight: 500; color: var(--text-1); }
+:is(.page-draft, .page-draft-new) .ly-name { flex: 1; min-width: 0; margin-left: 4px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+:is(.page-draft, .page-draft-new) .ly-row.off > .ly-name, :is(.page-draft, .page-draft-new) .ly-row.off > .ly-icon { color: var(--text-4); }
+
+/* hover actions: lock + eye (stay visible while switched on) */
+:is(.page-draft, .page-draft-new) .ly-acts { display: flex; gap: 0; }
+:is(.page-draft, .page-draft-new) .ly-acts button { width: 22px; height: 22px; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-3); cursor: pointer; visibility: hidden; }
+:is(.page-draft, .page-draft-new) .ly-acts button svg.lucide { width: 13px; height: 13px; }
+:is(.page-draft, .page-draft-new) .ly-acts button:hover { background: var(--bg-6); color: var(--text-1); }
+:is(.page-draft, .page-draft-new) .ly-row:hover .ly-acts button, :is(.page-draft, .page-draft-new) .ly-acts button.on, :is(.page-draft, .page-draft-new) .ly-acts button:focus-visible { visibility: visible; }
+
+:is(.page-draft, .page-draft-new) .ly-empty { padding: 8px 10px; color: var(--text-3); }
+
+
+/* Layers card: one frame line runs round the whole workspace (its top-left curve is the card's corner);
+   the Layers card fills the left column in the raised shade with its own right edge and a rounded top-right corner
+   (the canvas header shade shows behind that corner); the active tab uses the canvas header shade and sits on the frame line. */
+:is(.page-draft, .page-draft-new) .workspace.with-outline { border-radius: 14px;   /* frame line keeps border-2, same as the tab and its feet */
+  background: linear-gradient(90deg, transparent calc(264px - 14px), var(--surface-panel) 0) top / 100% 48px no-repeat; }
+:is(.page-draft, .page-draft-new) .workspace.with-outline { overflow: visible; }   /* let the card sit on the frame line */
+/* the workspace no longer clips, so the chat column rounds its own right corners (14px frame − 1px border) and leaves the frame curve visible */
+:is(.page-draft, .page-draft-new) .workspace.with-outline .chat { border-radius: 0 13px 13px 0; overflow: hidden; }
+/* card stacks above the active tab (its top line stays whole); the frame line beside it stays under the tab, so it
+   only shows from the tab's right foot onward. Full border of its own, laid exactly over the frame line (top, left, bottom), so every corner is one continuous line */
+:is(.page-draft, .page-draft-new) .workspace.with-outline .layers-panel { position: relative; z-index: 3; margin: -1px 0 -1px -1px; background: var(--bg-2);
+  border: 1px solid var(--border-3); border-radius: 14px 14px 0 14px; }
+:is(.page-draft, .page-draft-new) .workspace.with-outline .ol-head::after { display: none; }
+:is(.page-draft, .page-draft-new) .workspace.with-outline .ol-head::before { left: 14px; right: 14px; }
+:is(.page-draft, .page-draft-new) .workspace.with-outline .ol-body { border-right: 0; }
+:is(.page-draft, .page-draft-new) .workspace.with-outline .canvas-bar { background: var(--surface-panel); border-bottom-color: transparent; }
+:is(.page-draft, .page-draft-new) .workspace.with-outline .canvas { border-right-color: var(--border-1); }
+:is(.page-draft, .page-draft-new) .workspace.with-outline .chat-bar { border-bottom-color: transparent; }
+
+/* Add a page popover — the menu-over-content recipe (same as the Data page toolbar menus): dark --menu-bg sheet,
+   border-3 edge + deep shadow so it lifts off the bg-2 Layers card; recessed --field input; rows hover bg-3 · selected bg-4. */
+.ap { position: absolute; z-index: 60; width: 300px; display: flex; flex-direction: column; padding: 6px 6px 0;
+  background: var(--menu-bg); border: 1px solid var(--border-3); border-radius: var(--r-xl);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .35), 0 24px 60px rgb(0 0 0 / .65); font: var(--fs-sm)/1.4 var(--font-ui); color: var(--text-2);
+  animation: ap-in .14s ease-out; }
+@keyframes ap-in { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .ap { animation: none; } }
+.ap-hdr { display: flex; align-items: center; height: 36px; padding: 0 8px; color: var(--text-1); font-weight: 600; font-size: var(--fs-sm); }
+.ap-input { height: 40px; margin: 0 0 6px; padding: 0 10px; border-radius: var(--r-lg); background: var(--field-bg); border: 1px solid var(--field-border);
+  color: var(--text-1); font: inherit; outline: none; }
+.ap-input::placeholder { color: var(--field-placeholder); }
+.ap-input:hover { border-color: var(--field-border-hover); }
+.ap-input:focus { border-color: var(--field-border-focus); }
+.ap-list { margin: 0; padding: 0; list-style: none; }
+.ap-row { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 8px; border-radius: var(--r-lg); color: var(--text-1); cursor: pointer; }
+.ap-row:hover { background: var(--bg-3); }
+.ap-row.sel { background: var(--bg-4); }
+.ap-row svg.lucide { width: 15px; height: 15px; stroke-width: 1.6; color: var(--text-3); flex: none; }
+.ap-row-path { margin-left: auto; font: 12px ui-monospace, 'Geist Mono', Menlo, monospace; color: var(--text-4); }
+.ap-radio { width: 16px; height: 16px; margin-left: 8px; border-radius: 50%; border: 1.5px solid var(--border-4); flex: none; }
+.ap-row.sel .ap-radio { border-color: var(--action-bg); background: radial-gradient(circle, var(--action-bg) 0 4px, transparent 4.5px); }
+.ap-err { margin: 4px 8px 0; color: var(--danger-fg); font-size: var(--fs-xs); }
+.ap-foot { display: flex; align-items: center; gap: 10px; margin: 6px -6px 0; padding: 10px 12px; border-top: 1px solid var(--border-2); }
+.ap-addr { display: flex; align-items: center; flex: 1; min-width: 0; font: 12px ui-monospace, 'Geist Mono', Menlo, monospace; color: var(--text-4); white-space: nowrap; }
+.ap-addr-v { min-width: 0; overflow: hidden; text-overflow: ellipsis; }   /* the domain shortens first; the page part stays whole */
+.ap-slug { flex: none; max-width: 50%; color: var(--text-1); }
+.ap-slug.empty { color: var(--text-4); }
+.ap-edit { margin-left: 6px; padding: 2px 6px; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-3); font: var(--fs-xs) var(--font-ui); cursor: pointer; }
+.ap-edit:hover { background: var(--bg-3); color: var(--text-1); }
+.ap-addr.editing { height: 30px; padding: 0 3px 0 8px; border-radius: var(--r-md); background: var(--field-bg); border: 1px solid var(--field-border); color: var(--text-3); }
+.ap-addr.editing:focus-within { border-color: var(--field-border-focus); }
+.ap-addr-pre { flex: none; }
+.ap-slug-in { flex: 1; min-width: 0; height: 100%; padding: 0 2px; border: 0; background: none; color: var(--text-1); font: inherit; outline: none; }
+.ap-slug-in::placeholder { color: var(--text-4); }
+.ap-done { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-2); cursor: pointer; }
+.ap-done:hover { background: var(--bg-3); color: var(--text-1); }
+.ap-done svg.lucide { width: 14px; height: 14px; }
+.ap-add { flex: none; height: 30px; padding: 0 12px; border-radius: var(--r-md); background: var(--bg-3); border: 1px solid var(--border-4);
+  color: var(--text-1); font: 500 var(--fs-sm) var(--font-ui); cursor: pointer; }
+.ap-add:hover:not(:disabled) { background: var(--bg-4); }
+.ap-add:disabled { background: none; color: var(--btn-disabled-fg); border-color: var(--border-3); cursor: default; }
+.ap-row + .ap-row { margin-top: 2px; }
+
+/* rows never touch: 2px between page rows and layer rows; indent guides stretch over the gap so they stay continuous */
+:is(.page-draft, .page-draft-new) .ly-pages li + li { margin-top: 2px; }
+:is(.page-draft, .page-draft-new) .ly-tree li + li, :is(.page-draft, .page-draft-new) .ly-tree ul[role="group"] { margin-top: 2px; }
+:is(.page-draft, .page-draft-new) .ly-guide { top: -1px; bottom: -1px; }
+/* opened from the address bar: grows from its top centre */
+.ap.from-center { transform-origin: 50% 0; animation: ap-center .16s cubic-bezier(.16, 1, .3, 1); }
+@keyframes ap-center { from { opacity: 0; transform: translateY(-4px) scale(.97); } }
+@media (prefers-reduced-motion: reduce) { .ap.from-center { animation: none; } }
+
+
+/* page rows: DESIGN.md's tree row on the card. Rest text-2 (glyph a step quieter), hover bg-4, the open page bg-5 + text-1. Never a fade:
+   the other pages aren't disabled */
+:is(.page-draft, .page-draft-new) .ly-page:not(.sel) { opacity: 1; color: var(--text-2); }
+:is(.page-draft, .page-draft-new) .ly-page svg.lucide { color: var(--text-3); transition: color .15s; }
+:is(.page-draft, .page-draft-new) .ly-page:hover { background: var(--bg-4); color: var(--text-1); }
+:is(.page-draft, .page-draft-new) .ly-page:hover svg.lucide { color: var(--text-1); }
+:is(.page-draft, .page-draft-new) .ly-page.sel { background: var(--bg-5); color: var(--text-1); }
+:is(.page-draft, .page-draft-new) .ly-page.sel svg.lucide { color: var(--text-1); }
+:is(.page-draft, .page-draft-new) .ly-page { transition: background-color .15s, color .15s; }
+@media (prefers-reduced-motion: reduce) { :is(.page-draft, .page-draft-new) .ly-page, :is(.page-draft, .page-draft-new) .ly-page svg.lucide { transition: none; } }
+/* a little quieter than the open page (user, 2026-12-03): a dimmer grey, not opacity; hover brings it back */
+:is(.page-draft, .page-draft-new) .ly-page:not(.sel):not(:hover) { color: color-mix(in srgb, var(--text-2) 50%, var(--text-3)); }
+:is(.page-draft, .page-draft-new) .ly-page:not(.sel):not(:hover) svg.lucide { color: var(--text-4); }

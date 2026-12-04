@@ -1,0 +1,85 @@
+/* Version preview (VersionPreview.jsx). Tokens only. A centred window 1240 × 880 at most, 24 from the window's sides: bg-0, 8 in, 8 between its
+   parts, radius 18, a line-3 ring. Left 300, Version history as its panel (bg-2, radius 14); right the header (52, two lines), the picture
+   (radius 14 on bg-inset), the ask line (44). */
+.vp-scrim { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 24px; background: rgb(0 0 0 / .5); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); animation: vp-fade .15s ease-out; }
+@keyframes vp-fade { from { opacity: 0; } }
+.vp { display: flex; gap: 8px; width: min(1240px, 100%); height: min(880px, 100%); box-sizing: border-box; padding: 8px; border-radius: var(--r-2xl); background: var(--bg-0);
+  box-shadow: inset 0 0 0 1px var(--border-3), 0 30px 80px rgb(0 0 0 / .6); color: var(--text-2); font: 13.5px/19.5px var(--font-ui); letter-spacing: -.15px; animation: vp-in .2s cubic-bezier(.2, .8, .2, 1); }
+@keyframes vp-in { from { opacity: 0; transform: scale(.98); } }
+.vp button, .vp input { font: inherit; letter-spacing: inherit; color: inherit; border: 0; background: none; }
+.vp button { cursor: pointer; } .vp button:focus-visible, .vp [tabindex]:focus-visible { outline: 1px solid var(--focus); outline-offset: 2px; }
+.vp svg.lucide { flex: none; width: 14px; height: 14px; stroke-width: 1.6; }
+
+/* the versions panel: Version history on bg-2, filling the column */
+.vp-panel { display: flex; width: 300px; flex: none; min-height: 0; }
+.vp-panel .vh.panel { display: flex; flex-direction: column; width: 100%; min-height: 0; border-radius: 14px; background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--border-3); }
+.vp-panel .vh.panel > header { flex: none; height: 44px; padding: 0 16px; }
+.vp-panel .vh.panel .vh-list { flex: 1; max-height: none; min-height: 0; }
+.vp-panel .vh-list h4 span, .vp-panel .vh-stack .chev { background: var(--bg-2); }
+.vp-panel .vh-dot { --gap: var(--bg-2); } .vp-panel .vh-row:hover { background: var(--bg-3); } .vp-panel .vh-row:hover .vh-dot { --gap: var(--bg-3); }
+.vp-panel .vh-row.sel, .vp-panel .vh-row.sel:hover { background: var(--bg-4); box-shadow: inset 0 0 0 1px var(--border-4); } .vp-panel .vh-row.sel .vh-dot { --gap: var(--bg-4); }
+.vp-panel .vh-more { border-radius: 0 0 13px 13px; background: linear-gradient(rgb(36 36 38 / 0), var(--bg-2) 70%); }
+
+.vp-mid { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+/* header: the version's dot, its title over when · who · what changed; the switch and Restore; ✕ */
+.vp-head { display: flex; align-items: center; gap: 10px; height: 52px; flex: none; padding: 0 4px 0 12px; }
+.vp-head > div:first-of-type { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; }
+.vp-head > div:first-of-type > b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-1); font-weight: 500; line-height: 19.5px; }
+.vp-head > div:first-of-type > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-3); font-size: 12px; line-height: 16px; }
+.vp-hdot { flex: none; align-self: flex-start; width: 8px; height: 8px; margin: 12px 2px 0; border-radius: 50%; background: var(--bg-6); }
+.vp-hdot.ai { background: var(--warning-fg); } .vp-hdot.cur:not(.sync) { background: var(--text-1); }
+.vp-hdot.sync { background: transparent; box-shadow: inset 0 0 0 1.5px var(--text-3); } .vp-hdot.cur.sync { box-shadow: inset 0 0 0 1.5px var(--text-1); }
+.vp-head-r { display: flex; align-items: center; gap: 6px; }
+.vp-x { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-md); color: var(--text-3) !important; } .vp-x:hover { background: var(--bg-3) !important; color: var(--text-1) !important; }
+.vp-x svg.lucide { width: 16px; height: 16px; }
+/* the switch: DESIGN.md's inset segmented, segments concentric with the 12 track */
+.vp-seg { display: flex; gap: 3px; height: 32px; box-sizing: border-box; padding: 3px; border-radius: var(--r-lg); background: var(--bg-inset); box-shadow: inset 0 0 0 1px var(--border-3); }
+.vp-seg button { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: calc(var(--r-lg) - 3px); color: var(--text-3) !important; font-size: 12.5px !important; font-weight: 500 !important; transition: background-color .15s, color .15s; }
+.vp-seg button:hover:not(:disabled) { color: var(--text-1) !important; }
+.vp-seg button[aria-pressed="true"] { background: var(--bg-5) !important; box-shadow: inset 0 0 0 1px var(--border-4); color: var(--text-1) !important; }
+.vp-seg button:disabled { color: var(--text-4) !important; cursor: default; } .vp-seg svg.lucide { width: 13px; height: 13px; }
+
+.vp-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 32px; padding: 0 12px 0 10px; border-radius: var(--r-md); background: var(--action-bg) !important; color: var(--action-fg) !important; font-weight: 500 !important; white-space: nowrap; }
+.vp-primary:hover { background: var(--action-bg-hover) !important; } .vp-primary.sm { height: 28px; padding: 0 10px; font-size: 12px !important; } .vp-primary[aria-busy="true"] { cursor: progress; }
+.vp-sec { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px 0 10px; border-radius: var(--r-md); background: var(--bg-3) !important; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); color: var(--text-1) !important; font-weight: 500 !important; white-space: nowrap; }
+.vp-sec:hover { background: var(--bg-4) !important; }
+.vp-quiet { height: 28px; padding: 0 10px; border-radius: var(--r-md); color: var(--text-2) !important; font-size: 12px !important; font-weight: 500 !important; }
+.vp-quiet:hover:not(:disabled) { background: var(--bg-4) !important; color: var(--text-1) !important; } .vp-quiet:disabled { color: var(--text-4) !important; cursor: default; }
+.vp-spin { width: 13px !important; height: 13px !important; animation: vp-spin .8s linear infinite; } @keyframes vp-spin { to { transform: rotate(360deg); } }
+
+/* Restore asks what to bring back, in a card under the button: radios (1.5 ring, white with its dot when on) */
+.vp-restore { position: relative; }
+.vp-confirm { position: absolute; right: 0; top: calc(100% + 8px); z-index: 4; display: grid; gap: 8px; width: 300px; padding: 14px; border-radius: var(--r-xl); background: var(--bg-2);
+  box-shadow: inset 0 0 0 1px var(--border-3), 0 16px 40px rgb(0 0 0 / .5); animation: vp-fade .12s ease-out; }
+.vp-confirm > b { color: var(--text-1); font-weight: 500; }
+.vp-opts { display: grid; gap: 2px; margin: 2px -6px 0; }
+.vp-opts button { display: flex; align-items: flex-start; gap: 10px; width: 100%; padding: 8px 6px; border-radius: var(--r-md); text-align: left; transition: background-color .15s; }
+.vp-opts button:hover { background: var(--bg-3) !important; } .vp-opts button.on { background: var(--bg-4) !important; }
+.vp-opts i { flex: none; width: 14px; height: 14px; margin-top: 2px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--border-4); }
+.vp-opts button.on i { border-color: var(--action-bg); background: radial-gradient(circle, var(--action-bg) 0 3px, transparent 3.5px); }
+.vp-opts span { display: grid; min-width: 0; } .vp-opts b { color: var(--text-1); font-weight: 500; font-size: 13px; line-height: 18px; } .vp-opts em { color: var(--text-3); font: 12px/16px var(--font-ui); font-style: normal; }
+.vp-confirm .note { color: var(--text-4); font-size: 12px; line-height: 16px; text-wrap: pretty; }
+.vp-confirm .row { display: flex; justify-content: flex-end; gap: 6px; margin-top: 4px; }
+
+/* the picture; Changes cuts this version against the current one at the handle */
+.vp-pic { position: relative; flex: 1; min-height: 0; border-radius: 14px; background: var(--bg-inset); box-shadow: inset 0 0 0 1px var(--border-1); overflow: hidden; }
+.vp-pic > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vp-compare { cursor: ew-resize; touch-action: none; }
+.vp-compare img.now { clip-path: inset(0 0 0 var(--cut)); }
+.vp-compare .lab { position: absolute; top: 12px; height: 24px; padding: 0 8px; border-radius: var(--r-sm); background: rgb(19 19 20 / .7); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--text-1); font: 500 12px/24px var(--font-ui); }
+.vp-compare .lab.l { left: 12px; } .vp-compare .lab.r { right: 12px; }
+.vp-compare::after { content: ''; position: absolute; top: 0; bottom: 0; left: var(--cut); width: 2px; margin-left: -1px; background: var(--text-1); pointer-events: none; }
+.vp-compare .handle { position: absolute; z-index: 1; top: 50%; left: var(--cut); display: grid; place-items: center; width: 32px; height: 32px; margin: -16px 0 0 -16px; border-radius: 50%; background: var(--text-1); color: var(--bg-0); box-shadow: 0 4px 14px rgb(0 0 0 / .4); }
+.vp-compare .handle svg.lucide { width: 16px; height: 16px; }
+
+/* the ask line: 44, one row */
+.vp-ask { display: flex; align-items: center; gap: 8px; height: 44px; flex: none; box-sizing: border-box; padding: 0 6px 0 12px; border-radius: var(--r-lg); background: var(--bg-1); border: 1px solid var(--border-2); }
+.vp-ask:focus-within { border-color: var(--border-4); }
+.vp-ask input { flex: 1; min-width: 0; outline: 0; } .vp-ask input::placeholder { color: var(--text-3); }
+.vp-tag { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px 0 6px; border-radius: var(--r-sm); background: var(--bg-4) !important; color: var(--text-1) !important; font-size: 12px !important; white-space: nowrap; }
+.vp-tag svg.lucide { width: 12px; height: 12px; color: var(--text-3); }
+.vp-send { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--action-bg) !important; color: var(--action-fg) !important; }
+.vp-send:disabled { background: var(--bg-3) !important; color: var(--text-4) !important; cursor: default; } .vp-send svg.lucide { width: 16px; height: 16px; }
+
+@media (max-width: 900px) { .vp-panel { display: none; } }
+@media (prefers-reduced-motion: reduce) { .vp-scrim, .vp, .vp-confirm { animation: none; } .vp * { transition: none !important; } .vp-spin { animation-duration: 2.4s; } }

@@ -1,0 +1,391 @@
+/* Draft editor — ported from draft/style.css. Shared by /draft and /draft/new.
+   The page root (.page-draft / .page-draft-new) stands in for <body>. Rules are scoped with :where() so they
+   keep the reference specificity without leaking into the homes. */
+.page-draft, .page-draft-new {
+  height: 100%;
+  background: var(--bg-0); color: var(--text-2); font: var(--fs-md)/1.45 var(--font-ui); -webkit-font-smoothing: antialiased;
+  display: grid; grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: 44px minmax(0, 1fr) 28px; overflow: hidden;
+}
+:where(.page-draft, .page-draft-new) :is(button, input, textarea) { font: inherit; color: inherit; background: none; border: 0; }
+:where(.page-draft, .page-draft-new) button { cursor: pointer; }
+:where(.page-draft, .page-draft-new) a { color: inherit; text-decoration: none; }
+:where(.page-draft, .page-draft-new) svg.lucide { width: 16px; height: 16px; stroke-width: 1.6; flex: none; }
+
+/* Shared controls */
+:where(.page-draft, .page-draft-new) .btn { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: var(--r-md);
+  color: var(--text-1); font-size: var(--fs-sm); white-space: nowrap; transition: background .15s, border-color .15s; }
+:where(.page-draft, .page-draft-new) .btn.btn-outline { border: 1px solid var(--border-2); background: var(--bg-1); }
+:where(.page-draft, .page-draft-new) .btn.btn-outline:hover { background: var(--bg-3); border-color: var(--border-3); }   /* not "outline": that name is a Tailwind utility (draws a ring) */
+:where(.page-draft, .page-draft-new) .btn.ghost { color: var(--text-2); }
+:where(.page-draft, .page-draft-new) .btn.ghost:hover { background: var(--bg-2); color: var(--text-1); }
+:where(.page-draft, .page-draft-new) .btn.primary { background: var(--action-bg); color: var(--action-fg); border: 1px solid var(--action-bg); font-weight: 500; }   /* Publish: main action, white fill */
+:where(.page-draft, .page-draft-new) .btn.primary:hover { background: var(--action-bg-hover); }
+:where(.page-draft, .page-draft-new) .icon-btn { width: 32px; height: 32px; display: grid; place-items: center; border-radius: var(--r-md); color: var(--text-3); }
+:where(.page-draft, .page-draft-new) .icon-btn:hover { background: var(--bg-2); color: var(--text-1); }
+:where(.page-draft, .page-draft-new) .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--success-fg); flex: none; }
+:where(.page-draft, .page-draft-new) .dot.muted { background: var(--text-4); }
+:where(.page-draft, .page-draft-new) .av { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
+
+/* Left rail */
+:where(.page-draft, .page-draft-new) .rail { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 0 10px; }
+:where(.page-draft, .page-draft-new) .rail .logo { width: 26px; height: 26px; margin-bottom: 6px; }   /* divider below it carries the rest of the gap */
+:where(.page-draft, .page-draft-new) .rail .icon-btn { width: 36px; height: 36px; }
+:where(.page-draft, .page-draft-new) .rail .icon-btn svg.lucide { width: 18px; height: 18px; }
+:where(.page-draft, .page-draft-new) .rail .icon-btn.on { background: var(--bg-3); color: var(--text-1); }
+/* rail states: rest (text-3) · hover (bg-2, text-1) · open/active (bg-3 + hairline) · pressed (one step darker) · keyboard focus ring */
+:where(.page-draft, .page-draft-new) .rail .icon-btn { transition: background-color .12s, color .12s; }
+:where(.page-draft, .page-draft-new) .rail .icon-btn.on { box-shadow: inset 0 0 0 1px var(--border-2); }
+:where(.page-draft, .page-draft-new) .rail .icon-btn:active { background: var(--bg-1); color: var(--text-1); }
+:where(.page-draft, .page-draft-new) .rail .icon-btn.on:active { background: var(--bg-2); }
+:where(.page-draft, .page-draft-new) .rail .icon-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+/* divider between the tools and Settings at the foot of the rail */
+:where(.page-draft, .page-draft-new) .rail .rail-sep { width: 24px; height: 0; margin: 4px 0; border: 0; border-top: 1px solid var(--border-2); }
+
+/* Workspace: canvas + chat in one panel */
+:where(.page-draft, .page-draft-new) .workspace { display: grid; grid-template-columns: minmax(0, 1fr) 340px; min-height: 0; margin: 0 8px 0 0;
+  background: var(--bg-1); border: 1px solid var(--border-2); border-radius: var(--r-xl); overflow: hidden; }
+
+:where(.page-draft, .page-draft-new) .canvas { position: relative; display: grid; grid-template-rows: 48px minmax(0, 1fr); min-width: 0; border-right: 1px solid var(--border-2); }
+:where(.page-draft, .page-draft-new) .canvas-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 10px; border-bottom: 1px solid var(--border-1); }
+:where(.page-draft, .page-draft-new) .canvas-bar .left, :where(.page-draft, .page-draft-new) .canvas-bar .right { display: flex; align-items: center; gap: 4px; }
+:where(.page-draft, .page-draft-new) .canvas-bar .right { justify-content: flex-end; }
+:where(.page-draft, .page-draft-new) .seg { display: flex; padding: 3px; gap: 2px; border-radius: var(--r-lg); background: var(--bg-0); border: 1px solid var(--border-1); }
+:where(.page-draft, .page-draft-new) .seg button { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: var(--r-md); color: var(--text-3); font-size: var(--fs-sm); }
+:where(.page-draft, .page-draft-new) .seg button:hover { color: var(--text-1); }
+:where(.page-draft, .page-draft-new) .seg button.on { background: var(--bg-3); color: var(--text-1); box-shadow: inset 0 0 0 1px var(--border-2); }
+/* device switch: icons only (names in tooltips), square buttons */
+:where(.page-draft, .page-draft-new) .seg button { width: 32px; padding: 0; justify-content: center; }
+:where(.page-draft, .page-draft-new) .seg button svg.lucide { width: 16px; height: 16px; }
+:where(.page-draft, .page-draft-new) .preview { position: relative; background: #000 center / cover no-repeat; }
+
+/* Chat */
+:where(.page-draft, .page-draft-new) .chat { display: grid; grid-template-rows: 48px minmax(0, 1fr) auto; min-height: 0; background: var(--bg-0); }   /* side panel: shell tone, so the canvas reads as the work surface */
+:where(.page-draft, .page-draft-new) .chat-bar { display: flex; align-items: center; gap: 4px; padding: 0 8px 0 10px; border-bottom: 1px solid var(--border-1); }
+:where(.page-draft, .page-draft-new) .chat-tab { height: 30px; padding: 0 10px; border-radius: var(--r-md); background: var(--bg-3); border: 1px solid var(--border-2); color: var(--text-1); font-size: var(--fs-sm); }
+:where(.page-draft, .page-draft-new) .chat-bar .spacer { flex: 1; }
+:where(.page-draft, .page-draft-new) .thread { overflow-y: auto; padding: 16px 18px 24px; display: flex; flex-direction: column; gap: 16px; scrollbar-width: thin; scrollbar-color: var(--border-2) transparent; }
+
+:where(.page-draft, .page-draft-new) .composer { margin: 0 12px 12px; padding: 14px; border-radius: 22px;   /* same structure as the home prompt: one even 14px inset */ background: var(--bg-2); border: 1px solid var(--border-3); transition: border-color .12s; }
+:where(.page-draft, .page-draft-new) .composer:focus-within { border-color: var(--border-4); }
+:where(.page-draft, .page-draft-new) .composer textarea { display: block; width: 100%; height: 52px; padding: 4px 8px 0; resize: none; outline: none; color: var(--text-1); font-size: var(--fs-md); line-height: 1.5; scrollbar-width: thin; }   /* 52px writing area; first letter lines up with the first tool icon */
+:where(.page-draft, .page-draft-new) .composer textarea::placeholder { color: var(--text-3); }
+:where(.page-draft, .page-draft-new) .composer .row { display: flex; align-items: center; gap: 4px; margin-top: 6px; }
+/* composer tools: round, text-3 at rest; hover = soft fill + ring (as in the reference) */
+:where(.page-draft, .page-draft-new) .composer .row .icon-btn { width: 32px; height: 32px; border-radius: 50%; color: var(--text-3); transition: background-color .12s, color .12s, box-shadow .12s; }
+:where(.page-draft, .page-draft-new) .composer .row .icon-btn svg.lucide { width: 17px; height: 17px; }
+:where(.page-draft, .page-draft-new) .composer .row .icon-btn:is(:hover, :focus-visible) { background: var(--bg-3); color: var(--text-1); box-shadow: inset 0 0 0 1px var(--border-4); outline: none; }
+:where(.page-draft, .page-draft-new) .composer { position: relative; }
+/* model picker (shared with the home prompt): quiet text button here; its panel opens upward, right-aligned to the composer */
+:where(.page-draft, .page-draft-new) .composer #model-btn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 8px; border: 0; border-radius: 999px; background: none;
+  color: var(--text-2); font: var(--fs-sm) var(--font-ui); cursor: pointer; transition: background-color .12s, color .12s; }
+:where(.page-draft, .page-draft-new) .composer #model-btn:hover, :where(.page-draft, .page-draft-new) .composer #model-btn[aria-expanded="true"] { background: var(--bg-3); color: var(--text-1); }
+:where(.page-draft, .page-draft-new) .composer #model-btn svg.lucide { width: 14px; height: 14px; color: var(--text-3); }
+:where(.page-draft, .page-draft-new) .composer .picker { top: auto; bottom: calc(100% + 8px); right: 0; }
+:where(.page-draft, .page-draft-new) .composer .spacer { flex: 1; }
+:where(.page-draft, .page-draft-new) .send { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--action-bg); color: var(--action-fg); }
+:where(.page-draft, .page-draft-new) .send:hover { background: var(--action-bg-hover); }
+/* Audit fix: icon buttons inside the raised composer hover two steps up */
+:where(.page-draft, .page-draft-new) .composer .icon-btn:hover { background: var(--bg-3); }
+
+/* Status bar */
+
+/* One top row — tabs on the left, actions on the right (.has-tabs) */
+:where(.page-draft, .page-draft-new).has-tabs { grid-template-rows: 40px minmax(0, 1fr) 28px; }   /* same 40px tab bar as the homes */
+:where(.page-draft, .page-draft-new).has-tabs > .tabbar { grid-column: 1 / 3; height: 40px; padding-right: 8px; }
+:where(.page-draft, .page-draft-new) .tabbar .tb-spacer { flex: 1; }
+:where(.page-draft, .page-draft-new) .tabbar .tb-actions { display: flex; align-items: center; gap: 6px; }
+:where(.page-draft, .page-draft-new) .tabbar .tb-actions .btn { height: 30px; padding: 0 11px; font-size: 13.5px; }
+
+/* Pin every region to its own cell, so anything else rendered into the page root (menus, dialogs from
+   other components) can't take a grid cell and shift the layout. */
+:where(.page-draft, .page-draft-new) > .rail { grid-row: 2; grid-column: 1; }
+:where(.page-draft, .page-draft-new) > .workspace { grid-row: 2; grid-column: 2; }
+:where(.page-draft, .page-draft-new) > .statusbar.statusbar { grid-row: 3; grid-column: 2 / 3; padding: 0 8px 0 0; }   /* lines up with the panel: starts at its left edge, ends at its right */
+:where(.page-draft, .page-draft-new).has-tabs > .tabbar { grid-row: 1; grid-column: 1 / 3; }
+:where(.page-draft, .page-draft-new) > :not(.tabbar, .rail, .workspace, .statusbar, dialog) { position: fixed; }
+
+/* Page picker (canvas bar): ghost button with clear states + a page menu on the overlay surface.
+   rest: no fill, text-2 · hover: bg-2 lift · open: bg-3 + hairline · pressed: back to bg-1 · focus ring.
+   Menu: overlay bg-2 + border-3 + shadow; rows hover bg-4 (two steps up), current page gets a check and its address. */
+:where(.page-draft, .page-draft-new) .pp { position: relative; }
+:where(.page-draft, .page-draft-new) .pp-btn { transition: background-color .12s, color .12s; }
+:where(.page-draft, .page-draft-new) .pp-btn[aria-expanded="true"] { background: var(--bg-3); color: var(--text-1); box-shadow: inset 0 0 0 1px var(--border-2); }
+:where(.page-draft, .page-draft-new) .pp-btn:active { background: var(--bg-1); }
+:where(.page-draft, .page-draft-new) .pp-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+:where(.page-draft, .page-draft-new) .pp-btn svg.lucide:last-child { transition: transform .15s; }
+:where(.page-draft, .page-draft-new) .pp-btn[aria-expanded="true"] svg.lucide:last-child { transform: rotate(180deg); }
+:where(.page-draft, .page-draft-new) .pp-menu { position: absolute; z-index: 40; top: calc(100% + 6px); left: 0; width: 260px; padding: 6px;
+  border-radius: var(--r-xl); background: var(--menu-bg); border: 1px solid var(--border-3); box-shadow: 0 0 0 1px rgb(0 0 0 / .35), 0 24px 60px rgb(0 0 0 / .65);
+  animation: pp-in .12s ease-out; }   /* menu-over-content recipe */
+@keyframes pp-in { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { :where(.page-draft, .page-draft-new) .pp-menu { animation: none; } }
+:where(.page-draft, .page-draft-new) .pp-item { display: flex; align-items: center; gap: 10px; width: 100%; height: 36px; padding: 0 10px; border: 0; border-radius: var(--r-md);
+  background: none; color: var(--text-2); font: var(--fs-sm) var(--font-ui); text-align: left; cursor: pointer; }
+:where(.page-draft, .page-draft-new) .pp-item:hover, :where(.page-draft, .page-draft-new) .pp-item:focus-visible { background: var(--bg-3); color: var(--text-1); outline: none; }
+:where(.page-draft, .page-draft-new) .pp-item:active { background: var(--bg-4); }
+:where(.page-draft, .page-draft-new) .pp-item[aria-checked="true"] { background: var(--bg-4); }
+:where(.page-draft, .page-draft-new) .pp-item[aria-checked="true"] { color: var(--text-1); }
+:where(.page-draft, .page-draft-new) .pp-item span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where(.page-draft, .page-draft-new) .pp-item em { font: 12px ui-monospace, Menlo, monospace; font-style: normal; color: var(--text-4); }
+:where(.page-draft, .page-draft-new) .pp-item > svg.lucide, :where(.page-draft, .page-draft-new) .pp-item > i { width: 15px; height: 15px; flex: none; color: var(--text-2); }
+:where(.page-draft, .page-draft-new) .pp-menu hr { margin: 6px 4px; border: 0; border-top: 1px solid var(--border-2); }
+:where(.page-draft, .page-draft-new) .pp-add { gap: 10px; }
+:where(.page-draft, .page-draft-new) .pp-add svg.lucide { color: var(--text-3); }
+:where(.page-draft, .page-draft-new) .pp-add:hover svg.lucide { color: var(--text-1); }
+
+/* Canvas mode toolbar: a floating pill at the bottom centre of the canvas.
+   pill: bg-3 + hairline + shadow · buttons rest text-3 · hover bg-4 / text-1 · active mode = white circle (action) · pressed shrinks a touch.
+   Hover/focus shows a tooltip above: mode name + its key. */
+:where(.page-draft, .page-draft-new) .modebar { position: absolute; z-index: 5; left: 50%; bottom: 16px; transform: translateX(-50%);
+  display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--bg-3); border: 1px solid var(--border-2); box-shadow: 0 8px 24px rgb(0 0 0 / .4);
+  transition: box-shadow .15s, border-color .15s; }
+/* states (.is-* force them for the states sheet):
+   default  icon text-3, no fill · hover  soft white fill, icon text-1 · pressed  a touch brighter + shrinks
+   selected  white circle, dark icon · keyboard focus  soft white ring on the pill + hover fill on the button (no blue) */
+:where(.page-draft, .page-draft-new) .mb-btn { position: relative; display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 999px; outline: none;
+  background: transparent; color: var(--text-3); cursor: pointer; transition: background-color .12s, color .12s, transform .08s; }
+:where(.page-draft, .page-draft-new) .mb-btn svg.lucide { width: 16px; height: 16px; }
+:where(.page-draft, .page-draft-new) .mb-btn:is(:hover, .is-hover, :focus-visible, .is-focus) { background: color-mix(in srgb, var(--text-1) 8%, transparent); color: var(--text-1); }
+:where(.page-draft, .page-draft-new) .mb-btn:is(:active, .is-press) { background: color-mix(in srgb, var(--text-1) 14%, transparent); color: var(--text-1); transform: scale(.94); }
+:where(.page-draft, .page-draft-new) .mb-btn[aria-pressed="true"] { background: var(--action-bg); color: var(--action-fg); }
+:where(.page-draft, .page-draft-new) .mb-btn[aria-pressed="true"]:is(:hover, .is-hover) { background: var(--action-bg-hover); }
+:where(.page-draft, .page-draft-new) .modebar:is(:has(:focus-visible), .is-focus) { border-color: color-mix(in srgb, var(--text-1) 28%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--text-1) 8%, transparent), 0 8px 24px rgb(0 0 0 / .4); }
+:where(.page-draft, .page-draft-new) .mb-tip { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%) translateY(2px);
+  display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 6px 0 10px; border-radius: var(--r-md); white-space: nowrap;
+  background: var(--surface-overlay); border: 1px solid var(--border-3); color: var(--text-1); font: var(--fs-xs) var(--font-ui);
+  opacity: 0; pointer-events: none; transition: opacity .12s, transform .12s; }
+:where(.page-draft, .page-draft-new) .mb-tip kbd { min-width: 18px; height: 18px; padding: 0 4px; display: grid; place-items: center; border-radius: 4px;
+  background: var(--bg-5); color: var(--text-2); font: 500 11px var(--font-ui); }
+:where(.page-draft, .page-draft-new) .mb-btn:is(:hover, :focus-visible, .is-tip) .mb-tip { opacity: 1; transform: translateX(-50%); }
+
+/* Ask mode: the canvas becomes an area-select layer (below the canvas bar, above the preview).
+   white selection box · inline prompt pill under it on the overlay surface · hint pill above the mode toolbar. */
+:where(.page-draft, .page-draft-new) .ask-layer { position: absolute; z-index: 4; left: 0; right: 0; top: 48px; bottom: 0; cursor: crosshair; touch-action: none; }
+:where(.page-draft, .page-draft-new) .ask-box { position: absolute; border: 1.5px solid var(--text-1); border-radius: 2px; box-shadow: 0 0 0 9999px rgb(0 0 0 / .18); pointer-events: none; }
+:where(.page-draft, .page-draft-new) .ask-pop { position: absolute; z-index: 1; cursor: default; animation: ask-in .14s ease-out; }
+:where(.page-draft, .page-draft-new) .ask-prompt { position: relative; z-index: 1; display: flex; align-items: center; gap: 6px; height: 48px; padding: 0 6px 0 8px; cursor: default;
+  border-radius: 999px; background: rgb(36 36 38 / .94); border: 1px solid var(--border-3); box-shadow: 0 16px 40px rgb(0 0 0 / .5); backdrop-filter: blur(12px); }
+@keyframes ask-in { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { :where(.page-draft, .page-draft-new) .ask-pop { animation: none; } }
+:where(.page-draft, .page-draft-new) .ask-ico { width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 999px; background: none; color: var(--text-2); cursor: pointer; }
+:where(.page-draft, .page-draft-new) .ask-ico:hover { background: var(--bg-4); color: var(--text-1); }
+:where(.page-draft, .page-draft-new) .ask-chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px 0 8px; border-radius: var(--r-md);
+  background: var(--bg-4); color: var(--text-1); font: var(--fs-sm) var(--font-ui); white-space: nowrap; }
+:where(.page-draft, .page-draft-new) .ask-chip svg.lucide { width: 14px; height: 14px; color: var(--text-2); }
+:where(.page-draft, .page-draft-new) .ask-prompt input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; outline: none; color: var(--text-1); font: var(--fs-md) var(--font-ui); }
+:where(.page-draft, .page-draft-new) .ask-prompt input::placeholder { color: var(--text-3); }
+:where(.page-draft, .page-draft-new) .ask-model { display: inline-flex; align-items: center; gap: 6px; padding: 0 6px; color: var(--text-2); font: var(--fs-sm) var(--font-ui); white-space: nowrap; }
+:where(.page-draft, .page-draft-new) .ask-model svg.lucide { width: 14px; height: 14px; }
+:where(.page-draft, .page-draft-new) .ask-model svg.lucide:first-child { color: var(--brand-claude); }
+:where(.page-draft, .page-draft-new) .ask-send { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border: 0; border-radius: 999px;
+  background: var(--action-bg); color: var(--action-fg); cursor: pointer; }
+:where(.page-draft, .page-draft-new) .ask-send:hover { background: var(--action-bg-hover); }
+:where(.page-draft, .page-draft-new) .ask-send svg.lucide { width: 17px; height: 17px; }
+:where(.page-draft, .page-draft-new) .ask-hint { position: absolute; left: 50%; bottom: 66px; transform: translateX(-50%); height: 34px; padding: 0 16px; display: flex; align-items: center;
+  border-radius: 999px; background: rgb(36 36 38 / .9); border: 1px solid var(--border-2); color: var(--text-2); font: var(--fs-sm) var(--font-ui); white-space: nowrap; pointer-events: none; }
+
+/* Select mode: violet-blue outlines (hover: thin · selected: solid) and the format tools tucked under the prompt. */
+:where(.page-draft, .page-draft-new) .sel-layer { cursor: default; --select: #7C7CF8; }
+:where(.page-draft, .page-draft-new) .sel-hover { position: absolute; border: 1px solid var(--select); border-radius: 2px; pointer-events: none; }
+:where(.page-draft, .page-draft-new) .sel-box { position: absolute; border: 1.5px solid var(--select); border-radius: 2px; box-shadow: 0 0 0 3px rgb(124 124 248 / .18); pointer-events: none; }
+:where(.page-draft, .page-draft-new) .sel-tools { display: flex; align-items: center; gap: 2px; margin: -12px 18px 0; padding: 18px 8px 6px; border-radius: 0 0 16px 16px;
+  background: var(--bg-3); border: 1px solid var(--border-3); border-top: 0; box-shadow: 0 16px 40px rgb(0 0 0 / .45); }
+:where(.page-draft, .page-draft-new) .st-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 32px; height: 32px; padding: 0 6px; border: 0;
+  border-radius: var(--r-md); background: none; color: var(--text-2); font: var(--fs-sm) var(--font-ui); cursor: pointer; transition: background-color .12s, color .12s; }
+:where(.page-draft, .page-draft-new) .st-btn svg.lucide { width: 16px; height: 16px; }
+:where(.page-draft, .page-draft-new) .st-btn:hover { background: var(--bg-4); color: var(--text-1); }
+:where(.page-draft, .page-draft-new) .st-btn:active { background: var(--bg-5); }
+:where(.page-draft, .page-draft-new) .st-btn.on { background: var(--bg-5); color: var(--text-1); }
+:where(.page-draft, .page-draft-new) .st-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+:where(.page-draft, .page-draft-new) .st-wide { padding: 0 8px; }
+:where(.page-draft, .page-draft-new) .st-wide svg.lucide:last-child:not(:first-child) { width: 14px; height: 14px; color: var(--text-3); }
+:where(.page-draft, .page-draft-new) .st-a { font-weight: 500; }
+:where(.page-draft, .page-draft-new) .st-a.sm { font-size: 12px; }
+:where(.page-draft, .page-draft-new) .st-a.lg { font-size: 17px; }
+:where(.page-draft, .page-draft-new) .st-sep { width: 1px; height: 18px; margin: 0 4px; background: var(--border-3); }
+:where(.page-draft, .page-draft-new) .st-fill { flex: 1; }
+:where(.page-draft, .page-draft-new) .st-dot { width: 16px; height: 16px; border-radius: 50%; background: #000; box-shadow: inset 0 0 0 1px var(--border-4); }
+:where(.page-draft, .page-draft-new) .sel-layer.is-edit { box-shadow: inset 0 0 0 1px var(--select); }   /* Edit: the canvas is edged in the select colour */
+
+/* Tooltips for icon buttons: data-tip="Label" (+ data-tip-side="right" | "top"; default below). Shows after a short
+   pause on hover, straight away on keyboard focus. Overlay surface, so it reads the same everywhere in the editor. */
+:where(.page-draft, .page-draft-new) [data-tip] { position: relative; }
+:where(.page-draft, .page-draft-new) [data-tip]::after { content: attr(data-tip); position: absolute; z-index: 60; left: 50%; top: calc(100% + 6px); transform: translate(-50%, -2px);
+  height: 26px; padding: 0 8px; display: flex; align-items: center; white-space: nowrap; border-radius: var(--r-md);
+  background: var(--surface-overlay); border: 1px solid var(--border-3); color: var(--text-1); font: 500 12px/1 var(--font-ui); letter-spacing: 0;
+  box-shadow: 0 8px 20px rgb(0 0 0 / .4); opacity: 0; pointer-events: none; transition: opacity .1s, transform .1s; }
+:where(.page-draft, .page-draft-new) [data-tip-side="right"]::after { left: calc(100% + 8px); top: 50%; transform: translate(-2px, -50%); }
+:where(.page-draft, .page-draft-new) [data-tip-side="top"]::after { top: auto; bottom: calc(100% + 8px); transform: translate(-50%, 2px); }
+:where(.page-draft, .page-draft-new) [data-tip]:hover::after { opacity: 1; transform: translate(-50%, 0); transition-delay: .35s; }
+:where(.page-draft, .page-draft-new) [data-tip-side="right"]:hover::after { transform: translate(0, -50%); }
+:where(.page-draft, .page-draft-new) [data-tip]:focus-visible::after { opacity: 1; transform: translate(-50%, 0); transition-delay: 0s; }
+:where(.page-draft, .page-draft-new) [data-tip-side="right"]:focus-visible::after { transform: translate(0, -50%); }
+:where(.page-draft, .page-draft-new) [data-tip][aria-expanded="true"]::after { display: none; }   /* no tooltip over its own open popover */
+
+/* Play / pause the preview's animations (canvas bar). Paused: the button stays raised and everything in the preview holds. */
+:where(.page-draft, .page-draft-new) .canvas-bar .icon-btn.on { background: var(--bg-3); color: var(--text-1); box-shadow: inset 0 0 0 1px var(--border-2); }
+:where(.page-draft, .page-draft-new) .canvas.anim-paused .preview, :where(.page-draft, .page-draft-new) .canvas.anim-paused .preview * { animation-play-state: paused !important; }
+
+/* Ask prompt: a two-row card (chip + field / attach · comment · model · send) */
+:where(.page-draft, .page-draft-new) .ask-prompt.ask-card { display: block; height: auto; padding: 10px 8px 8px 12px; border-radius: 18px; }
+:where(.page-draft, .page-draft-new) .ac-top { display: flex; align-items: center; gap: 8px; height: 34px; padding-right: 4px; }
+:where(.page-draft, .page-draft-new) .ac-top input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; outline: none; color: var(--text-1); font: var(--fs-md) var(--font-ui); }
+:where(.page-draft, .page-draft-new) .ac-top input::placeholder { color: var(--text-3); }
+:where(.page-draft, .page-draft-new) .ac-row { display: flex; align-items: center; gap: 4px; margin-top: 6px; margin-left: -4px; }
+:where(.page-draft, .page-draft-new) .ask-ico svg.lucide { width: 17px; height: 17px; }
+:where(.page-draft, .page-draft-new) .ask-chip em { margin-left: -2px; font-style: normal; color: var(--text-3); }   /* "· Footer": where it is, quieter */
+
+/* the real Claude mark wherever the editor names the model */
+:where(.page-draft, .page-draft-new) .claude-mark { width: 14px; height: 14px; flex: none; color: var(--brand-claude); }
+
+/* chat composer "+" menu: opens upward (menu card tokens), rows hover bg-3 */
+:where(.page-draft, .page-draft-new) .cm-add { position: relative; display: inline-flex; }
+:where(.page-draft, .page-draft-new) .composer .row .icon-btn.on { background: var(--bg-3); color: var(--text-1); box-shadow: inset 0 0 0 1px var(--border-4); }
+:where(.page-draft, .page-draft-new) .cm-menu { position: absolute; bottom: calc(100% + 8px); left: 0; z-index: 30; min-width: 208px; padding: 4px; display: grid; gap: 1px;
+  border-radius: var(--r-lg); background: var(--menu-bg); border: 1px solid var(--border-3); box-shadow: 0 0 0 1px rgb(0 0 0 / .35), 0 18px 44px rgb(0 0 0 / .6);
+  animation: cm-in .14s cubic-bezier(.16, 1, .3, 1); transform-origin: left bottom; }
+@keyframes cm-in { from { opacity: 0; transform: translateY(4px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { :where(.page-draft, .page-draft-new) .cm-menu { animation: none; } }
+:where(.page-draft, .page-draft-new) .cm-menu button { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: var(--r-md); color: var(--text-1);
+  font-size: var(--fs-sm); text-align: left; white-space: nowrap; transition: background-color .12s; }
+:where(.page-draft, .page-draft-new) .cm-menu button svg.lucide { width: 16px; height: 16px; color: var(--text-3); }
+:where(.page-draft, .page-draft-new) .cm-menu button:is(:hover, :focus-visible) { background: var(--bg-3); outline: none; }
+:where(.page-draft, .page-draft-new) .cm-menu button:hover svg.lucide { color: var(--text-1); }
+/* attached files: chips above the text */
+:where(.page-draft, .page-draft-new) .cm-files { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+:where(.page-draft, .page-draft-new) .cm-file { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; height: 26px; padding: 0 4px 0 8px; border-radius: var(--r-md);
+  background: var(--bg-3); border: 1px solid var(--border-3); color: var(--text-2); font-size: var(--fs-xs); }
+:where(.page-draft, .page-draft-new) .cm-file svg.lucide { width: 13px; height: 13px; color: var(--text-3); }
+:where(.page-draft, .page-draft-new) .cm-file button { width: 18px; height: 18px; display: grid; place-items: center; border-radius: 4px; color: var(--text-3); }
+:where(.page-draft, .page-draft-new) .cm-file button:hover { background: var(--bg-5); color: var(--text-1); }
+
+/* chat mode picker: a pill (icon · mode · chevron) that opens the canvas modes with their keys */
+:where(.page-draft, .page-draft-new) .cm-mode-btn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px 0 9px; border-radius: 999px; color: var(--text-3);
+  font-size: var(--fs-sm); transition: background-color .12s, color .12s, box-shadow .12s; }
+:where(.page-draft, .page-draft-new) .cm-mode-btn svg.lucide { width: 17px; height: 17px; }
+:where(.page-draft, .page-draft-new) .cm-mode-btn .cm-chev { width: 13px; height: 13px; transition: transform .15s; }
+:where(.page-draft, .page-draft-new) .cm-mode-btn[aria-expanded="true"] .cm-chev { transform: rotate(180deg); }
+:where(.page-draft, .page-draft-new) .cm-mode-btn.set { color: var(--text-1); box-shadow: inset 0 0 0 1px var(--border-3); }
+:where(.page-draft, .page-draft-new) .cm-mode-btn:is(:hover, .on, :focus-visible) { background: var(--bg-3); color: var(--text-1); box-shadow: inset 0 0 0 1px var(--border-4); outline: none; }
+:where(.page-draft, .page-draft-new) .cm-mode .cm-menu { min-width: 196px; }
+:where(.page-draft, .page-draft-new) .cm-menu kbd { margin-left: auto; min-width: 22px; height: 22px; padding: 0 5px; display: grid; place-items: center; border-radius: var(--r-sm);
+  background: var(--bg-4); border: 1px solid var(--border-3); color: var(--text-2); font: 500 11px var(--font-ui); }
+:where(.page-draft, .page-draft-new) .cm-menu button.on { background: var(--bg-4); }
+:where(.page-draft, .page-draft-new) .cm-menu button.on svg.lucide { color: var(--text-1); }
+
+/* canvas bar centre: device button · address field (path ▾ | reload) · open in new tab */
+:where(.page-draft, .page-draft-new) .cb-center { display: flex; align-items: center; gap: 6px; }
+:where(.page-draft, .page-draft-new) .cb-addr { display: flex; align-items: center; width: 200px; height: 28px; border-radius: var(--r-md);   /* same height as the bar's buttons; 10px air above and below */ background: var(--bg-2);
+  border: 1px solid var(--border-3); transition: border-color .12s; }
+:where(.page-draft, .page-draft-new) .cb-addr:hover, :where(.page-draft, .page-draft-new) .cb-addr:has([aria-expanded="true"]) { border-color: var(--border-4); }
+:where(.page-draft, .page-draft-new) .cb-addr-btn { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: 8px; padding: 0 6px 0 10px; border-radius: var(--r-md) 0 0 var(--r-md);
+  color: var(--text-1); font: var(--fs-xs) var(--font-ui); text-align: left; cursor: pointer; }
+:where(.page-draft, .page-draft-new) .cb-addr-btn .cb-path { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+:where(.page-draft, .page-draft-new) .cb-addr-btn svg.lucide { width: 13px; height: 13px; color: var(--text-3); transition: transform .15s; }
+:where(.page-draft, .page-draft-new) .cb-addr-btn[aria-expanded="true"] svg.lucide { transform: rotate(180deg); }
+:where(.page-draft, .page-draft-new) .cb-addr-btn:hover svg.lucide { color: var(--text-1); }
+:where(.page-draft, .page-draft-new) .cb-sep { width: 1px; height: 14px; background: var(--border-3); }
+:where(.page-draft, .page-draft-new) .cb-reload { width: 28px; height: 100%; display: grid; place-items: center; border-radius: 0 var(--r-md) var(--r-md) 0; color: var(--text-3); cursor: pointer; transition: color .12s, background-color .12s; }
+:where(.page-draft, .page-draft-new) .cb-reload svg.lucide { width: 13px; height: 13px; }
+:where(.page-draft, .page-draft-new) .cb-reload:hover { background: var(--bg-3); color: var(--text-1); }
+:where(.page-draft, .page-draft-new) .cb-addr-btn:focus-visible, :where(.page-draft, .page-draft-new) .cb-reload:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+:where(.page-draft, .page-draft-new) .cb-addr .pp-menu { left: -1px; right: auto; width: calc(100% + 2px); }
+:where(.page-draft, .page-draft-new) .cb-addr-btn[aria-expanded="true"], :where(.page-draft, .page-draft-new) .cb-addr-btn:active { background: none; box-shadow: none; }
+/* device button: the icon swaps with a quick fade + scale on each click */
+:where(.page-draft, .page-draft-new) .cb-dev-swap { animation: cb-swap .18s cubic-bezier(.16, 1, .3, 1); }
+@keyframes cb-swap { from { opacity: 0; transform: scale(.7); } }
+@media (prefers-reduced-motion: reduce) { :where(.page-draft, .page-draft-new) .cb-dev-swap { animation: none; } }
+
+/* canvas bar right: Code toggle (pill, filled while the code view is open) + a short divider before the preview controls */
+:where(.page-draft, .page-draft-new) .cb-code { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px 0 9px; border-radius: var(--r-md);
+  border: 1px solid var(--border-3); color: var(--text-2); font: 500 var(--fs-sm) var(--font-ui); transition: background-color .12s, color .12s, border-color .12s; }
+:where(.page-draft, .page-draft-new) .cb-code svg.lucide { width: 15px; height: 15px; }
+:where(.page-draft, .page-draft-new) .cb-code:hover { background: var(--bg-3); color: var(--text-1); }
+:where(.page-draft, .page-draft-new) .cb-code.on { background: var(--bg-4); border-color: var(--border-4); color: var(--text-1); }
+:where(.page-draft, .page-draft-new) .cb-code:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+:where(.page-draft, .page-draft-new) .cb-rsep { width: 1px; height: 18px; margin: 0 4px; background: var(--border-2); }
+
+/* Composer tool row, sized for the 340px chat column (fits without clipping):
+   28px tools with 15px icons, 4px apart; each tool sits two steps above the bg-2 composer (bg-4), hover bg-5,
+   open / on bg-6 + border-4. Send stays the round white action. */
+:where(.page-draft, .page-draft-new) .composer .row { gap: 4px; min-width: 0; }
+:where(.page-draft, .page-draft-new) .composer .row .icon-btn { width: 28px; height: 28px; background: var(--bg-4); color: var(--text-2); box-shadow: none; }
+:where(.page-draft, .page-draft-new) .composer .row .icon-btn svg.lucide { width: 15px; height: 15px; }
+:where(.page-draft, .page-draft-new) .composer .row .icon-btn:is(:hover, :focus-visible) { background: var(--bg-5); color: var(--text-1); box-shadow: none; }
+:where(.page-draft, .page-draft-new) .composer .row .icon-btn.on { background: var(--bg-6); color: var(--text-1); box-shadow: inset 0 0 0 1px var(--border-4); }
+:where(.page-draft, .page-draft-new) .composer .cm-mode-btn { height: 28px; padding: 0 8px 0 7px; gap: 5px; background: var(--bg-4); color: var(--text-2); box-shadow: none; font-size: var(--fs-xs); }
+:where(.page-draft, .page-draft-new) .composer .cm-mode-btn svg.lucide { width: 14px; height: 14px; }
+:where(.page-draft, .page-draft-new) .composer .cm-mode-btn .cm-chev { width: 12px; height: 12px; }
+:where(.page-draft, .page-draft-new) .composer .cm-mode-btn.set { background: var(--bg-5); color: var(--text-1); box-shadow: inset 0 0 0 1px var(--border-3); }
+:where(.page-draft, .page-draft-new) .composer .cm-mode-btn:is(:hover, .on, :focus-visible) { background: var(--bg-6); color: var(--text-1); box-shadow: inset 0 0 0 1px var(--border-4); }
+:where(.page-draft, .page-draft-new) .composer #model-btn { height: 28px; padding: 0 6px; gap: 5px; font-size: var(--fs-xs); white-space: nowrap; flex: none; }
+:where(.page-draft, .page-draft-new) .composer #model-btn .mark { width: 13px; height: 13px; }
+:where(.page-draft, .page-draft-new) .composer #model-btn svg.lucide { width: 12px; height: 12px; }
+:where(.page-draft, .page-draft-new) .composer .send { width: 28px; height: 28px; flex: none; }
+:where(.page-draft, .page-draft-new) .composer .send svg.lucide { width: 15px; height: 15px; }
+:where(.page-draft, .page-draft-new) .composer .row .spacer { min-width: 4px; }
+:where(.page-draft, .page-draft-new) .composer #model-btn:hover, :where(.page-draft, .page-draft-new) .composer #model-btn[aria-expanded="true"] { background: var(--bg-4); }
+
+/* rows in menus never touch: a 2px gap so hover / selected fills read as separate rows */
+:where(.page-draft, .page-draft-new) .pp-item + .pp-item { margin-top: 2px; }
+:where(.page-draft, .page-draft-new) .cm-menu { gap: 2px; }
+/* centre group: device · address · new tab all 28px tall so they line up */
+:where(.page-draft, .page-draft-new) .cb-center .icon-btn { width: 28px; height: 28px; }
+:where(.page-draft, .page-draft-new) .cb-center .icon-btn svg.lucide { width: 15px; height: 15px; }
+/* canvas bar icon buttons (device, new tab, play/pause, full screen): rest quiet; hover takes the address field's language —
+   raised bg-3 fill + border-3 edge — two steps above the bg-1 bar so it reads; pressed bg-4; on = bg-4 + border-4 */
+:where(.page-draft, .page-draft-new) .canvas-bar .icon-btn { color: var(--text-2); transition: background-color .12s, color .12s, box-shadow .12s; }
+:where(.page-draft, .page-draft-new) .canvas-bar .icon-btn:is(:hover, :focus-visible) { background: var(--bg-3); color: var(--text-1); box-shadow: inset 0 0 0 1px var(--border-3); outline: none; }
+:where(.page-draft, .page-draft-new) .canvas-bar .icon-btn:active { background: var(--bg-4); }
+:where(.page-draft, .page-draft-new) .canvas-bar .icon-btn.on { background: var(--bg-4); color: var(--text-1); box-shadow: inset 0 0 0 1px var(--border-4); }
+:where(.page-draft, .page-draft-new) .cb-reload:hover { background: var(--bg-4); }
+:where(.page-draft, .page-draft-new) .cb-addr-btn:hover { background: var(--bg-3); }
+
+/* canvas bar ⋯ menu: Pause / Play animations · Version history (opens in place) */
+:where(.page-draft, .page-draft-new) .cb-more .pp-menu { left: auto; right: 0; width: 240px; }
+:where(.page-draft, .page-draft-new) .cb-more .pp-item svg.lucide { width: 15px; height: 15px; color: var(--text-3); flex: none; }
+:where(.page-draft, .page-draft-new) .cb-more .pp-item:hover svg.lucide { color: var(--text-1); }
+:where(.page-draft, .page-draft-new) .cb-more .pp-item .cb-go { margin-left: auto; width: 14px; height: 14px; }
+:where(.page-draft, .page-draft-new) .cb-badge { margin-left: auto; padding: 1px 7px; border-radius: var(--r-pill); background: var(--bg-4); color: var(--text-2); font: 500 11px var(--font-ui); font-style: normal; }
+
+/* open live site + full screen: one joined pair, apart from the address */
+:where(.page-draft, .page-draft-new) .cb-pair { display: flex; align-items: center; height: 28px; margin-left: 2px; border-radius: var(--r-md); background: var(--bg-2); border: 1px solid var(--border-3); }
+:where(.page-draft, .page-draft-new) .cb-pair .icon-btn { width: 30px !important; height: 26px !important; border-radius: 0; }
+:where(.page-draft, .page-draft-new) .cb-pair .icon-btn:first-child { border-radius: var(--r-md) 0 0 var(--r-md); }
+:where(.page-draft, .page-draft-new) .cb-pair .icon-btn:last-child { border-radius: 0 var(--r-md) var(--r-md) 0; }
+:where(.page-draft, .page-draft-new) .cb-pair .icon-btn:is(:hover, :focus-visible) { box-shadow: none; }
+:where(.page-draft, .page-draft-new) .cb-pair-sep { width: 1px; height: 14px; background: var(--border-3); }
+:where(.page-draft, .page-draft-new) .chat { position: relative; }   /* the chat history panel (?chats=c) covers the thread */
+
+/* chat mode pill (a mode is on): its icon + ×, raised and ringed so it reads as "on" */
+:where(.page-draft, .page-draft-new) .cm-mode-pill { display: inline-flex; align-items: center; gap: 2px; height: 28px; padding: 0 2px 0 8px; border-radius: 999px;
+  background: var(--bg-6); color: var(--text-1); box-shadow: inset 0 0 0 1px var(--border-4); animation: cm-pill .16s cubic-bezier(.16, 1, .3, 1); }
+:where(.page-draft, .page-draft-new) .cm-mode-pill > svg.lucide { width: 14px; height: 14px; }
+:where(.page-draft, .page-draft-new) .cm-mode-pill button { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; color: var(--text-2); transition: background-color .12s, color .12s; }
+:where(.page-draft, .page-draft-new) .cm-mode-pill button:hover { background: var(--bg-4); color: var(--text-1); }
+:where(.page-draft, .page-draft-new) .cm-mode-pill button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+:where(.page-draft, .page-draft-new) .cm-mode-pill button svg.lucide { width: 12px; height: 12px; }
+@keyframes cm-pill { from { opacity: 0; transform: scale(.9); } }
+@media (prefers-reduced-motion: reduce) { :where(.page-draft, .page-draft-new) .cm-mode-pill { animation: none; } }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:where(.page-draft, .page-draft-new) .composer .cm-mode-btn { width: 28px; padding: 0; justify-content: center; }   /* default: the arrow alone, a round tool like + and grid */
+
+/* a message sent from the canvas: reference chip (what you clicked / dragged) above your bubble */
+:where(.page-draft, .page-draft-new) .ask-sent { display: grid; justify-items: end; gap: 6px; }
+:where(.page-draft, .page-draft-new) .ask-ref { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px; border-radius: var(--r-pill);
+  background: var(--bg-2); border: 1px solid var(--border-2); color: var(--text-2); font-size: var(--fs-xs); }
+:where(.page-draft, .page-draft-new) .ask-ref svg.lucide { width: 12px; height: 12px; color: var(--text-3); }
+:where(.page-draft, .page-draft-new) .thread:has(.ask-sent) { display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; }
+
+/* Ask: once the box is set, the rest of the page dims so the area stands out; the chip shows a crop of it */
+:where(.page-draft, .page-draft-new) .ask-box { transition: box-shadow .2s ease; }
+:where(.page-draft, .page-draft-new) .ask-box.set { border-width: 1.5px; box-shadow: 0 0 0 9999px rgb(0 0 0 / .45); }
+:where(.page-draft, .page-draft-new) .ask-thumb { width: 18px; height: 18px; flex: none; border-radius: 4px; background-repeat: no-repeat; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12); }
+:where(.page-draft, .page-draft-new) .ask-hint { left: 16px; bottom: 16px; transform: none; gap: 6px; }
+:where(.page-draft, .page-draft-new) .ask-hint kbd { height: 20px; padding: 0 6px; display: inline-grid; place-items: center; border-radius: 5px; background: var(--bg-4); border: 1px solid var(--border-3); color: var(--text-1); font: 500 11px var(--font-ui); }
+
+/* Version history opens beside the ⋯ menu, its top on the menu's */
+:where(.page-draft, .page-draft-new) .cb-vh { position: absolute; z-index: 41; top: calc(100% + 6px); right: calc(240px + 6px); animation: vh-in .14s ease-out; }
+@keyframes vh-in { from { opacity: 0; transform: translateX(4px); } }
+:where(.page-draft, .page-draft-new) .cb-more .pp-item.on { background: var(--bg-4); color: var(--text-1); }
+@media (prefers-reduced-motion: reduce) { :where(.page-draft, .page-draft-new) .cb-vh { animation: none; } }

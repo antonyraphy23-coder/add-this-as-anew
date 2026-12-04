@@ -1,0 +1,61 @@
+/* Sidebar "Getting started": slim row (collapsed) → checklist card (open). Tokens from /ds/tokens.css */
+.gs { margin-top: auto; border-radius: var(--r-xl); background: var(--bg-1); border: 1px solid var(--border-2); font-family: var(--font-ui); }
+.gs[hidden] { display: none; }
+.gs svg.lucide { width: 16px; height: 16px; }
+
+/* collapsed: ring · title · count · › */
+.gs-row { display: flex; align-items: center; gap: 10px; width: 100%; height: 44px; padding: 0 12px 0 14px; border: 0; border-radius: inherit;
+  background: none; color: var(--text-1); font: 500 14px var(--font-ui); text-align: left; cursor: pointer; }
+.gs-row .gs-count { margin-left: auto; color: var(--text-3); font-weight: 400; font-size: 13px; font-variant-numeric: tabular-nums; }
+.gs-row .gs-count { height: 28px; display: flex; align-items: center; }
+/* hover: the count gives way to a square › button */
+.gs-go { display: none; width: 28px; height: 28px; margin-left: auto; place-items: center; border-radius: var(--r-md); background: var(--bg-3); color: var(--text-2); }
+.gs-row:hover .gs-count, .gs-row:focus-visible .gs-count { display: none; }
+.gs-row:hover .gs-go, .gs-row:focus-visible .gs-go { display: grid; }
+.gs-go svg.lucide { width: 15px; height: 15px; }
+.gs-ring { width: 18px; height: 18px; flex: none; transform: rotate(-90deg); }
+.gs-ring circle { fill: none; stroke-width: 2.5; }
+.gs-ring .track { stroke: var(--border-3); }
+.gs-ring .done { stroke: var(--text-1); stroke-linecap: round; transition: stroke-dashoffset .4s ease; }
+
+/* open: header · progress bar · checklist */
+.gs.open { padding: 14px 10px 8px; }
+.gs.open { position: relative; }
+.gs-head { display: flex; align-items: center; gap: 2px; padding: 0 4px 0 6px; color: var(--text-1); font: 500 14px var(--font-ui); }
+.gs-head > span { flex: 1; }
+.gs-icon { width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: var(--r-md); background: none; color: var(--text-3); cursor: pointer; }
+.gs-icon:hover, .gs-icon[aria-expanded="true"] { background: var(--bg-3); color: var(--text-1); }
+/* ⋯ menu: a small pop-up under the button (overlay surface, one step up + border) */
+.gs-menu { position: absolute; top: 46px; right: 8px; z-index: 5; min-width: 168px; padding: 4px; border-radius: var(--r-lg);
+  background: var(--surface-overlay); border: 1px solid var(--border-3); box-shadow: 0 12px 32px rgb(0 0 0 / .45); animation: gs-in .14s ease-out; }
+.gs-menu[hidden] { display: none; }
+.gs-menu button { display: flex; align-items: center; gap: 10px; width: 100%; height: 36px; padding: 0 10px; border: 0; border-radius: var(--r-md);
+  background: none; color: var(--text-1); font: 14px var(--font-ui); text-align: left; cursor: pointer; }
+.gs-menu button:hover { background: var(--bg-4); }
+.gs-menu svg.lucide { color: var(--text-2); }
+@keyframes gs-in { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .gs-menu { animation: none; } }
+.gs-bar { height: 6px; margin: 12px 6px 8px; border-radius: 999px; background: var(--bg-3); overflow: hidden; }
+.gs-bar span { display: block; height: 100%; border-radius: inherit; background: var(--text-1); transition: width .4s ease; }
+.gs-list { list-style: none; margin: 0; padding: 0; }
+.gs-step { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 40px; padding: 8px 6px; border: 0; border-radius: var(--r-md);
+  background: none; color: var(--text-2); font: 14px/1.35 var(--font-ui); text-align: left; cursor: pointer; }
+.gs-step:hover { background: var(--bg-2); color: var(--text-1); }
+.gs-check { width: 18px; height: 18px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--border-4); }
+.gs-step:hover .gs-check { border-color: var(--text-3); }
+.gs-label { flex: 1; }
+.gs-mark { flex: none; display: grid; place-items: center; width: 18px; color: var(--text-2); }
+.gs-mark svg, .gs-mark svg.lucide { width: 16px; height: 16px; }
+.gs-mark .mark-claude { color: var(--brand-claude); }
+/* done: filled white check, text struck through and dimmed, moved to the bottom */
+.gs-step.is-done { cursor: default; color: var(--text-4); }
+.gs-step.is-done .gs-label { text-decoration: line-through; text-decoration-color: var(--text-4); }
+.gs-step.is-done:hover { background: none; }
+.gs-step.is-done .gs-check { border-color: var(--text-1); background: var(--text-1); color: var(--bg-0); }
+.gs-step.is-done .gs-check .gs-tick { width: 12px; height: 12px; color: var(--bg-0); }
+.gs-step.is-done .gs-mark, .gs-step.is-done .gs-mark .mark-claude { color: var(--text-4); }
+/* The card pushes the account row to the bottom of the sidebar; when hidden, the next element takes over that push */
+.gs[hidden] + * { margin-top: auto; }
+
+/* rows never touch */
+.gs-menu button + button, .gs-step + .gs-step { margin-top: 2px; }

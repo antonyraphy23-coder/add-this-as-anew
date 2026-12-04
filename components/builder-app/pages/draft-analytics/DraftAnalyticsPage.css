@@ -1,0 +1,26 @@
+/* Analytics (draft): the editor shell with one panel on the left and the editor's chat on the right */
+.page-draft.is-analytics .workspace.an { overflow: hidden; }
+.an-pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-right: 1px solid var(--border-2); }
+.an-head { display: flex; align-items: center; gap: 12px; height: 48px; box-sizing: border-box; flex: none; padding: 0 12px 0 20px; border-bottom: 1px solid var(--border-1); }   /* 48, like the chat bar beside it: their lines meet */
+.an-head h1 { margin: 0; font: 600 var(--fs-lg) var(--font-ui); color: var(--text-1); }
+.an-site { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--border-2);
+  color: var(--text-2); font: var(--fs-sm) var(--font-ui); text-decoration: none; transition: background-color .12s, color .12s; }
+.an-site:hover { background: var(--bg-3); color: var(--text-1); }
+.an-site svg.lucide { width: 14px; height: 14px; }
+.an-none { flex: 1; min-height: 0; display: grid; place-items: center; align-content: center; padding: 40px; overflow-y: auto; }
+.an-head .dr { margin-left: auto; flex: none; }
+.an-head :is(h1, .an-site, .an-online) { flex: none; white-space: nowrap; }
+@media (max-width: 1040px) { .an-online { display: none; } }   /* no room beside the dates */
+.an-online { display: inline-flex; align-items: center; gap: 8px; color: var(--text-2); font-size: var(--fs-sm); }
+.an-online.live .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success-fg); }
+
+/* suggested questions in the empty chat, just above the box */
+.is-analytics .chat .thread:has(.an-suggest) { justify-content: flex-end; }
+.an-suggest { display: grid; gap: 6px; justify-items: start; }
+.an-sk { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 4px 2px; color: var(--text-3); font-size: var(--fs-xs); }
+.an-sk svg.lucide { width: 13px; height: 13px; }
+.an-q { max-width: 100%; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--border-2); background: var(--bg-1); color: var(--text-2);
+  font: var(--fs-sm)/1.35 var(--font-ui); text-align: left; cursor: pointer; transition: background-color .12s, color .12s, border-color .12s; }
+.an-q:hover { background: var(--bg-3); border-color: var(--border-3); color: var(--text-1); }
+.an-q:active { background: var(--bg-2); }
+.an-q:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }

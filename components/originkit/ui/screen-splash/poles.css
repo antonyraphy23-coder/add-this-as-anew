@@ -1,0 +1,62 @@
+/* Logo top, loader bottom: logo, tagline and loader on one centre line. The logo and the loader keep the same
+   distance from their edges; the tagline sits on the exact middle of the screen. Everything arrives in one moment. */
+.splash-poles-take { display: contents; --edge: max(56px, 9vh); }
+.splash-poles-take .page-splash .splash-tagline { display: none; }   /* Text Emerge sets the tagline instead */
+
+.splash-poles-take .page-splash.with-tagline .splash-brand {
+  position: absolute; top: var(--edge); left: 50%;
+  transform: translateX(calc(-50% - 1px));   /* the mark has a little empty space on its left: this centres what you see */
+  gap: 7px; font-size: 32px; white-space: nowrap;
+}
+.splash-poles-take .page-splash.with-tagline .splash-brand img { width: 36px; height: 36px; animation: splash-mark 1.1s cubic-bezier(.16, 1, .3, 1) .2s both; }
+.splash-poles-take .page-splash.with-tagline .splash-word { animation: splash-word 1.1s cubic-bezier(.16, 1, .3, 1) .3s both; }
+
+.splash-poles-take .splash-emerge {
+  position: fixed; left: 50%; top: 50%; z-index: 4; transform: translate(-50%, -50%);
+  margin: 0; width: 10.0714em; max-width: calc(100% - 40px);   /* 423px at 42px */
+  display: grid; justify-items: center;
+  font: 500 min(42px, 8.6vw)/1.1 Inter, var(--font-ui), system-ui, sans-serif;
+  letter-spacing: -0.03em; color: #FFF; text-align: center;
+  pointer-events: none;
+}
+.splash-poles-take .splash-emerge__line { display: block; white-space: nowrap; }
+.splash-poles-take .splash-emerge__word {
+  display: inline-block;
+  animation: splash-poles-word .75s cubic-bezier(.16, 1, .3, 1) both;
+  animation-delay: calc(.22s + var(--d, 0) * 70ms);
+}
+@keyframes splash-poles-word {
+  from { opacity: 0; transform: scale(.55); filter: blur(10px); }
+  60%  { opacity: 1; filter: blur(0); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* spinner: ring above its label, timed to the quicker entrance; it finishes on "Ready" and stays */
+.splash-poles-take .splash-orbit-loader {
+  flex-direction: column; gap: 14px; padding-left: 0; bottom: var(--edge);
+  animation: splash-orbit-in 1s cubic-bezier(.45, 0, .25, 1) .4s both;
+}
+.splash-poles-take .splash-orbit-loader__ring { width: 22px; height: 22px; }
+.splash-poles-take .splash-orbit-loader__labels { justify-items: center; }
+.splash-poles-take .splash-orbit-loader__label { padding-left: 0.28em; }
+.splash-poles-take .splash-orbit-loader__done { animation-delay: 2.4s; }
+.splash-poles-take .splash-orbit-loader__arc { animation: splash-orbit-spin 1.15s linear infinite, splash-orbit-fade .5s ease 2.5s forwards; }
+.splash-poles-take .splash-orbit-loader__label.is-start { animation-delay: 2.9s; }
+.splash-poles-take .splash-orbit-loader__label.is-ready { animation-delay: 3.2s; }
+
+/* hairline: same spot, filled in step with the quicker entrance */
+.splash-poles-take .splash-hp-loader { bottom: var(--edge); animation: splash-hp-in .9s ease-out .2s both, splash-hp-out .8s ease-in 3.6s forwards; }
+.splash-poles-take .splash-hp-fill { animation-duration: 3s; }
+
+@media (max-width: 480px) {
+  .splash-poles-take .page-splash.with-tagline .splash-brand { font-size: 28px; gap: 6px; }
+  .splash-poles-take .page-splash.with-tagline .splash-brand img { width: 32px; height: 32px; }
+  .splash-poles-take .splash-orbit-loader { gap: 12px; }
+  .splash-poles-take .splash-orbit-loader__ring { width: 20px; height: 20px; }
+  .splash-poles-take .splash-orbit-loader__label { padding-left: 0.24em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash-poles-take .splash-emerge__word,
+  .splash-poles-take .page-splash.with-tagline .splash-brand img,
+  .splash-poles-take .page-splash.with-tagline .splash-word { animation: none; }
+}

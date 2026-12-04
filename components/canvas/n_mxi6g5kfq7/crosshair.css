@@ -1,0 +1,50 @@
+/* The crosshair loader: two hairlines, a dot, a lock ring and an Inter chip (X/Y + Loading %). */
+.xh-sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.xh-intro {
+  position: fixed; inset: 0; z-index: 50; overflow: hidden; pointer-events: none;
+  opacity: 0; transition: opacity .35s ease;
+}
+.xh-intro.is-on { opacity: 1; }
+.xh-intro.is-gone { opacity: 0; transition-duration: .6s; }
+.xh-v, .xh-h { position: absolute; left: 0; top: 0; background: var(--xh-line); will-change: transform; }
+.xh-v { width: 1px; height: 100%; margin-left: -.5px; }
+.xh-h { height: 1px; width: 100%; margin-top: -.5px; }
+.xh-pin { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; }
+.xh-dot {
+  position: absolute; left: -2.5px; top: -2.5px; width: 5px; height: 5px;
+  border-radius: 999px; background: var(--xh-dot);
+}
+.xh-ring {
+  position: absolute; left: -13px; top: -13px; width: 26px; height: 26px;
+  border-radius: 999px; border: 1px solid var(--xh-dot); opacity: 0;
+}
+.xh-intro.is-ping .xh-ring { animation: xh-ping .55s cubic-bezier(.16, 1, .3, 1); }
+.xh-intro.is-locked .xh-ring { animation: xh-lock .5s cubic-bezier(.16, 1, .3, 1) forwards; }
+@keyframes xh-ping { from { opacity: .9; transform: scale(.4); } to { opacity: 0; transform: scale(1.6); } }
+@keyframes xh-lock { from { opacity: 0; transform: scale(1.8); } to { opacity: .9; transform: scale(1); } }
+
+.xh-chip {
+  position: absolute; left: 12px; top: 12px;
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  padding: 4px 6px; border-radius: 4px;
+  background: var(--xh-chip-bg); color: var(--xh-chip-fg);
+  font: 500 11px/1.3 Inter, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums; letter-spacing: 0;
+}
+.xh-pct { padding-left: 6px; border-left: 1px solid color-mix(in srgb, currentColor 30%, transparent); opacity: .75; }
+.xh-intro.is-locked .xh-pct { opacity: 1; }
+.xh-pin.is-flip-x .xh-chip { left: auto; right: 12px; }
+.xh-pin.is-flip-y .xh-chip { top: auto; bottom: 12px; }
+
+/* after the intro, the live Axis Cursor (fine pointers only) */
+.xh-live { position: fixed; inset: 0; z-index: 50; pointer-events: none; }
+.xh-live > div { pointer-events: none; }
+@media (hover: hover) and (pointer: fine) {
+  .xh-live ~ *, :has(> .xh-live) { cursor: none; }
+}
+@media (max-width: 480px) {
+  .xh-chip { font-size: 10px; padding: 3px 5px; }
+}

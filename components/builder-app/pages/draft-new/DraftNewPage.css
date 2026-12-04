@@ -1,0 +1,22 @@
+/* Blank draft (first open from "New draft") — page-specific bits of draft/style.css */
+.page-draft-new .preview.blank { background: var(--bg-1); display: grid; place-items: center; }
+.page-draft-new .empty { display: grid; justify-items: center; gap: 6px; text-align: center; }
+.page-draft-new .empty svg { width: 340px; height: auto; margin-bottom: 18px; }
+.page-draft-new .empty b { font: 500 15px/1.4 var(--font-ui); color: var(--text-2); }
+.page-draft-new .empty span { font: 14px/1.4 var(--font-ui); color: var(--text-3); }
+.page-draft-new .thread.blank { justify-content: center; align-items: center; text-align: center; color: var(--text-4); font: 13px/1.5 var(--font-ui); }
+.page-draft-new .btn.primary[disabled] { background: var(--btn-primary-bg); border-color: var(--btn-primary-border); color: var(--btn-disabled-fg); cursor: not-allowed; }   /* blank draft: nothing to publish, grey fill + dim text */
+
+/* New blank draft opened from the tab bar: the empty canvas fades in fresh */
+.page-draft-new .preview.blank.is-new .empty { animation: draft-in .35s ease-out; }
+@keyframes draft-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .page-draft-new .preview.blank.is-new .empty { animation: none; } }
+
+/* canvas illustration (BlankArt.jsx): grey flame, rings breathing around it */
+.page-draft-new .empty svg.ba { width: 340px; height: auto; margin-bottom: 18px; overflow: visible; }
+.ba-logo { filter: grayscale(1) brightness(1.15) contrast(.9); opacity: .55; }
+.ba-ring { animation: ba-breathe 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes ba-breathe { 50% { scale: 1.04; opacity: .55; } }
+.ba-sprite { animation: ba-float 5s ease-in-out infinite; transform-box: fill-box; }
+@keyframes ba-float { 50% { translate: 0 -5px; } }
+@media (prefers-reduced-motion: reduce) { .ba-sprite, .ba-ring { animation: none; } }

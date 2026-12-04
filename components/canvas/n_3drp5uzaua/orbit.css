@@ -1,0 +1,49 @@
+/* Orbit spinner: a thin arc circling a faint track, low and centred, with a tiny caps "Starting up".
+   It eases in under the tagline, keeps turning through the opening, and fades once the logo has settled (~8.9s). */
+.splash-orbit-loader {
+  position: fixed; left: 50%; bottom: max(56px, 9vh); z-index: 5;
+  display: inline-flex; align-items: center; gap: 12px;
+  padding-left: 0.28em; /* balances the label's trailing tracking */
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: splash-orbit-in 1.2s cubic-bezier(.45, 0, .25, 1) .6s both,
+             splash-orbit-out .9s cubic-bezier(.45, 0, .25, 1) 10.2s forwards;
+}
+/* finishing: as the logo settles, the spinning arc fades while the full ring draws closed, and "Starting up" blurs into "Ready" */
+.splash-orbit-loader__done {
+  stroke: #fff;
+  transform: rotate(-90deg); transform-origin: 9px 9px;
+  stroke-dashoffset: 47.13;
+  animation: splash-orbit-close .9s cubic-bezier(.45, 0, .25, 1) 8.2s forwards;
+}
+.splash-orbit-loader__labels { display: grid; justify-items: start; }
+.splash-orbit-loader__labels > .splash-orbit-loader__label { grid-area: 1 / 1; }
+.splash-orbit-loader__label.is-start { animation: splash-orbit-msg-out .5s cubic-bezier(.45, 0, .25, 1) 8.7s forwards; }
+.splash-orbit-loader__label.is-ready { color: #fff; animation: splash-orbit-msg-in .5s cubic-bezier(.45, 0, .25, 1) 9s both; }
+@keyframes splash-orbit-close { to { stroke-dashoffset: 0; } }
+@keyframes splash-orbit-fade { to { opacity: 0; } }
+@keyframes splash-orbit-msg-in  { from { opacity: 0; filter: blur(4px); } to { opacity: 1; filter: blur(0); } }
+@keyframes splash-orbit-msg-out { to { opacity: 0; filter: blur(4px); } }
+.splash-orbit-loader__ring { width: 18px; height: 18px; flex: none; display: block; }
+.splash-orbit-loader__track { stroke: rgb(237 237 237 / .28); }
+.splash-orbit-loader__arc {
+  stroke: #fff;
+  transform-origin: 9px 9px;
+  animation: splash-orbit-spin 1.15s linear infinite, splash-orbit-fade .5s ease 8.3s forwards;   /* fades as the ring closes */
+}
+.splash-orbit-loader__label {
+  font: 500 10.5px/1 Inter, var(--font-ui), system-ui, sans-serif;
+  letter-spacing: 0.28em; text-transform: uppercase; white-space: nowrap;
+  color: rgb(237 237 237 / .82);
+}
+@keyframes splash-orbit-spin { to { transform: rotate(360deg); } }
+@keyframes splash-orbit-in  { from { opacity: 0; filter: blur(4px); } to { opacity: 1; filter: blur(0); } }
+@keyframes splash-orbit-out { from { opacity: 1; filter: blur(0); } to { opacity: 0; filter: blur(4px); visibility: hidden; } }
+@media (max-width: 480px) {
+  .splash-orbit-loader { gap: 10px; bottom: max(40px, 7vh); }
+  .splash-orbit-loader__ring { width: 16px; height: 16px; }
+  .splash-orbit-loader__label { font-size: 10px; letter-spacing: 0.24em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash-orbit-loader__arc { animation-duration: 2.4s; }
+}

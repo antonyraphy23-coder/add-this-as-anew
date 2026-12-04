@@ -1,0 +1,28 @@
+/* /states — index and boards. A stage is the top bar's right end, cropped, holding the real popover. */
+.page-draft.st { display: block; height: auto; min-height: 100vh; overflow: visible; padding: 56px 64px; background: var(--bg-inset); color: var(--text-3); font: var(--fs-sm)/1.5 var(--font-ui); }
+.page-draft.st > * { position: static; }   /* the draft page pins its direct children */
+.st > h1 { margin: 0 0 4px; color: var(--text-1); font: 600 var(--fs-xl) var(--font-ui); }
+.st > h2 { margin: 32px 0 8px; color: var(--text-2); font: 500 var(--fs-sm) var(--font-ui); }
+.st > p { margin: 0 0 32px; }
+.st > p code, .st-index code { color: var(--text-3); font: inherit; }
+.st-back, .st-index a, .st-grid > section > a { color: var(--text-1); text-decoration: none; }
+.st > a:focus-visible, .st-index a:focus-visible, .st-grid > section > a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--r-sm); }
+.st-back { display: inline-block; margin-bottom: 16px; }
+.st-back:hover, .st-grid > section > a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.st-index ul { max-width: 880px; margin: 0; padding: 4px; list-style: none; border-radius: var(--r-xl); background: var(--bg-1); border: 1px solid var(--border-2); }
+.st-index li a { display: grid; grid-template-columns: 220px 1fr auto; gap: 16px; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 11px; }
+.st-index li a:hover { background: var(--bg-3); }
+.st-index li b { font-weight: 500; }
+.st-index li span { color: var(--text-3); }
+
+.st-grid { --w: 420px; --h: 500px; display: grid; grid-template-columns: repeat(auto-fill, var(--w)); gap: 32px 20px; align-items: start; }
+.st-share .st-grid { --w: 540px; --h: 530px; }
+.st-publish .st-grid { --w: 500px; --h: 460px; }
+.st-grid > section { display: grid; gap: 4px; justify-items: start; }
+.st-grid > section > b { margin-top: 8px; color: var(--text-1); font-weight: 500; }
+.st-grid > section > a { display: inline-flex; align-items: center; gap: 4px; }
+.st-grid > section > a svg { width: 14px; height: 14px; }
+.st-stage { position: relative; width: 100%; height: var(--h); box-sizing: border-box; border-radius: var(--r-xl); background: var(--bg-0); border: 1px solid var(--border-2); overflow: hidden; }
+.st-stage .tabbar { position: absolute; inset: 0 0 auto; justify-content: flex-end; height: 50px; padding: 0 12px; background: none; }
+.st-stage .tb-actions { display: flex; gap: 6px; }

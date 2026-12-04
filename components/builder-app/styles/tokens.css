@@ -1,0 +1,142 @@
+/* OriginKit design tokens — the single source of truth.
+   Change a value here and every page that links this file (and the /design-system/ page) updates.
+   Surface values sampled from Replit's dark UI (cool, slightly blue-grey).
+   Rule of thumb (from Replit): each layer sits exactly one step above what it's on;
+   borders separate, text tiers carry hierarchy, color only means something. */
+
+:root {
+  /* Surfaces — back to front */
+  --bg-0: #131314;      /* shell: sidebar, tab bar */
+  --bg-1: #1E1E1F;      /* main panels: projects sheet */
+  --bg-2: #242426;      /* raised: project cards, prompt, banners, layers card, popovers (same cool hue as the other steps) */
+  --bg-3: #29292B;      /* interactive: buttons, sidebar cards, selected nav, active tab */
+  --bg-4: #2F2F31;      /* hover on interactive items; controls on overlays */
+  --bg-5: #363638;      /* controls sitting on an overlay (buttons, tiles in menus) */
+  --bg-6: #3D3D40;      /* hover on overlay controls */
+  --bg-inset: #0F0F10;  /* recessed wells: previews, empty states, inputs */
+
+  /* Elevation — which surface each layer uses. RULE: anything placed on a surface
+     must sit at least TWO steps above it (or one step + a border), never on the same step.
+       shell   bg-0 → controls bg-3
+       panel   bg-1 → controls bg-3
+       overlay bg-2 (menus, popovers, dialogs, pickers) → controls bg-5, borders border-4
+     Disabled = same fill, text-4. Never fade with opacity (it vanishes on dark). */
+  --surface-shell: var(--bg-0);
+  --surface-panel: var(--bg-1);
+  --surface-overlay: var(--bg-2);
+
+  /* Borders — do most of the separating */
+  --border-1: #2A2A2C;  /* subtle dividers */
+  --border-2: #303032;  /* default outline, panel edge */
+  --border-3: #404041;  /* emphasis: buttons, prompt, hover */
+  --border-4: #4E4E51;  /* control edges on overlays */
+
+  /* Text tiers — hierarchy lives here (sampled from Replit) */
+  --text-1: #EBEBEB;    /* titles, primary labels */
+  --text-2: #D3D3D5;    /* body, nav items */
+  --text-3: #8A8C90;    /* meta, placeholders, section labels */
+  --text-4: #77777A;    /* disabled, version */
+
+  /* Action — the one "do this" color (neutral for now) */
+  --action-bg: #F2F2F2;
+  --action-bg-hover: #FFFFFF;
+  --action-fg: #141414;
+  --action-on-light-bg: #141414;   /* primary action sitting on a light surface (hero) */
+  --action-on-light-fg: #FFFFFF;
+  /* Primary button on dark UI — raised dark fill, subtle border, white text */
+  --btn-primary-bg: var(--bg-3);
+  --btn-primary-bg-hover: #303032;
+  --btn-primary-border: var(--border-3);
+  --btn-primary-divider: var(--border-3);   /* split button seam */
+  --btn-primary-fg: #F2F2F2;
+  /* Secondary — one step below: same border, no fill */
+  --btn-secondary-border: var(--btn-primary-border);
+  --btn-secondary-fg: var(--btn-primary-fg);
+  --btn-secondary-bg-hover: var(--bg-4);
+  --btn-disabled-fg: var(--text-4);
+  --row-hover: var(--bg-3);   /* highlight for rows, menu items, ghost buttons */
+  --focus: #F2F2F2;
+  --focus-on-light: #141414;
+
+  /* Status — dark tint + colored text, never a bright fill */
+  --success-fg: #5CC98A;  --success-bg: rgb(60 180 110 / .14);  --success-border: rgb(60 180 110 / .28);
+  --warning-fg: #E8B04A;  --warning-bg: rgb(232 176 74 / .14);  --warning-border: rgb(232 176 74 / .28);
+  --danger-fg:  #F0716B;  --danger-bg:  rgb(240 113 107 / .14); --danger-border:  rgb(240 113 107 / .28);
+  --neutral-fg: var(--text-2); --neutral-bg: var(--bg-3); --neutral-border: var(--border-2);
+
+  /* Fields — inputs, selects, search boxes and joined condition rows. A field is RECESSED into the deepest well
+     (bg-inset) whatever it sits on — cards, menus, popovers, side panels, toolbars — never a button grey. Its edge does
+     the work: border-2 at rest → border-3 on hover → border-4 on focus. Segments inside one field split with --field-border.
+     Buttons are not fields: they keep the control steps (bg-3 on panels, bg-5 on overlays). */
+  --field-bg: var(--bg-inset);
+  --field-bg-panel: var(--bg-inset);
+  --field-border: var(--border-2);
+  --field-border-hover: var(--border-3);
+  --field-border-focus: var(--border-4);
+  --field-placeholder: var(--text-3);
+
+  /* Menus, selects and lists — three layers that must read apart (dark card → raised trigger → floating list):
+       menu card (toolbar menus over content)  → --menu-bg (bg-1), border-3, deep shadow; rows hover bg-3, selected bg-4
+       select trigger (opens a list)           → --select-bg (bg-4) + border-3, hover bg-5 — it's a control, not a text field
+       opened list (dropdown of a select)      → --list-bg (bg-3) + border-4 + shadow; rows hover bg-5, selected bg-6 */
+  --menu-bg: var(--bg-1);
+  --select-bg: var(--bg-4); --select-bg-hover: var(--bg-5); --select-border: var(--border-3);
+  --list-bg: var(--bg-3); --list-border: var(--border-4); --list-row-hover: var(--bg-5); --list-row-selected: var(--bg-6);
+
+  /* Code — syntax colours for the Code view: soft, low-saturation, so code reads as text first and colour only hints at kind. */
+  --code-text: var(--text-2);
+  --code-kw: #B4A2EE;     /* keywords, JSON keys, CSS variables */
+  --code-str: #A3C995;    /* strings */
+  --code-tag: #8DB4E8;    /* JSX / HTML tags */
+  --code-num: #DDB06E;    /* numbers, colours, units */
+  --code-cm: var(--text-4);   /* comments */
+  --code-line: var(--text-4); /* line numbers */
+
+  /* Data viz — charts are greyscale: one ink ramp from white to near-black, same cool hue as the surfaces.
+     Brightest = most / selected, darkest = least / empty. Status colours only on up/down badges.
+       ink 1 → 6: lines and top values → strongest fills → mid → low → faint → empty cells and base dots
+     Bands, grid and area sit just above the panel so they read as structure, not data. */
+  --viz-1: #F2F2F3;     /* line, selected bar, top value, nodes */
+  --viz-2: #C6C6C9;     /* high */
+  --viz-3: #9A9B9F;     /* mid-high */
+  --viz-4: #6E6F73;     /* mid; trend lines */
+  --viz-5: #4B4B4F;     /* low */
+  --viz-6: #333336;     /* empty cells, base map dots, tracks */
+  --viz-grid: var(--border-1);              /* gridlines */
+  --viz-band: #222224;                      /* weekend / range bands on a bg-1 panel */
+  --viz-area: rgb(242 242 243 / .12);       /* fill under a line (fades to 0) */
+  --viz-well: var(--bg-inset);              /* recessed chart backdrop (map) */
+  --viz-up: var(--success-fg);  --viz-up-bg: var(--success-bg);
+  --viz-down: var(--danger-fg); --viz-down-bg: var(--danger-bg);
+
+  /* Spacing — 4px scale. Gaps and padding use these steps */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px;  --space-4: 16px;  --space-5: 20px;
+  --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px;
+
+  /* Shape */
+  /* soft corners across the product (2026-11-30): chips 8 · controls 10 · fields / rows 12 · cards / menus 16 · dialogs 18 */
+  --r-sm: 8px;  --r-md: 10px;  --r-lg: 12px;  --r-xl: 16px;  --r-2xl: 18px;  --r-pill: 999px;
+
+  /* Type */
+  /* Inter everywhere (was IBM Plex Sans), with Framer's character alternates and slightly tight tracking — see base.css body */
+  --font-ui: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-ui);   /* one family everywhere: headings use Inter at 600 */
+  --font-features: 'cv01', 'cv05', 'cv09', 'cv11', 'ss03', 'ss07';
+  --tracking-ui: -0.01em;
+  --fs-xs: 12px;  --fs-sm: 13.5px;  --fs-md: 15px;  --fs-lg: 16px;  --fs-xl: 22px;  --fs-2xl: 34px;
+}
+
+/* Brand marks (provider logos) — not UI colors */
+:root { --brand-claude: #D97757; --brand-openai: var(--text-1); }
+
+/* Overlays (menus, popovers, dialogs, the model picker): controls step up so they
+   never match the surface they sit on. Add a new overlay's class here. */
+.am, .am-sub, .tab-menu, .pm, .new-menu, .ext:not(.page), .sf-dialog, .picker, .theme-menu, [data-surface="overlay"] {
+  --btn-primary-bg: var(--bg-5);
+  --btn-primary-bg-hover: var(--bg-6);
+  --btn-primary-border: var(--border-4);
+  --btn-primary-divider: var(--border-4);
+  --btn-secondary-border: var(--border-4);
+  --btn-secondary-bg-hover: var(--bg-4);
+  --row-hover: var(--bg-4);   /* two steps above the overlay, never one */
+}

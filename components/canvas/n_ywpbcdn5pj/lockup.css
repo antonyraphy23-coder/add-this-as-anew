@@ -1,0 +1,75 @@
+/* Centred lockup: mark, wordmark, hairline divider and two-line tagline as one row, centred, just above the middle of the screen.
+   Every size is a multiple of --u (.64px at a 1280 screen), so the row keeps its proportions from phones to large displays.
+   The orbit loader sits at the bottom of the screen on the same centre line. The fire is the shared one, untouched. Self-contained. */
+.splash-lockup-take {
+  display: contents;
+  --u: min(clamp(.64px, .05vw, .9px), (100vw - 32px) / 700);
+  --glide: cubic-bezier(.25, .6, .3, 1);
+}
+.splash-lockup-take .page-splash :is(.splash-tagline, .splash-brand) { display: none; }   /* the row below sets both */
+
+.splash-lockup {
+  position: fixed; left: 50%; top: calc(50% - var(--u) * 20); z-index: 4; transform: translate(-50%, -100%);   /* rests just above the screen's middle */
+  width: max-content; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; white-space: nowrap;   /* equal sides: the divider is the centre line, right above the loader */
+  pointer-events: none;
+  color: #FFF; font-family: Inter, var(--font-ui), system-ui, sans-serif; font-weight: 500;
+}
+.splash-lockup__brand { display: flex; align-items: center; }
+.splash-lockup__mark { flex: none; width: calc(var(--u) * 84); height: calc(var(--u) * 84); animation: splash-lockup-in 1.5s var(--glide) .1s both; }
+.splash-lockup__name {
+  margin-left: calc(var(--u) * 14); font-size: calc(var(--u) * 60); line-height: 1; letter-spacing: -0.04em;
+  animation: splash-lockup-in 1.5s var(--glide) .2s both;
+}
+.splash-lockup__tagline { margin: 0; font-size: calc(var(--u) * 28); line-height: 1.2; letter-spacing: -0.02em; }
+.splash-lockup__line { display: block; white-space: nowrap; }
+.splash-lockup__word {
+  display: inline-block;
+  animation: splash-lockup-in 1.5s var(--glide) both;
+  animation-delay: calc(.45s + var(--i) * 70ms);
+}
+@keyframes splash-lockup-in {
+  from { opacity: 0; transform: translateY(.2em); filter: blur(7px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* a plain, still divider between name and tagline */
+.splash-lockup__rule {
+  flex: none; width: 1px; height: calc(var(--u) * 67); margin: 0 calc(var(--u) * 38);
+  background: rgb(237 237 237 / .28); animation: splash-lockup-fade 1s ease-out .35s both;
+}
+@keyframes splash-lockup-fade { from { opacity: 0; } }
+
+/* orbit loader: the arc circles, the ring closes as "Starting up" turns into "Ready", then it opens and circles again */
+.splash-lockup__orbit {
+  --cycle: 6.9s;   /* six turns of the arc */
+  position: fixed; left: 50%; bottom: max(56px, 9vh); z-index: 4; transform: translateX(-50%);
+  display: grid; justify-items: center; gap: 14px; pointer-events: none;
+  animation: splash-lockup-fade 1s cubic-bezier(.45, 0, .25, 1) .6s both;
+}
+.splash-lockup__ring { display: block; width: 22px; height: 22px; }
+.splash-lockup__ring circle { stroke: #FFF; stroke-width: 1.25; stroke-linecap: round; transform-origin: 9px 9px; }
+.splash-lockup__ring .is-track { stroke: rgb(237 237 237 / .28); }
+.splash-lockup__ring .is-arc { stroke-dasharray: 11.8 47.1; animation: splash-lockup-spin 1.15s linear infinite, splash-lockup-start var(--cycle) ease infinite; }
+.splash-lockup__ring .is-done { stroke-dasharray: 47.13 47.13; transform: rotate(-90deg); animation: splash-lockup-close var(--cycle) cubic-bezier(.45, 0, .25, 1) infinite both; }
+.splash-lockup__labels { display: grid; justify-items: center; }
+.splash-lockup__labels > span {
+  grid-area: 1 / 1; padding-left: .28em;   /* balances the trailing tracking */
+  font: 500 10.5px/1 Inter, var(--font-ui), system-ui, sans-serif; letter-spacing: .28em; text-transform: uppercase; white-space: nowrap; color: #EDEDED;
+}
+.splash-lockup__labels .is-start { animation: splash-lockup-start var(--cycle) ease infinite; }
+.splash-lockup__labels .is-ready { opacity: 0; animation: splash-lockup-ready var(--cycle) ease infinite; }
+@keyframes splash-lockup-spin { to { transform: rotate(360deg); } }
+@keyframes splash-lockup-start { 0%, 60% { opacity: 1; } 67%, 93% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes splash-lockup-ready { 0%, 67% { opacity: 0; } 74%, 88% { opacity: 1; } 94%, 100% { opacity: 0; } }
+@keyframes splash-lockup-close {
+  0%, 58%  { stroke-dashoffset: 47.13; opacity: 0; }
+  59%      { stroke-dashoffset: 47.13; opacity: 1; }
+  72%, 88% { stroke-dashoffset: 0; opacity: 1; }
+  95%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-lockup__mark, .splash-lockup__name, .splash-lockup__word, .splash-lockup__rule, .splash-lockup__orbit,
+  .splash-lockup__ring .is-arc, .splash-lockup__ring .is-done, .splash-lockup__labels > span { animation: none; }
+  .splash-lockup__ring .is-done { opacity: 0; }
+}

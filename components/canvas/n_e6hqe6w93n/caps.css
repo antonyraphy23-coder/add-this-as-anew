@@ -1,0 +1,104 @@
+/* Take "Ember ignite": caps, tracked, one line at a time in the same place.
+   "IF YOU CAN" / "YOU CAN" arrive dim grey; "IMAGINE IT," and "BUILD IT." then catch fire —
+   a flame-orange gradient with a soft glow that flickers once and settles. The background fire
+   brightens as "BUILD IT." lands; the flame mark flares like an ember before its glide-and-unveil. */
+.splash-ember-take { display: contents; }
+.splash-ember-take .page-splash .splash-tagline {
+  font: 600 17px/1.6 Inter, var(--font-ui), system-ui, sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding-left: 0.22em;
+  display: grid; justify-items: center;
+  opacity: 1; animation: none;
+}
+.splash-ember-take .page-splash .splash-tagline > span {
+  grid-area: 1 / 1; white-space: nowrap; will-change: opacity, transform;
+  animation: ember-line 2.8s cubic-bezier(.45, 0, .25, 1) both;
+}
+.splash-ember-take .page-splash .splash-tagline > .splash-tl-1 { animation-delay: .4s; }
+.splash-ember-take .page-splash .splash-tagline > .splash-tl-2 { animation-delay: 3.4s; }
+
+/* the quiet words: dim grey, they never light */
+.splash-ember-take .page-splash .splash-tl-1 .splash-tw:nth-child(-n+3),
+.splash-ember-take .page-splash .splash-tl-2 .splash-tw:nth-child(-n+2) { color: rgb(237 237 237 / .32); }
+
+/* the key words: start as the same dim grey, then ignite into the flame gradient */
+.splash-ember-take .page-splash .splash-tl-1 .splash-tw:nth-child(n+4),
+.splash-ember-take .page-splash .splash-tl-2 .splash-tw:nth-child(n+3) {
+  display: inline-block;
+  background: linear-gradient(100deg, #ffd27a 0%, #ff9a3c 35%, #ff5a1f 65%, #ffb347 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  color: rgb(237 237 237 / .32);
+  animation: ember-ignite 1.3s cubic-bezier(.3, 0, .2, 1) both;
+}
+.splash-ember-take .page-splash .splash-tl-1 .splash-tw:nth-child(4) { animation-delay: 1.35s; }
+.splash-ember-take .page-splash .splash-tl-1 .splash-tw:nth-child(5) { animation-delay: 1.47s; }
+.splash-ember-take .page-splash .splash-tl-2 .splash-tw:nth-child(3) { animation-delay: 4.3s; animation-name: ember-ignite-hot; }
+.splash-ember-take .page-splash .splash-tl-2 .splash-tw:nth-child(4) { animation-delay: 4.42s; animation-name: ember-ignite-hot; }
+
+@keyframes ember-ignite {
+  0%   { color: rgb(237 237 237 / .32); background-position: 100% 0; filter: drop-shadow(0 0 0 rgb(255 110 40 / 0)); }
+  30%  { color: transparent; filter: drop-shadow(0 0 14px rgb(255 120 40 / .75)); }
+  42%  { color: transparent; filter: drop-shadow(0 0 4px rgb(255 120 40 / .3)); opacity: .82; }   /* the one flicker */
+  54%  { color: transparent; filter: drop-shadow(0 0 12px rgb(255 120 40 / .65)); opacity: 1; }
+  100% { color: transparent; background-position: 0 0; filter: drop-shadow(0 0 8px rgb(255 110 40 / .45)); }
+}
+/* "BUILD IT." burns a little hotter */
+@keyframes ember-ignite-hot {
+  0%   { color: rgb(237 237 237 / .32); background-position: 100% 0; filter: drop-shadow(0 0 0 rgb(255 110 40 / 0)); }
+  30%  { color: transparent; filter: drop-shadow(0 0 18px rgb(255 130 50 / .9)); }
+  42%  { color: transparent; filter: drop-shadow(0 0 5px rgb(255 130 50 / .35)); opacity: .8; }
+  54%  { color: transparent; filter: drop-shadow(0 0 15px rgb(255 130 50 / .8)); opacity: 1; }
+  100% { color: transparent; background-position: 0 0; filter: drop-shadow(0 0 11px rgb(255 120 40 / .6)); }
+}
+@keyframes ember-line {
+  0%   { opacity: 0; transform: translateY(6px); filter: blur(6px); }
+  26%  { opacity: 1; transform: none; filter: blur(0); }
+  76%  { opacity: 1; transform: none; filter: blur(0); }
+  100% { opacity: 0; transform: translateY(-8px); filter: blur(8px); }
+}
+
+/* the background fire swells a touch as "BUILD IT." lands, then holds a little brighter */
+.splash-ember-take .page-splash .splash-fire > * {
+  animation: ember-fire 2.4s cubic-bezier(.3, 0, .2, 1) 4.2s both;
+}
+@keyframes ember-fire {
+  0%   { filter: brightness(1) saturate(1); }
+  35%  { filter: brightness(1.35) saturate(1.2); }
+  100% { filter: brightness(1.15) saturate(1.1); }
+}
+
+/* the logo: an ember flares in the centre, settles into the mark, which glides left as "OriginKit" unveils */
+.splash-ember-take .page-splash.with-tagline .splash-brand {
+  --mark-shift: calc((8px + 3.585em) / 2);
+}
+.splash-ember-take .page-splash.with-tagline .splash-brand img {
+  animation: ember-mark 2.8s cubic-bezier(.65, 0, .35, 1) 6.2s both;
+}
+.splash-ember-take .page-splash.with-tagline .splash-word {
+  animation: ember-word 1.3s cubic-bezier(.65, 0, .35, 1) 7.7s both;
+}
+@keyframes ember-mark {
+  0%   { opacity: 0; transform: translateX(var(--mark-shift)) scale(.35); filter: brightness(2.2) drop-shadow(0 0 0 rgb(255 120 40 / 0)); }
+  14%  { opacity: 1; transform: translateX(var(--mark-shift)) scale(1.12); filter: brightness(1.8) drop-shadow(0 0 22px rgb(255 120 40 / .9)); }
+  22%  { opacity: .85; transform: translateX(var(--mark-shift)) scale(.97); filter: brightness(1.2) drop-shadow(0 0 8px rgb(255 120 40 / .45)); }
+  32%  { opacity: 1; transform: translateX(var(--mark-shift)) scale(1); filter: brightness(1) drop-shadow(0 0 10px rgb(255 120 40 / .4)); }
+  50%  { opacity: 1; transform: translateX(var(--mark-shift)); filter: brightness(1) drop-shadow(0 0 8px rgb(255 120 40 / .3)); }
+  100% { opacity: 1; transform: none; filter: brightness(1) drop-shadow(0 0 0 rgb(255 120 40 / 0)); }
+}
+@keyframes ember-word {
+  from { opacity: 0; transform: translateX(var(--mark-shift)); filter: blur(6px); clip-path: inset(-12px 100% -12px -12px); }
+  to   { opacity: 1; transform: none; filter: blur(0); clip-path: inset(-12px -12px -12px -12px); }
+}
+
+@media (max-width: 480px) {
+  .splash-ember-take .page-splash .splash-tagline { font-size: 14px; letter-spacing: 0.18em; padding-left: 0.18em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash-ember-take .page-splash .splash-fire > *,
+  .splash-ember-take .page-splash.with-tagline .splash-brand img,
+  .splash-ember-take .page-splash.with-tagline .splash-word,
+  .splash-ember-take .page-splash .splash-tagline > span,
+  .splash-ember-take .page-splash .splash-tagline .splash-tw { animation: none; }
+}

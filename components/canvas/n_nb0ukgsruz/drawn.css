@@ -1,0 +1,61 @@
+/* Take: "Tagline, drawn in" — the tagline arrives the way the builder's Canvas draws a design as it's built:
+   word by word, a thin outline traces round the word's place first, then the word rises out of a soft blur into it
+   and the outline lets go. Each line then leaves in a blur, as before; the logo follows as in the caps take. */
+
+/* the line itself stays up while its words draw in, then dissolves (no fade-in or zoom of its own: the words carry it) */
+.splash-build-take .page-splash .splash-tagline > span {
+  animation: splash-build-line 2.8s cubic-bezier(.45, 0, .25, 1) both;
+}
+.splash-build-take .page-splash .splash-tw {
+  position: relative; display: inline-block;
+  animation: splash-build-word .42s cubic-bezier(.22, 1, .36, 1) both;
+}
+/* the outline: drawn from its top-left corner round to the full box, held a beat, then let go */
+.splash-build-take .page-splash .splash-tw::before {
+  content: ""; position: absolute; inset: -5px -4px -4px -4px; pointer-events: none;
+  border: 1px solid rgb(255 122 46 / .9); border-radius: 3px;
+  background: rgb(255 122 46 / .07);
+  clip-path: inset(0 100% 100% 0);
+  animation: splash-build-outline 1.05s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+/* timing: outlines step .2s apart; each word follows its outline by .24s (as the Canvas does) */
+.splash-build-take .page-splash .splash-tl-1 .splash-tw:nth-child(1)::before { animation-delay: .40s; }
+.splash-build-take .page-splash .splash-tl-1 .splash-tw:nth-child(2)::before { animation-delay: .60s; }
+.splash-build-take .page-splash .splash-tl-1 .splash-tw:nth-child(3)::before { animation-delay: .80s; }
+.splash-build-take .page-splash .splash-tl-1 .splash-tw:nth-child(4)::before { animation-delay: 1.00s; }
+.splash-build-take .page-splash .splash-tl-1 .splash-tw:nth-child(5)::before { animation-delay: 1.20s; }
+.splash-build-take .page-splash .splash-tl-1 .splash-tw:nth-child(1) { animation-delay: .64s; }
+.splash-build-take .page-splash .splash-tl-1 .splash-tw:nth-child(2) { animation-delay: .84s; }
+.splash-build-take .page-splash .splash-tl-1 .splash-tw:nth-child(3) { animation-delay: 1.04s; }
+.splash-build-take .page-splash .splash-tl-1 .splash-tw:nth-child(4) { animation-delay: 1.24s; }
+.splash-build-take .page-splash .splash-tl-1 .splash-tw:nth-child(5) { animation-delay: 1.44s; }
+.splash-build-take .page-splash .splash-tl-2 .splash-tw:nth-child(1)::before { animation-delay: 3.40s; }
+.splash-build-take .page-splash .splash-tl-2 .splash-tw:nth-child(2)::before { animation-delay: 3.60s; }
+.splash-build-take .page-splash .splash-tl-2 .splash-tw:nth-child(3)::before { animation-delay: 3.80s; }
+.splash-build-take .page-splash .splash-tl-2 .splash-tw:nth-child(4)::before { animation-delay: 4.00s; }
+.splash-build-take .page-splash .splash-tl-2 .splash-tw:nth-child(1) { animation-delay: 3.64s; }
+.splash-build-take .page-splash .splash-tl-2 .splash-tw:nth-child(2) { animation-delay: 3.84s; }
+.splash-build-take .page-splash .splash-tl-2 .splash-tw:nth-child(3) { animation-delay: 4.04s; }
+.splash-build-take .page-splash .splash-tl-2 .splash-tw:nth-child(4) { animation-delay: 4.24s; }
+
+@keyframes splash-build-word {
+  from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes splash-build-outline {
+  0%   { opacity: 1; clip-path: inset(0 100% 100% 0); }
+  38%  { opacity: 1; clip-path: inset(0 0 0 0); }
+  62%  { opacity: 1; clip-path: inset(0 0 0 0); }
+  100% { opacity: 0; clip-path: inset(0 0 0 0); }
+}
+@keyframes splash-build-line {
+  0%, 72% { opacity: 1; filter: blur(0); }
+  100%    { opacity: 0; filter: blur(14px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-build-take .page-splash .splash-tw::before { display: none; }
+  .splash-build-take .page-splash .splash-tw { animation-name: splash-build-fade; filter: none; }
+  @keyframes splash-build-fade { from { opacity: 0; } to { opacity: 1; } }
+}

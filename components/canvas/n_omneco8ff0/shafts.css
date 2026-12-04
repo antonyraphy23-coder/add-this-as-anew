@@ -1,0 +1,91 @@
+/* Light shafts in the fire: "OriginKit" as a wide comb of light, added onto the fire and tinted by it; the mark sits on the
+   screen's centre, the tagline under it, the orbit loader at the bottom. The fire is the shared one, untouched. Self-contained. */
+.splash-shafts-take {
+  display: contents;
+  --mark: clamp(52px, 5.3vw, 90px);
+  --glide: cubic-bezier(.25, .6, .3, 1);
+  --show: .55;  /* the whole word's opacity, tips and body together */
+  --tips: .9;   /* how bright the letters' tips are */
+  --word: .36;  /* how strongly the body of the big word shows over the fire; its tips are lit on their own */
+}
+.splash-shafts-take .page-splash :is(.splash-tagline, .splash-brand) { display: none; }   /* both are set below */
+
+/* the word: black adds nothing in screen, so only its light lands on the fire. It's uncovered from the flames upward. */
+.splash-shafts__word {
+  position: fixed; inset: 0; z-index: 3; mix-blend-mode: screen; opacity: var(--show);
+  -webkit-mask: linear-gradient(to top, #000 50%, transparent 78%) 0 100% / 100% 200% no-repeat;
+  mask: linear-gradient(to top, #000 50%, transparent 78%) 0 100% / 100% 200% no-repeat;
+  animation: splash-shafts-light 2.8s cubic-bezier(.45, 0, .2, 1) .2s both;
+}
+@keyframes splash-shafts-light {
+  from { opacity: 0; -webkit-mask-position: 0 0; mask-position: 0 0; }
+  to   { opacity: var(--show); -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+}
+/* the live fire (FireLight) colours the white shafts: gold where a flame stands under a letter, ember red away from it */
+.splash-shafts__word > [role="img"] { filter: brightness(2.1); }   /* the white shafts only, so the fire's colours stay true */
+.splash-shafts__lights { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; }
+.splash-shafts__lights canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.splash-shafts__light { filter: brightness(var(--word)); }
+.splash-shafts__tips { mix-blend-mode: screen; opacity: var(--tips); }
+/* gradient overlay (black is clear in screen): the word melts away downward into the fire, and the streaks fade out at the top;
+   the second one keeps it quiet behind the mark and tagline */
+.splash-shafts__word::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgb(0 0 0 / .8) 0%, rgb(0 0 0 / .1) 13%, rgb(0 0 0 / .12) 20%, rgb(0 0 0 / .62) 31%, rgb(0 0 0 / .82) 42%, rgb(0 0 0 / .88) 100%),
+    radial-gradient(ellipse 34% 21% at 50% 57%, rgb(0 0 0 / .85) 0%, rgb(0 0 0 / .75) 35%, rgb(0 0 0 / .3) 70%, rgb(0 0 0 / 0) 100%);
+}
+
+.splash-shafts__mark {
+  position: fixed; left: 50%; top: 50%; z-index: 4; width: var(--mark); height: var(--mark);
+  margin: calc(var(--mark) / -2) 0 0 calc(var(--mark) / -2); pointer-events: none;
+  animation: splash-shafts-in 1.5s var(--glide) .9s both;
+}
+.splash-shafts__tagline {
+  position: fixed; left: 0; right: 0; top: calc(50% + var(--mark) / 2 + 22px); z-index: 4; margin: 0; padding: 0 20px;
+  text-align: center; text-wrap: balance; pointer-events: none; color: #FFF;
+  font: 500 clamp(17px, 1.7vw, 28px)/1.3 Inter, var(--font-ui), system-ui, sans-serif; letter-spacing: -0.02em;
+}
+.splash-shafts__w { display: inline-block; animation: splash-shafts-in 1.5s var(--glide) both; animation-delay: calc(1.3s + var(--i) * 70ms); }
+@keyframes splash-shafts-in {
+  from { opacity: 0; transform: translateY(.2em); filter: blur(7px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* orbit loader: the arc circles, the ring closes as "Starting up" turns into "Ready", then it opens and circles again */
+.splash-shafts__orbit {
+  --cycle: 6.9s;   /* six turns of the arc */
+  position: fixed; left: 50%; bottom: max(56px, 9vh); z-index: 4; transform: translateX(-50%);
+  display: grid; justify-items: center; gap: 14px; pointer-events: none;
+  animation: splash-shafts-fade 1s cubic-bezier(.45, 0, .25, 1) 1.8s both;
+}
+@keyframes splash-shafts-fade { from { opacity: 0; } }
+.splash-shafts__ring { display: block; width: 22px; height: 22px; }
+.splash-shafts__ring circle { stroke: #FFF; stroke-width: 1.25; stroke-linecap: round; transform-origin: 9px 9px; }
+.splash-shafts__ring .is-track { stroke: rgb(237 237 237 / .28); }
+.splash-shafts__ring .is-arc { stroke-dasharray: 11.8 47.1; animation: splash-shafts-spin 1.15s linear infinite, splash-shafts-start var(--cycle) ease infinite; }
+.splash-shafts__ring .is-done { stroke-dasharray: 47.13 47.13; transform: rotate(-90deg); animation: splash-shafts-close var(--cycle) cubic-bezier(.45, 0, .25, 1) infinite both; }
+.splash-shafts__labels { display: grid; justify-items: center; }
+.splash-shafts__labels > span {
+  grid-area: 1 / 1; padding-left: .28em;   /* balances the trailing tracking */
+  font: 500 10.5px/1 Inter, var(--font-ui), system-ui, sans-serif; letter-spacing: .28em; text-transform: uppercase; white-space: nowrap; color: #EDEDED;
+}
+.splash-shafts__labels .is-start { animation: splash-shafts-start var(--cycle) ease infinite; }
+.splash-shafts__labels .is-ready { opacity: 0; animation: splash-shafts-ready var(--cycle) ease infinite; }
+@keyframes splash-shafts-spin { to { transform: rotate(360deg); } }
+@keyframes splash-shafts-start { 0%, 60% { opacity: 1; } 67%, 93% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes splash-shafts-ready { 0%, 67% { opacity: 0; } 74%, 88% { opacity: 1; } 94%, 100% { opacity: 0; } }
+@keyframes splash-shafts-close {
+  0%, 58%  { stroke-dashoffset: 47.13; opacity: 0; }
+  59%      { stroke-dashoffset: 47.13; opacity: 1; }
+  72%, 88% { stroke-dashoffset: 0; opacity: 1; }
+  95%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+/* thinner letters carry less light */
+@media (max-width: 600px) { .splash-shafts-take { --show: .65; --word: .5; } }
+@media (prefers-reduced-motion: reduce) {
+  .splash-shafts__word, .splash-shafts__mark, .splash-shafts__w, .splash-shafts__orbit,
+  .splash-shafts__ring .is-arc, .splash-shafts__ring .is-done, .splash-shafts__labels > span { animation: none; }
+  .splash-shafts__ring .is-done { opacity: 0; }
+}

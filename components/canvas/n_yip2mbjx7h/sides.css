@@ -1,0 +1,73 @@
+/* Logo left, tagline right: top-aligned on one line of type, just above the screen's middle, the same distance from their edges and the same type size.
+   The fire is the shared one, untouched. Self-contained. */
+.splash-sides-take {
+  display: contents;
+  --side: clamp(20px, 4.5vw, 96px);
+  --size: clamp(18px, 2.2vw, 34px);
+  --top: calc(50% - var(--size) * 3.2);   /* two tagline lines (2.2) and one size of clear space above the middle */
+  --glide: cubic-bezier(.25, .6, .3, 1);
+}
+.splash-sides-take .page-splash .splash-tagline { display: none; }
+
+.splash-sides-take .page-splash.with-tagline .splash-brand {
+  position: absolute; left: var(--side); top: calc(var(--top) + var(--size) * .55); transform: translateY(-50%);   /* "OriginKit" shares the tagline's first line */
+  gap: .24em; white-space: nowrap;
+  font-size: var(--size); letter-spacing: -0.04em;
+}
+/* the mark's own empty edge is pulled out, so the flame itself starts on the margin */
+.splash-sides-take .page-splash.with-tagline .splash-brand img { width: 1.55em; height: 1.55em; margin-left: -.1em; }
+.splash-sides-take .page-splash.with-tagline .splash-brand img { animation: splash-sides-in 1.5s var(--glide) .1s both; }
+.splash-sides-take .page-splash.with-tagline .splash-word { animation: splash-sides-in 1.5s var(--glide) .2s both; }
+
+.splash-sides__right { position: fixed; right: var(--side); top: var(--top); z-index: 4; pointer-events: none; }
+.splash-sides__tagline {
+  margin: 0; text-align: left; color: #FFF; pointer-events: none;
+  font: 500 var(--size)/1.1 Inter, var(--font-ui), system-ui, sans-serif; letter-spacing: -0.03em;
+}
+.splash-sides__line { display: block; white-space: nowrap; }
+.splash-sides__word {
+  display: inline-block; will-change: opacity, transform, filter;
+  animation: splash-sides-in 1.5s var(--glide) both;
+  animation-delay: calc(.35s + var(--i) * 70ms);   /* reads left to right, line one into line two */
+}
+@keyframes splash-sides-in {
+  from { opacity: 0; transform: translateY(.2em); filter: blur(7px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* hairline loader: the "Hairline progress" line (weight, glint, fill and fade), as wide as the tagline.
+   It fills from the left and fades away; the fill resets while the line is invisible, then it runs again. */
+.splash-sides__loader {
+  position: relative; height: 1.5px; margin-top: calc(var(--size) * .7); overflow: hidden;
+  border-radius: 999px; background: rgb(237 237 237 / .28);
+  animation: splash-sides-show 4.8s .4s infinite both;
+}
+.splash-sides__fill {
+  position: absolute; inset: 0; border-radius: inherit;
+  background: #C9C9C9;   /* a light grey, a step off the white tagline */
+  transform-origin: left center;
+  animation: splash-sides-fill 4.8s .4s infinite both;
+}
+.splash-sides__fill::after {
+  content: ""; position: absolute; right: 0; top: -1px; width: 18px; height: 3px;
+  background: radial-gradient(closest-side, rgb(255 255 255 / .8), transparent);
+}
+@keyframes splash-sides-fill {
+  0%        { transform: scaleX(0); animation-timing-function: cubic-bezier(.33, .08, .3, 1); }
+  64%, 100% { transform: none; }
+}
+@keyframes splash-sides-show {
+  0%        { opacity: 0; animation-timing-function: ease-out; }
+  14%, 74%  { opacity: 1; animation-timing-function: ease-in; }
+  92%, 100% { opacity: 0; }
+}
+
+/* phones keep the two sides, at a size that leaves clear space between them */
+@media (max-width: 600px) {
+  .splash-sides-take { --size: clamp(14px, 4.1vw, 18px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash-sides__word, .splash-sides__loader, .splash-sides__fill,
+  .splash-sides-take .page-splash.with-tagline .splash-brand img,
+  .splash-sides-take .page-splash.with-tagline .splash-word { animation: none; }
+}

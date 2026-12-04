@@ -1,0 +1,153 @@
+/* Tab bar "+" menu — Reopen last project · New blank draft · New project (tokens from /ds/tokens.css) */
+.tabbar { position: relative; }
+.tab-menu { position: absolute; z-index: 60; top: calc(100% - 2px); width: 300px; padding: 6px; border-radius: var(--r-xl);
+  background: var(--surface-overlay); border: 1px solid var(--border-3); box-shadow: 0 18px 44px rgb(0 0 0 / .5); animation: tm-in .12s ease-out; }
+.tab-menu[hidden] { display: none; }
+@keyframes tm-in { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .tab-menu { animation: none; } }
+.tab-menu .tmi { display: flex; align-items: center; gap: 12px; width: 100%; height: 36px; padding: 0 10px; border: 0; border-radius: var(--r-md);
+  background: none; color: var(--text-2); font: 14px var(--font-ui); text-align: left; cursor: pointer; }
+.tab-menu .tmi:hover:not(:disabled), .tab-menu .tmi:focus-visible { background: var(--row-hover); color: var(--text-1); outline: none; }
+.tab-menu .tmi:disabled { color: var(--text-4); cursor: default; }
+.tab-menu .tmi svg { width: 16px; height: 16px; flex: none; color: var(--text-3); }
+.tab-menu .tmi:hover:not(:disabled) svg { color: var(--text-1); }
+.tab-menu kbd { margin-left: auto; font: 12px var(--font-ui); color: var(--text-4); letter-spacing: .04em; }
+.tab-menu .tm-sep { height: 1px; margin: 6px 4px; background: var(--border-2); }   /* border-2: reads on the overlay grey without shouting */
+.tb-btn[aria-expanded="true"] { background: var(--bg-3); color: var(--text-1); }
+/* Tabs: close (×), rename (double-click), hover preview */
+.tabbar .tab { position: relative; max-width: 220px; user-select: none; }
+.tabbar .tab:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.tab .tab-label { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; border-radius: 4px; outline: none; }
+.tab .tab-label[contenteditable="plaintext-only"], .tab .tab-label[contenteditable="true"] {
+  text-overflow: clip; user-select: text; cursor: text; padding: 1px 4px; margin: -1px -4px;
+  background: var(--bg-inset); box-shadow: 0 0 0 1px var(--border-3); color: var(--text-1); }
+.tab .tab-x { width: 18px; height: 18px; margin: 0 -6px 0 2px; flex: none; display: grid; place-items: center; border-radius: 4px; color: var(--text-3); visibility: hidden; }
+.tab:hover .tab-x, .tab.active .tab-x, .tab:focus-within .tab-x { visibility: visible; }
+.tab .tab-x:hover { background: var(--bg-5); color: var(--text-1); }
+.tab .tab-x svg { width: 12px; height: 12px; }
+.tab-card { position: absolute; z-index: 55; top: calc(100% + 2px); width: 300px; padding: 8px 8px 12px; border-radius: var(--r-xl);
+  background: var(--surface-overlay); border: 1px solid var(--border-3); box-shadow: 0 18px 44px rgb(0 0 0 / .5); pointer-events: none; animation: tm-in .12s ease-out; }
+.tab-card[hidden] { display: none; }
+.tc-thumb { aspect-ratio: 16 / 9; border-radius: var(--r-lg); background: var(--bg-inset) center / cover no-repeat; border: 1px solid var(--border-1); margin-bottom: 10px; }
+.tc-thumb.empty { display: grid; grid-template-rows: 14px 8px 8px; align-content: center; gap: 6px; padding: 0 28%; }
+.tc-thumb.empty span { display: block; border-radius: 3px; background: var(--bg-3); }
+.tc-thumb.empty span:nth-child(2) { width: 70%; } .tc-thumb.empty span:nth-child(3) { width: 45%; }
+.tc-name { padding: 0 4px; font: 500 14px/1.3 var(--font-ui); color: var(--text-1); }
+.tc-meta { padding: 2px 4px 0; font: 13px var(--font-ui); color: var(--text-3); }
+
+/* Shared tab bar basics, so any page can carry the tab bar (homes also style it in their own sheets) */
+.tabbar { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px 0 17px; background: var(--bg-0); font: 13px var(--font-ui); color: var(--text-3); }
+.tabbar .tb-btn { width: 26px; height: 26px; border: 0; border-radius: var(--r-md); display: grid; place-items: center; background: none; color: var(--text-4); cursor: pointer; }
+.tabbar .tb-btn:hover { background: var(--bg-2); color: var(--text-2); }
+.tabbar .tb-btn svg.lucide { width: 15px; height: 15px; stroke-width: 1.6; }
+.tabbar .tb-btn:last-of-type svg.lucide { width: 17px; height: 17px; }
+.tabbar .tab { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border: 0; border-radius: var(--r-md); background: none; color: var(--text-2); font: inherit; cursor: pointer; text-decoration: none; }
+.tabbar .tab.active { background: var(--bg-3); color: var(--text-1); }
+.tabbar .tab .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--success-fg); }
+
+
+/* Onlook-style tabs: fixed-width full-height blocks with dividers; name on the left,
+   close (×) pushed to the right edge and shown on hover; active tab is a lighter block. */
+.tabbar { align-items: stretch; gap: 0; }
+.tabbar > .tb-btn, .tabbar > .tb-spacer, .tabbar > .tb-actions { align-self: center; }
+.tabbar > .tb-btn[aria-label="New tab"] { margin-left: 8px; }
+.tabbar > .tb-btn[aria-label="Forward"] { margin-right: 8px; }
+.tabbar .tab { width: 220px; min-width: 120px; max-width: 220px; height: auto; flex: 0 1 220px; gap: 10px; padding: 0 5px 0 14px;
+  border-radius: 0; border-left: 1px solid var(--border-1); color: var(--text-3); }
+.tabbar .tab:last-of-type, .tabbar .tab + .tb-btn { border-right: 0; }
+.tabbar .tab:hover { background: var(--bg-1); color: var(--text-2); }
+.tabbar .tab.active { background: var(--bg-3); color: var(--text-1); }
+.tabbar .tab.active + .tab, .tabbar .tab.active { border-left-color: transparent; }
+.tabbar .tab .tab-label { flex: 1; min-width: 0; }
+.tabbar .tab .tab-x { margin: 0 0 0 auto; width: 22px; height: 22px; visibility: hidden; }
+.tabbar .tab:hover .tab-x, .tabbar .tab:focus-within .tab-x { visibility: visible; }
+.tabbar .tab .tab-x:hover { background: var(--bg-5); color: var(--text-1); }
+.tabbar .tab:focus-visible { outline-offset: -2px; }
+
+/* Home button (house icon) before the project tabs. Projects save to the cloud, so there is no "Local" tab. */
+.tabbar .tb-home { margin: 0 4px 0 2px; align-self: center; }
+.tabbar .tb-home[aria-current="page"] { color: var(--text-1); }
+.tabbar .tb-home + .tab { margin-left: 4px; border-left-color: var(--border-1); }   /* 8px from Home */
+.tabbar .tb-home + .tab.active { margin-left: 14px; border-left-color: transparent; }   /* 8px from Home after the 10px foot */
+
+/* Close (×): clearly visible on hover, on every tab.
+   Busy tab: a spinner sits in the ×'s place; hovering shows the × again (like Onlook). */
+.tabbar .tab .tab-x { width: 20px; height: 20px; margin-right: 0; border-radius: var(--r-sm);   /* rounded-chip (DESIGN.md: a tab chip's ✕) */   /* 5px from the tab's top and right edge */ color: var(--text-2); }
+.tabbar .tab .tab-x svg { width: 14px; height: 14px; stroke-width: 2; }
+.tabbar .tab.active .tab-x { color: var(--text-1); }   /* × only on hover, even on the active tab */
+.tabbar .tab .tab-x:hover { background: var(--bg-5); color: var(--text-1); }
+.tabbar .tab.is-busy .tab-x { visibility: visible; position: relative; }
+.tabbar .tab.is-busy:not(:hover) .tab-x svg { opacity: 0; }
+.tabbar .tab.is-busy:not(:hover) .tab-x::after { content: ''; position: absolute; inset: 5px; border-radius: 50%;
+  border: 2px solid var(--border-3); border-top-color: var(--text-1); animation: tab-spin .8s linear infinite; }
+@keyframes tab-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .tabbar .tab.is-busy:not(:hover) .tab-x::after { animation-duration: 2.4s; } }
+
+/* Tab bar icon buttons (back, forward, +): one size — 30px square, 16px icon, even padding */
+.tabbar > .tb-btn { width: 30px; height: 30px; border-radius: var(--r-md); }
+.tabbar > .tb-btn svg.lucide, .tabbar > .tb-btn:last-of-type svg.lucide { width: 16px; height: 16px; stroke-width: 1.75; }
+.tabbar > .tb-btn[aria-label="New tab"] { margin: 0 4px 0 8px; color: var(--text-3); }
+.tabbar > .tb-btn[aria-label="New tab"]:hover, .tabbar > .tb-btn[aria-label="New tab"][aria-expanded="true"] { background: var(--bg-3); color: var(--text-1); }
+.tabbar > .tb-btn[aria-label="Back"] { margin-left: -4px; }
+
+
+/* Back / Forward with nowhere to go: dimmer icon, no hover (no opacity — see the elevation rule) */
+.tabbar .tb-btn:disabled, .tabbar .tb-btn:disabled:hover { color: var(--border-4); background: none; cursor: default; }
+
+/* Active tab merges into the panel below it (Chrome / Onlook style).
+   The tab box (with its top + side edges) stops 10px above the panel; below it one fill strip (::after) and the two
+   curved feet (::before) carry the shape down, so the side edge turns straight into the curve with no seam. */
+.page.has-tabs .tabbar .tab.active { align-self: flex-end; height: 26px; margin-bottom: 9px;   /* top edge 5px down, like the Export / Share / Publish buttons */
+  position: relative; z-index: 2;
+  background: var(--surface-panel); border: 1px solid var(--border-2); border-bottom: 0; border-radius: 10px 10px 0 0; color: var(--text-1); }
+.page.has-tabs .tabbar .tab.active:hover { background: var(--surface-panel); }
+.page.has-tabs .tabbar .tab.active + .tab { border-left-color: transparent; }
+/* Feet: inverted 10px corners, ring continues the side edge (centre sits on the edge's outer line) */
+.page.has-tabs .tabbar .tab.active::before { content: ''; position: absolute; z-index: -1; top: 100%; left: -10px; right: -10px; height: 10px; pointer-events: none;
+  --foot: transparent 9px, var(--border-2) 9px, var(--border-2) 10px, var(--surface-panel) 10.5px;
+  background: radial-gradient(circle at 0 0, var(--foot)) left top / 10px 10px no-repeat,
+              radial-gradient(circle at 100% 0, var(--foot)) right top / 10px 10px no-repeat; }
+/* Fill under the tab, down to (and 1px over) the panel's top edge; sits behind the feet */
+.page.has-tabs .tabbar .tab.active::after { content: ''; position: absolute; z-index: -2; top: 100%; left: -1px; right: -1px; height: 11px; pointer-events: none;
+  background: var(--surface-panel); }
+
+/* Inactive tab hover: a rounded chip inset in the tab (echoes the active tab's curves) instead of a flat full-height fill.
+   The dividers either side hide while hovered, like Chrome. */
+.tabbar .tab:not(.active):not([data-home]) { isolation: isolate; }
+.tabbar .tab:not(.active):not([data-home]):hover { background: none; border-left-color: transparent; }
+.tabbar .tab:not(.active):not([data-home]):hover + .tab { border-left-color: transparent; }
+.tabbar .tab:not(.active):not([data-home])::before { content: ''; position: absolute; z-index: -1; inset: 5px 4px; border-radius: 10px;
+  background: var(--bg-2); opacity: 0; transition: opacity .15s; pointer-events: none; }
+.tabbar .tab:not(.active):not([data-home]):hover::before { opacity: 1; }
+/* The active tab's visible body runs 10px past its box (into the panel), so centre the name and × on the whole visible tab */
+.page.has-tabs .tabbar .tab.active > .tab-label, .page.has-tabs .tabbar .tab.active > .tab-x { transform: translateY(1.5px); }   /* same 20px centre line as the rest of the bar */
+/* + clears the active tab's 10px curved foot, with the same 6px gap it has elsewhere */
+.page.has-tabs .tabbar > .tab.active + .tb-btn[aria-label="New tab"] { margin-left: 5px; }   /* same 5px as the + button to the panel line below it */
+
+
+/* Inactive tabs: × keeps 5px from the hover chip's edge (chip is inset 4px); next to the active tab the chip
+   also clears that tab's 10px curved foot, and the label / × move in with it */
+.tabbar .tab:not(.active):not([data-home]) { padding-right: 9px; }
+.tabbar .tab:not(.active):not([data-home]):has(+ .tab.active)::before { right: 7px; }
+.tabbar .tab:not(.active):not([data-home]):has(+ .tab.active) { padding-right: 12px; }
+.page.has-tabs .tabbar .tab.active + .tab::before { left: 7px; }
+.page.has-tabs .tabbar .tab.active + .tab { padding-left: 17px; }
+
+/* Dividers between tabs: short centred lines (like Chrome) instead of full-height borders.
+   Hidden next to the active tab and the hovered tab. */
+.tabbar .tab:not([data-home]):not(.active) { border-left-color: transparent !important; }
+.tabbar .tab + .tab:not(.active)::after, .tabbar .tb-home + .tab:not(.active)::after { content: ''; position: absolute; left: -1px; top: 12px; bottom: 12px; width: 1px; border-radius: 1px;
+  background: var(--border-3); pointer-events: none; }
+.tabbar .tab.active + .tab::after, .tabbar .tab:hover + .tab:not(.active)::after, .tabbar .tab:not(.active):hover::after { display: none; }   /* never the active tab: its ::after is the fill that joins it to the panel */
+
+/* Closing divider after the last tab (same short line; hidden on hover with the rest) */
+.tabbar .tab:not(.active):not([data-home]):not(:has(~ .tab)) { background: linear-gradient(var(--border-3), var(--border-3)) right 0 top 12px / 1px calc(100% - 24px) no-repeat; }
+.tabbar .tab:not(.active):not([data-home]):not(:has(~ .tab)):hover { background: none; }
+
+/* From draft/style.css: spacer + right-side actions (Export / Share / Publish) */
+.tabbar .tb-spacer { flex: 1; }
+.tabbar .tb-actions { display: flex; align-items: center; gap: 6px; }
+.tabbar .tb-actions .btn { height: 30px; padding: 0 11px; font-size: 13.5px; }
+
+/* rows never touch */
+.tab-menu .tmi + .tmi { margin-top: 2px; }

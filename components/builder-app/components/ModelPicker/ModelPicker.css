@@ -1,0 +1,150 @@
+/* Model picker (option H, minimal) — ported from picker/picker.css + picker/picker-h.css */
+.prompt { position: relative; }
+#model-btn { gap: 6px; }
+#model-btn .claude { width: 14px; height: 14px; color: #D97757; }
+.picker { position: absolute; top: calc(100% + 8px); right: 56px; z-index: 20; color: var(--text-2);
+  background: var(--surface-overlay); border: 1px solid var(--border-3); border-radius: var(--r-xl);
+  box-shadow: 0 24px 60px rgb(0 0 0 / .35), 0 2px 8px rgb(0 0 0 / .2); font: var(--fs-sm)/1.4 var(--font-ui); text-align: left;
+  animation: pick-in .14s ease-out; }
+.picker[hidden] { display: none; }
+@keyframes pick-in { from { opacity: 0; transform: translateY(-4px); } }
+.picker svg.lucide { width: 16px; height: 16px; stroke-width: 1.6; color: var(--text-3); }
+.picker .logo { width: 20px; height: 20px; flex: none; display: grid; place-items: center; }
+.picker .logo.claude svg { color: var(--brand-claude); }
+.picker .logo.gpt svg { color: var(--brand-openai); }
+.picker .logo.gpt svg { color: var(--brand-openai); width: 16px; height: 16px; }
+.picker .logo.claude svg { color: var(--brand-claude); width: 16px; height: 16px; }
+
+/* Button mark after switching models */
+#model-btn .mark { width: 14px; height: 14px; flex: none; }
+#model-btn .mark.claude { color: var(--brand-claude); }
+#model-btn .mark.gpt { color: currentColor; }
+.picker [data-panel][hidden] { display: none; }
+
+/* H — boardui-style: provider rail + quick search + inline effort chip */
+.picker.h { width: 380px; display: grid; grid-template-columns: 44px 1fr; padding: 0; overflow: visible; }
+.picker.h .rail { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0; border-right: 1px solid var(--border-1);
+  background: var(--bg-0); border-radius: var(--r-xl) 0 0 var(--r-xl); }
+.picker.h .prov { width: 30px; height: 30px; display: grid; place-items: center; border-radius: var(--r-md); color: var(--text-3); }
+.picker.h .prov svg { width: 16px; height: 16px; }
+.picker.h .prov:hover { background: var(--bg-2); color: var(--text-1); }
+.picker.h .prov.on { background: var(--bg-3); color: var(--text-1); box-shadow: inset 0 0 0 1px var(--border-2); }
+.picker.h .prov.claude svg { color: var(--brand-claude); }
+.picker.h .main-col { min-width: 0; padding: 6px; }
+.picker.h .hdr { display: flex; align-items: center; justify-content: space-between; height: 32px; padding: 0 8px; color: var(--text-3); font-size: var(--fs-xs); }
+.picker.h .hdr .qs { display: inline-flex; align-items: center; gap: 6px; color: var(--text-3); font-size: var(--fs-xs); padding: 4px 6px; border-radius: var(--r-sm); }
+.picker.h .hdr .qs:hover { color: var(--text-1); background: var(--row-hover); }
+.picker.h .hdr .qs svg.lucide { width: 13px; height: 13px; }
+.picker.h .hdr input { flex: 1; outline: none; color: var(--text-1); font-size: var(--fs-sm); }
+.picker.h .hdr input::placeholder { color: var(--text-3); }
+.picker.h .hlist { max-height: 260px; overflow-y: auto; scrollbar-width: none; }
+.picker.h .mrow { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 8px; border-radius: var(--r-lg); color: var(--text-1); cursor: pointer; }
+.picker.h .mrow:hover { background: var(--row-hover); }   /* overlay: bg-4 */
+.picker.h .mrow.sel { background: var(--bg-5); }   /* selected: one step above hover, two+ above the picker */
+.picker.h .mrow .logo svg { width: 15px; height: 15px; }
+.picker.h .mrow .prov-name { color: var(--text-3); font-size: var(--fs-xs); }
+.picker.h .radio { margin-left: auto; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--border-3); flex: none; }
+.picker.h .mrow.sel .radio { border-color: var(--action-bg); background: radial-gradient(circle, var(--action-bg) 0 4px, transparent 4.5px); }
+.picker.h .echip { display: inline-flex; align-items: center; gap: 2px; height: 24px; padding: 0 6px 0 8px; margin-left: auto; border-radius: var(--r-sm);
+  font-size: var(--fs-xs); color: var(--text-2); background: var(--bg-1); border: 1px solid var(--border-2); }
+.picker.h .echip:hover { color: var(--text-1); border-color: var(--border-3); }
+.picker.h .echip svg.lucide { width: 12px; height: 12px; transition: transform .15s; }
+.picker.h .echip[aria-expanded="true"] svg.lucide { transform: rotate(90deg); }
+.picker.h .echip + .radio { margin-left: 8px; }
+.picker.h .empty { padding: 16px 8px; color: var(--text-3); font-size: var(--fs-xs); text-align: center; }
+
+/* Effort pop-up */
+.picker.h .epop { position: absolute; width: 260px; padding: 12px; border-radius: var(--r-xl); z-index: 2;
+  background: var(--bg-3); border: 1px solid var(--border-4); box-shadow: 0 16px 36px rgb(0 0 0 / .55), 0 0 0 1px rgb(0 0 0 / .25); animation: pick-in .12s ease-out; }   /* pop-up over an overlay: one level up */
+.picker.h .epop[hidden] { display: none; }
+.picker.h .epop .t { color: var(--text-3); font-size: var(--fs-sm); }
+.picker.h .epop .t b { color: var(--text-1); font-weight: 500; }
+.picker.h .epop .ends { display: flex; justify-content: space-between; margin: 8px 0 6px; color: var(--text-3); font-size: var(--fs-xs); }
+.picker.h .epop .ends span:last-child { color: var(--text-1); }
+.picker.h .bar { position: relative; height: 22px; border-radius: 7px; background: var(--bg-inset); border: 1px solid var(--border-1); overflow: hidden; }
+.picker.h .bar .fill { position: absolute; inset: 0 auto 0 0; transition: width .15s;
+  background: radial-gradient(circle, rgb(242 242 242 / .9) 0 1px, transparent 1.4px) 0 0 / 5px 5px, linear-gradient(90deg, rgb(242 242 242 / .05), rgb(242 242 242 / .35)); }
+.picker.h .bar .fill::after { content: ''; position: absolute; right: 0; top: 3px; bottom: 3px; width: 4px; border-radius: 2px; background: var(--text-1); }
+.picker.h .bar.max .fill { background: radial-gradient(circle, rgb(255 255 255) 0 1px, transparent 1.4px) 0 0 / 4px 4px, linear-gradient(90deg, rgb(242 242 242 / .1), rgb(242 242 242 / .6)); animation: drift 1.6s linear infinite; }
+.picker.h .bar.ultra .fill { background: radial-gradient(circle, var(--warning-fg) 0 1px, transparent 1.4px) 0 0 / 4px 4px, linear-gradient(90deg, rgb(232 176 74 / .1), rgb(232 176 74 / .55)); animation: drift 1.2s linear infinite; }
+@keyframes drift { to { background-position: 8px 0, 0 0; } }
+@media (prefers-reduced-motion: reduce) { .picker.h .bar .fill { animation: none !important; } }
+.picker.h .bar input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; margin: 0; }
+.picker.h .bar input:focus-visible { opacity: 0; }
+.picker.h .bar:focus-within { box-shadow: 0 0 0 2px var(--focus); }
+.picker.h .lvls { display: flex; justify-content: space-between; margin-top: 6px; color: var(--text-4); font-size: 10.5px; }
+.picker.h .lvls span.on { color: var(--text-1); }
+.picker.h .ehint { margin-top: 8px; color: var(--text-3); font-size: var(--fs-xs); }
+.picker.h .ehint.warn { color: var(--warning-fg); }
+
+/* Animated effort slider: canvas particles over a soft fill, springy width, glowing thumb */
+.picker.h .epop { overflow: visible; }
+.picker.h .bar { overflow: visible; height: 24px; }
+.picker.h .bar .fill, .picker.h .bar.max .fill, .picker.h .bar.ultra .fill {
+  animation: none; border-radius: 7px 0 0 7px; transition: width .45s cubic-bezier(.34, 1.56, .64, 1);
+  background: linear-gradient(90deg, rgb(242 242 242 / .02), rgb(242 242 242 / .16)); }
+.picker.h .bar.ultra .fill { background: linear-gradient(90deg, rgb(232 176 74 / .04), rgb(232 176 74 / .28)); }
+.picker.h .bar .fill::after { top: 2px; bottom: 2px; width: 5px; box-shadow: 0 0 0 0 rgb(242 242 242 / 0); transition: box-shadow .2s; }
+.picker.h .bar.dragging .fill::after { box-shadow: 0 0 10px 2px rgb(242 242 242 / .55); }
+.picker.h .bar.ultra .fill::after { background: #FFD98A; box-shadow: 0 0 12px 3px rgb(232 176 74 / .55); }
+.picker.h .bar .sparks { position: absolute; inset: -10px 0; width: 100%; height: calc(100% + 20px); pointer-events: none; }
+.picker.h .bar input { z-index: 1; }
+.picker.h .lvls span { transition: color .2s; }
+.picker.h .ev { display: inline-block; animation: pop-in .25s ease-out; }
+@keyframes pop-in { from { opacity: 0; transform: translateY(3px); } }
+
+/* Fire theme for the effort bar — logo palette, hotter as effort rises (--heat 0→1) */
+.picker.h .bar .fill, .picker.h .bar.max .fill, .picker.h .bar.ultra .fill {
+  background:
+    radial-gradient(circle, rgb(0 0 0 / .28) 0 .8px, transparent 1.1px) 0 0 / 3px 3px,
+    linear-gradient(90deg, #2A0703 0%, #6A0A02 calc(30% - var(--heat, .5) * 20%), #E8330A calc(70% - var(--heat, .5) * 25%), #FD3801 85%, #FFAD2F 100%); }
+.picker.h .bar .fill::after { background: #FED093; box-shadow: 0 0 8px 2px rgb(255 173 47 / calc(.25 + var(--heat, .5) * .45)); }
+.picker.h .bar.dragging .fill::after, .picker.h .bar.ultra .fill::after { background: #FFF1D6; box-shadow: 0 0 14px 4px rgb(255 173 47 / .7); }
+.picker.h .bar { box-shadow: 0 0 calc(var(--heat, .5) * 18px) calc(var(--heat, .5) * -2px) rgb(253 56 1 / calc(var(--heat, .5) * .35)); }
+.picker.h .bar:focus-within { box-shadow: 0 0 0 2px var(--focus); }
+.picker.h .epop .t b { transition: color .2s; }
+.picker.h .bar.max ~ .ehint, .picker.h .bar.ultra ~ .ehint { color: var(--warning-fg); }
+
+/* Fixes: rounded fill on both ends (clean at Max) + high-contrast tip */
+.picker.h .bar .fill, .picker.h .bar.max .fill, .picker.h .bar.ultra .fill { border-radius: 6px; }
+.picker.h .bar .fill::after, .picker.h .bar.dragging .fill::after, .picker.h .bar.ultra .fill::after {
+  right: 3px; top: 3px; bottom: 3px; width: 3px; border-radius: 2px; background: #FFFFFF;
+  box-shadow: 0 0 0 1.5px rgb(26 6 2 / .85), 0 0 8px 2px rgb(255 214 150 / calc(.3 + var(--heat, .5) * .5)); }
+
+
+/* H3 — uses option I's effort slider: 16px track, white fill, bar thumb, ticks */
+.picker.h.minimal .bar { height: 16px; margin: 8px 0 2px; border-radius: 6px; background: var(--bg-1); border: 1px solid var(--border-2); box-shadow: none; overflow: visible; }
+.picker.h.minimal .bar .fill, .picker.h.minimal .bar.max .fill, .picker.h.minimal .bar.ultra .fill {
+  border-radius: 6px; background: var(--action-bg); box-shadow: none; animation: none; transition: width .15s; }
+.picker.h.minimal .bar .fill::after, .picker.h.minimal .bar.dragging .fill::after, .picker.h.minimal .bar.ultra .fill::after {
+  right: -3px; top: 50%; bottom: auto; width: 6px; height: 22px; border-radius: 3px; transform: translateY(-50%);
+  background: var(--text-1); box-shadow: 0 0 0 3px var(--bg-3); }
+.picker.h.minimal .bar.max .fill { background: linear-gradient(100deg, var(--action-bg) 40%, #fff 50%, var(--action-bg) 60%) 0 0 / 250% 100%; animation: sheen 2.4s linear infinite; }
+.picker.h.minimal .bar.ultra .fill { background: linear-gradient(90deg, var(--warning-fg), #FFD98A); box-shadow: 0 0 14px rgb(232 176 74 / .45); }
+@keyframes sheen { to { background-position: -250% 0; } }
+@media (prefers-reduced-motion: reduce) { .picker.h.minimal .bar.max .fill { animation: none; } }
+.picker.h.minimal .bar input { inset: -6px 0; }
+.picker.h.minimal .bar:focus-within { box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus) 20%, transparent); }
+.picker.h.minimal .lvls { display: none; }
+.picker.h.minimal .steps { position: absolute; inset: 0 8px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+.picker.h.minimal .steps i { width: 2px; height: 6px; border-radius: 2px; background: var(--text-4); }
+.picker.h.minimal .steps i.lit { background: rgb(0 0 0 / .25); }
+.picker.h.minimal .ends { margin: 6px 0 0; }
+
+/* keep closed pickers closed (the grid layout above would otherwise override [hidden]) */
+.picker.h[hidden], .picker.h .epop[hidden] { display: none; }
+
+/* Usage footer (ported from components/settings.css) */
+.su-pfoot { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 10px; padding: 10px 12px; border-top: 1px solid var(--border-2);
+  font-size: var(--fs-xs); color: var(--text-3); }
+.su-pfoot b { color: var(--text-1); font-weight: 500; }
+.su-bar { display: block; height: 6px; border-radius: 999px; background: var(--bg-5); overflow: hidden; }
+.su-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--text-1); }
+.su-bar.warn > span { background: var(--warning-fg); }
+.su-pfoot .su-bar { grid-column: 1; height: 4px; }
+.su-plink { grid-row: 1 / span 2; grid-column: 2; height: 26px; padding: 0 10px; border: 1px solid var(--border-4); border-radius: var(--r-md); background: none;
+  color: var(--text-1); font: 500 var(--fs-xs) var(--font-ui); cursor: pointer; }
+.su-plink:hover { background: var(--bg-4); }
+
+/* rows never touch */
+.picker.h .mrow + .mrow { margin-top: 2px; }

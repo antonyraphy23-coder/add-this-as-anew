@@ -1,0 +1,73 @@
+/* This take: the orbit ring sits above its label, both centred, instead of side by side. */
+.splash-orbit-loader.is-stacked {
+  flex-direction: column; gap: 14px;
+  padding-left: 0;
+}
+.splash-orbit-loader.is-stacked .splash-orbit-loader__ring { width: 22px; height: 22px; }
+.splash-orbit-loader.is-stacked .splash-orbit-loader__labels { justify-items: center; }
+/* balances the label's trailing tracking so each word sits optically centred under the ring */
+.splash-orbit-loader.is-stacked .splash-orbit-loader__label { padding-left: 0.28em; }
+@media (max-width: 480px) {
+  .splash-orbit-loader.is-stacked { gap: 12px; }
+  .splash-orbit-loader.is-stacked .splash-orbit-loader__ring { width: 20px; height: 20px; }
+  .splash-orbit-loader.is-stacked .splash-orbit-loader__label { padding-left: 0.24em; }
+}
+
+/* ── Coordinates as loader ──
+   An accent crosshair hunts across the screen as the loader, then locks onto the logo
+   as it resolves; the Inter tagline lands beneath. */
+
+.splash-axis-take { --axis-accent: var(--blue, #4F7CF0); }
+
+/* the builder's one-line-at-a-time tagline steps aside; Text Emerge renders the whole tagline instead */
+.splash-caps-take.splash-emerge-take.splash-axis-take .page-splash .splash-tagline,
+.splash-caps-take.splash-emerge-take.splash-axis-take .page-splash .splash-tagline > span { display: none !important; animation: none !important; }
+
+/* logo + tagline as one centred group */
+.splash-caps-take.splash-emerge-take.splash-axis-take .page-splash.with-tagline .splash-brand { transform: translateY(-27px); }
+/* the logo resolves just as the crosshair arrives on it */
+.splash-caps-take.splash-emerge-take.splash-axis-take .page-splash.with-tagline .splash-brand img {
+  animation: splash-mark 1s cubic-bezier(.16, 1, .3, 1) 2.15s both !important;
+}
+.splash-caps-take.splash-emerge-take.splash-axis-take .page-splash.with-tagline .splash-word {
+  animation: splash-word 1s cubic-bezier(.16, 1, .3, 1) 2.25s both !important;
+}
+
+/* Inter throughout */
+.splash-axis-take .page-splash .splash-brand { font-family: Inter, system-ui, sans-serif; }
+
+/* the tagline: Inter, medium, sentence case, "build it." in the accent */
+.splash-axis-take .splash-emerge {
+  position: fixed; left: 50%; top: calc(50% + 15px); z-index: 4;
+  transform: translateX(-50%);
+  margin: 0; width: max-content; max-width: calc(100% - 40px);
+  display: grid; justify-items: center; gap: 0;
+  font: 500 22px/32px Inter, system-ui, sans-serif;
+  letter-spacing: -0.02em; text-transform: none;
+  padding: 0;
+  color: rgb(237 237 237 / .9); text-align: center;
+  pointer-events: none;
+}
+.splash-axis-take .splash-emerge__line { display: block; white-space: nowrap; }
+.splash-axis-take .splash-emerge__word {
+  display: inline-block;
+  will-change: opacity, transform, filter;
+  animation: splash-axis-land .8s cubic-bezier(.16, 1, .3, 1) both;
+  animation-delay: calc(2.45s + var(--d, 0) * 55ms);
+}
+.splash-axis-take .splash-emerge__word.is-accent { color: var(--axis-accent); }
+@keyframes splash-axis-land {
+  from { opacity: 0; transform: translateY(10px) scale(.92); filter: blur(8px); }
+  60%  { opacity: 1; filter: blur(0); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+@media (max-width: 480px) {
+  .splash-caps-take.splash-emerge-take.splash-axis-take .page-splash.with-tagline .splash-brand { transform: translateY(-24px); }
+  .splash-axis-take .splash-emerge { top: calc(50% + 16px); font-size: 17px; line-height: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash-axis-take .splash-emerge__word { animation: none; }
+  .splash-caps-take.splash-emerge-take.splash-axis-take .page-splash.with-tagline .splash-brand img,
+  .splash-caps-take.splash-emerge-take.splash-axis-take .page-splash.with-tagline .splash-word { animation: none !important; }
+}

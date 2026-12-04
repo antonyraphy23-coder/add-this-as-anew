@@ -1,0 +1,56 @@
+/* Take: the splash tagline in Inter, all caps, widely tracked, one line at a time in the same place:
+   "If you can imagine it," comes up, holds, leaves; "you can build it." takes its place, holds, leaves; then the logo. */
+.splash-caps-take { display: contents; }
+.splash-caps-take .page-splash .splash-tagline {
+  font: 500 17px/1.6 Inter, var(--font-ui), system-ui, sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding-left: 0.22em; /* balances the trailing tracking so the line stays optically centred */
+  display: grid; justify-items: center;
+  opacity: 1; animation: none;
+}
+/* both lines sit in the same cell, so the second appears exactly where the first was */
+.splash-caps-take .page-splash .splash-tagline > span { grid-area: 1 / 1; white-space: nowrap; will-change: opacity, transform;
+  animation: splash-caps-line 2.8s cubic-bezier(.45, 0, .25, 1) both,   /* slow, even ease in and out */
+             splash-caps-drift 2.8s linear both; }                        /* a very slight, steady zoom-in the whole time it's on screen */
+@keyframes splash-caps-drift { from { scale: .96; } to { scale: 1.03; } }
+/* "IF YOU CAN" and "YOU CAN" sit back in grey so "IMAGINE IT," and "BUILD IT." carry the line */
+.splash-caps-take .page-splash .splash-tl-1 .splash-tw:nth-child(-n+3),
+.splash-caps-take .page-splash .splash-tl-2 .splash-tw:nth-child(-n+2) { color: rgb(237 237 237 / .45); }
+.splash-caps-take .page-splash .splash-tagline > .splash-tl-1 { animation-delay: .4s; }
+.splash-caps-take .page-splash .splash-tagline > .splash-tl-2 { animation-delay: 3.4s; }   /* a calm beat after line 1 has gone, so they never overlap */
+/* the logo follows once the second line has left:
+   1 · the flame mark resolves alone in the centre of the screen
+   2 · it glides left to its place while "OriginKit" unveils beside it, moving with it */
+.splash-caps-take .page-splash.with-tagline .splash-brand {
+  --mark-shift: calc((8px + 3.585em) / 2);   /* half of (gap + wordmark width): puts the mark at the screen's centre */
+}
+.splash-caps-take .page-splash.with-tagline .splash-brand img {
+  animation: splash-caps-mark 2.6s cubic-bezier(.65, 0, .35, 1) 6.3s both;
+}
+.splash-caps-take .page-splash.with-tagline .splash-word {
+  animation: splash-caps-word 1.3s cubic-bezier(.65, 0, .35, 1) 7.6s both;
+}
+@keyframes splash-caps-mark {
+  0%   { opacity: 0; transform: translateX(var(--mark-shift)) scale(.9); filter: blur(8px); }
+  42%  { opacity: 1; transform: translateX(var(--mark-shift)) scale(1); filter: blur(0); }
+  50%  { opacity: 1; transform: translateX(var(--mark-shift)); filter: blur(0); }
+  100% { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes splash-caps-word {
+  /* moves in step with the mark (same shift, same curve) and is uncovered left to right, as if drawn out from behind it */
+  from { opacity: 0; transform: translateX(var(--mark-shift)); filter: blur(6px); clip-path: inset(-12px 100% -12px -12px); }
+  to   { opacity: 1; transform: none; filter: blur(0); clip-path: inset(-12px -12px -12px -12px); }
+}
+
+@keyframes splash-caps-line {
+  /* blur reveal: the line resolves out of a soft blur, holds sharp, then dissolves back into blur */
+  /* blur and fade only; the zoom is its own steady drift (splash-caps-drift) */
+  0%   { opacity: 0; filter: blur(14px); }
+  32%  { opacity: 1; filter: blur(0); }
+  72%  { opacity: 1; filter: blur(0); }
+  100% { opacity: 0; filter: blur(14px); }
+}
+@media (max-width: 480px) {
+  .splash-caps-take .page-splash .splash-tagline { font-size: 14px; letter-spacing: 0.18em; padding-left: 0.18em; }
+}

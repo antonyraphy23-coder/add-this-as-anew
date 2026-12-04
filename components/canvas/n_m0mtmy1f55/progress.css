@@ -1,0 +1,53 @@
+/* Hairline progress: a quiet loader low on the screen that fills across the whole opening
+   (0 → 8.9s, when the flame mark has finished its glide), then fades away once the logo has settled. */
+@property --splash-hp-p { syntax: "<integer>"; inherits: true; initial-value: 0; }
+
+.splash-hp-loader {
+  position: fixed; left: 50%; bottom: max(56px, 9vh); z-index: 5;
+  transform: translateX(-50%);
+  display: flex; align-items: center; gap: 14px;
+  pointer-events: none; user-select: none;
+  animation: splash-hp-in .9s ease-out .2s both, splash-hp-out .8s ease-in 9.5s forwards;
+}
+.splash-hp-track {
+  position: relative; width: 160px; height: 1.5px; overflow: hidden;
+  border-radius: 999px; background: rgb(237 237 237 / .28);
+}
+.splash-hp-fill {
+  position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(90deg, rgb(255 255 255 / .85), #fff);
+  transform-origin: left center; transform: scaleX(0);
+  animation: splash-hp-fill 8.7s cubic-bezier(.33, .08, .3, 1) .2s forwards;
+}
+/* a faint glint riding the leading edge */
+.splash-hp-fill::after {
+  content: ""; position: absolute; right: 0; top: -1px; width: 18px; height: 3px;
+  background: radial-gradient(closest-side, rgb(255 255 255 / .8), transparent);
+}
+.splash-hp-label {
+  min-width: 4.2em; display: flex; justify-content: space-between; gap: .9em;
+  font: 500 9.5px/1 Inter, var(--font-ui), system-ui, sans-serif;
+  letter-spacing: .24em; text-transform: uppercase; font-variant-numeric: tabular-nums;
+  color: rgb(237 237 237 / .42);
+}
+.splash-hp-pct {
+  color: rgb(237 237 237 / .7);
+  animation: splash-hp-count 8.7s cubic-bezier(.33, .08, .3, 1) .2s forwards;
+  counter-reset: splash-hp var(--splash-hp-p);
+}
+.splash-hp-pct::after { content: counter(splash-hp) "%"; }
+
+@keyframes splash-hp-fill { to { transform: scaleX(1); } }
+@keyframes splash-hp-count { from { --splash-hp-p: 0; } to { --splash-hp-p: 100; } }
+@keyframes splash-hp-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes splash-hp-out { to { opacity: 0; filter: blur(2px); } }
+
+@media (max-width: 480px) {
+  .splash-hp-loader { gap: 10px; bottom: max(40px, 7vh); }
+  .splash-hp-track { width: 120px; }
+  .splash-hp-label { font-size: 9px; letter-spacing: .2em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash-hp-fill { animation-timing-function: linear; }
+  .splash-hp-fill::after { display: none; }
+}

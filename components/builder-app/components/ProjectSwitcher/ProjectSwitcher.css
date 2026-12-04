@@ -1,0 +1,99 @@
+/* Project switcher — from components/tab-menu.css (needs /components/ProjectCard for .card-p / .cards-open) */
+/* Project switcher — "Open a project…" (drafts, editor, homes)
+   Hierarchy: search (largest) → project names → address/status → time → key hints (quietest). */
+.pm-scrim { position: fixed; inset: 0; z-index: 80; background: rgb(0 0 0 / .6); animation: pm-fade .15s ease-out; }
+.pm { position: fixed; z-index: 81; top: 12vh; left: 50%; width: min(620px, calc(100vw - 48px)); max-height: min(580px, 76vh); transform: translateX(-50%);
+  display: flex; flex-direction: column; overflow: hidden; border-radius: var(--r-2xl); background: var(--surface-overlay); border: 1px solid var(--border-3);
+  box-shadow: 0 1px 0 rgb(255 255 255 / .05) inset, 0 32px 90px rgb(0 0 0 / .65); font-family: var(--font-ui); animation: pm-in .16s ease-out; }
+@keyframes pm-fade { from { opacity: 0; } }
+@keyframes pm-in { from { opacity: 0; transform: translate(-50%, 8px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .pm, .pm-scrim { animation: none; } }
+/* key hints: small and quiet */
+.pm kbd { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 4px; background: var(--bg-3); border: 1px solid var(--border-2);
+  color: var(--text-3); font: 500 11px var(--font-ui); line-height: 1; }
+
+/* search — the loudest line */
+.pm-search { display: flex; align-items: center; gap: 12px; height: 58px; padding: 0 16px 0 18px; border-bottom: 1px solid var(--border-2); flex: none; background: var(--surface-panel); }
+.pm-search svg { width: 18px; height: 18px; flex: none; color: var(--text-2); }
+.pm-search input { flex: 1; min-width: 0; border: 0; background: none; outline: none; color: var(--text-1); font: 17px var(--font-ui); caret-color: var(--text-1); }
+.pm-search input::placeholder { color: var(--text-3); }
+
+/* list */
+.pm-label { padding: 14px 20px 6px; font: 500 11px/1 var(--font-ui); letter-spacing: .07em; text-transform: uppercase; color: var(--text-4); flex: none; }
+.pm-list { flex: 1; min-height: 0; overflow-y: auto; padding: 2px 8px 8px; scrollbar-width: thin; scrollbar-color: var(--border-3) transparent; }
+.pm-row { position: relative; display: flex; align-items: center; gap: 14px; padding: 8px 10px; border-radius: var(--r-lg); cursor: pointer; }
+.pm-row[hidden] { display: none; }
+.pm-row.is-sel { background: var(--bg-4); box-shadow: inset 0 0 0 1px var(--border-3); }
+.pm-row.is-sel .pm-name { color: var(--text-1); font: 500 14.5px/1.25 var(--font-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pm-meta { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 12.5px; white-space: nowrap; }
+.pm-live { width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--success-fg); box-shadow: 0 0 0 3px var(--success-bg); }
+.pm-site { color: var(--text-3); overflow: hidden; text-overflow: ellipsis; }
+.pm-time { color: var(--text-4); flex: none; }
+.pm-time::before { content: '·'; margin-right: 6px; }
+.pm-row.is-sel .pm-act { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px; border: 1px solid transparent; border-radius: var(--r-md); background: none;
+  color: var(--text-3); font: 500 13px var(--font-ui); cursor: pointer; }
+.pm-act:hover { color: var(--text-1); background: var(--bg-5); }
+.pm-act.primary { padding-right: 6px; background: var(--btn-primary-bg); border-color: var(--btn-primary-border); color: var(--btn-primary-fg); }
+.pm-act.primary:hover { background: var(--btn-primary-bg-hover); }
+.pm-act.primary kbd { background: var(--bg-4); border-color: var(--border-3); color: var(--text-2); }
+.pm-none { padding: 32px 12px; text-align: center; color: var(--text-3); font-size: 14px; }
+.pm-none[hidden] { display: none; }
+
+/* footer: quiet hints */
+.pm-foot { display: flex; align-items: center; gap: 16px; padding: 10px 18px; border-top: 1px solid var(--border-2); background: var(--surface-panel); flex: none;
+  font-size: 12px; color: var(--text-4); }
+.pm-foot > span { display: inline-flex; align-items: center; gap: 6px; }
+.pm-foot kbd + kbd { margin-left: -3px; }
+.pm-count { margin-left: auto; color: var(--text-3); }
+
+/* new user: close button (the grid shows New blank draft + placeholders) */
+.pm-close { position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; display: grid; place-items: center; border: 0; border-radius: var(--r-md);
+  background: none; color: var(--text-3); cursor: pointer; z-index: 1; }
+.pm-close:hover { background: var(--row-hover); color: var(--text-1); }
+.pm-close svg { width: 16px; height: 16px; }
+/* ===== Switcher variations (?pm=a|b|c) ===== */
+/* Project switcher — grid layout */
+.pm--a { width: min(960px, calc(100vw - 48px)); max-height: min(680px, 84vh); }
+/* header: search + New draft */
+.pm--a .pm-search { height: 60px; gap: 12px; padding: 0 12px 0 20px; }
+.pm-new { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px 0 10px; border-radius: var(--r-md); cursor: pointer;
+  background: var(--btn-primary-bg); border: 1px solid var(--btn-primary-border); color: var(--btn-primary-fg); font: 500 13.5px var(--font-ui); }
+.pm-new:hover { background: var(--btn-primary-bg-hover); }
+.pm-new svg { width: 16px; height: 16px; color: var(--btn-primary-fg); }
+/* filters */
+.pm-bar { display: flex; align-items: center; gap: 12px; padding: 14px 20px 10px; flex: none; }
+.pm-filters { display: flex; gap: 4px; }
+.pm-filters button { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: var(--r-pill); border: 1px solid transparent;
+  background: none; color: var(--text-3); font: 500 13px var(--font-ui); cursor: pointer; }
+.pm-filters button span { color: var(--text-4); font-variant-numeric: tabular-nums; }
+.pm-filters button:hover { color: var(--text-1); background: var(--row-hover); }
+.pm-filters button[aria-selected="true"] { background: var(--bg-5); border-color: var(--border-4); color: var(--text-1); }
+.pm-filters button[aria-selected="true"] span { color: var(--text-2); }
+.pm-sort { margin-left: auto; font-size: 12.5px; color: var(--text-4); }
+/* Switcher grid: open Project cards (.cards-open in /components/project-card.css) on a darker body */
+.pm--a { background: var(--bg-0); }
+.pm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: max-content; gap: 32px 24px; padding: 8px 28px 28px; align-content: start; }
+.pm-grid .card-p { position: relative; }
+/* hover / selected: one square chip in the corner of the preview (open in new tab), nothing else moves */
+.pm-ctab { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; display: none; place-items: center; border-radius: 10px; cursor: pointer;
+  background: rgb(30 30 31 / .88); border: 1px solid var(--border-3); color: var(--text-1); backdrop-filter: blur(8px); }
+.pm-ctab:hover { background: var(--bg-5); border-color: var(--border-4); }
+.pm-ctab svg { width: 16px; height: 16px; }
+.pm-grid .card-p.is-sel .pm-ctab { display: grid; }
+.pm--a .pm-none { grid-column: 1 / -1; }
+.pm--a .pm-foot > span:last-child { margin-left: auto; }
+
+/* new user: compact pop-up with one New blank draft card */
+.pm--a.pm--empty { width: min(440px, calc(100vw - 48px)); }
+.pm-ahead { padding: 26px 24px 4px; }
+.pm-ahead h2 { margin: 0 0 6px; font: 600 18px var(--font-ui); letter-spacing: -.3px; color: var(--text-1); }
+.pm-ahead p { margin: 0; max-width: 340px; font-size: 14px; line-height: 1.5; color: var(--text-3); }
+.pm-start { padding: 18px 24px 24px; }
+.pm-newcard { width: 100%; padding: 0; text-align: left; font: inherit; }
+.pm-newcard .thumb { display: grid; place-items: center; background-image: none; }
+.pm-plus { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--bg-5); border: 1px solid var(--border-4); color: var(--text-1); }
+.pm-plus svg { width: 20px; height: 20px; }
+.pm-newcard .card-meta kbd { margin-left: auto; }
+
+/* rows never touch */
+.pm-row + .pm-row { margin-top: 2px; }

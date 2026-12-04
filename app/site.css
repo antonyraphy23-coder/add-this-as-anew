@@ -1,0 +1,7 @@
+/* The site's own stylesheet: fonts, tokens and any CSS the whole site shares. app/layout.tsx loads it once, after
+   globals.css, and the builder never rewrites it: Claude writes it (a build puts its design system's CSS here). */
+
+/* OriginKit builder screens (ported from the originkit-builder repo): their tokens live in
+   components/builder-app/styles/tokens.css; dark is the default (<html data-theme="dark"> via site-meta.json). */
+.builder-screen { height: 100dvh; min-height: 100%; overflow-y: auto; background: var(--bg-0); }
+.builder-screen > .page { height: 100%; }

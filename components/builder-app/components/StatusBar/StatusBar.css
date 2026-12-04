@@ -1,0 +1,14 @@
+/* Bottom status bar (drafts + homes). Pages place it in their grid; this only styles it. */
+.statusbar { display: flex; align-items: center; gap: 16px; height: 28px; padding: 0 12px; font-size: var(--fs-xs); color: var(--text-3); }
+.statusbar span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.statusbar svg.lucide { width: 13px; height: 13px; flex: none; }
+.statusbar .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--success-fg); flex: none; }
+.statusbar .ok svg.lucide { color: var(--success-fg); }
+.statusbar .spacer { flex: 1; }
+.statusbar .on { color: var(--text-2); }
+.statusbar .url, .statusbar .plan { color: var(--text-3); }
+.statusbar .plan { color: var(--text-4); }
+.statusbar .updating { color: var(--text-2); }
+.statusbar .updating svg.lucide { animation: sb-spin 1s linear infinite; }
+@keyframes sb-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .statusbar .updating svg.lucide { animation: none; } }

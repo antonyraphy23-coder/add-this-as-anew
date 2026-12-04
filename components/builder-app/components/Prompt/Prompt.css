@@ -1,0 +1,26 @@
+/* Home prompt box — ported from home-hybrid/style.css (same rules in home-projects/style.css), light hero values.
+   Dark colours live in src/styles/theme-dark.css ([data-theme="dark"] .main .prompt …). */
+
+/* The old pages' global resets, at zero specificity, for everything this component and its popovers render */
+:where(.prompt, .ext) :where(button, input, textarea) { font: inherit; color: inherit; background: none; border: 0; }
+:where(.prompt, .ext) :where(button, a) { cursor: pointer; }
+:where(.prompt, .ext) :where(svg.lucide) { width: 16px; height: 16px; stroke-width: 1.75; flex: none; }
+
+.prompt {
+  position: relative;
+  width: min(660px, calc(100% - 48px)); margin-top: 28px; padding: 14px;   /* one even inset all round (Claude-style); buttons sit 14px from every edge */
+  background: #fff; border: 1px solid #EADFD0; border-radius: 22px; color: #1D1D1F;
+  box-shadow: 0 20px 50px rgb(120 50 10 / .12);
+  font: 14px/1.4 var(--font-ui);
+}
+.prompt textarea { display: block; width: 100%; height: 52px; padding: 4px 8px 0; resize: none; outline: none; font-size: 15px; line-height: 1.5; scrollbar-width: thin; }   /* 8px in: the first letter lines up with the first icon below */
+.prompt textarea::placeholder { color: #8A8A8A; }
+.prompt .bar { display: flex; align-items: center; gap: 4px; margin-top: 6px; }   /* writing area (52px) + 6px ≈ 32px between the text and the tools, as in Claude */
+.prompt .bar .spacer { flex: 1; }
+.prompt .btn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 999px; color: #3A3A3C; }
+.prompt .btn:hover { background: #F4EEE6; }
+.prompt .btn.icon { width: 32px; padding: 0; justify-content: center; }
+.prompt .btn.send { background: #141415; color: #fff; }
+.prompt .btn.send:hover { background: #2A2A2C; }           /* light hero: stay dark so the white arrow stays visible */
+.prompt .btn svg.lucide.sm { width: 14px; height: 14px; }
+

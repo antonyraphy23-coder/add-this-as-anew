@@ -1,0 +1,13 @@
+/* Editor with a thread — page-specific bits of draft/style.css */
+
+/* Thread messages */
+.page-draft .done { display: flex; align-items: center; gap: 8px; color: var(--text-1); font-size: var(--fs-sm); }
+.page-draft .done svg.lucide { color: var(--success-fg); width: 14px; height: 14px; }
+.page-draft .meta-row { display: flex; align-items: center; gap: 2px; color: var(--text-3); font-size: var(--fs-xs); }
+.page-draft .meta-row .icon-btn { width: 28px; height: 28px; }
+.page-draft .meta-row .t { margin-left: auto; }
+.page-draft .bubble { align-self: flex-end; max-width: 86%; padding: 10px 14px; border-radius: var(--r-xl); background: var(--bg-2); border: 1px solid var(--border-2); color: var(--text-1); }
+.page-draft .thought { display: inline-flex; align-items: center; gap: 4px; color: var(--text-3); font-size: var(--fs-sm); }
+.page-draft .answer { color: var(--text-2); display: grid; gap: 10px; }
+.page-draft .answer ul { padding-left: 18px; display: grid; gap: 6px; }
+.page-draft .answer b { color: var(--text-1); font-weight: 500; }

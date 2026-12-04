@@ -1,0 +1,87 @@
+/* Log in — split (form left, fire right). Port of login-split/style.css; body → .page.page-login-split. */
+.page.page-login-split {
+  --shell: #1A1A1C;
+  --raised: #232325;
+  --control: #2A2A2C;
+  --line: #333335;
+  --line-soft: #2C2C2E;
+  --fg: #F2F2F2;
+  --fg-2: #BDBDBD;
+  --fg-3: #8F8F8F;
+  --font: var(--font-ui);
+  height: 100%;
+  background: var(--shell); color: var(--fg); font: 15px/1.45 var(--font); -webkit-font-smoothing: antialiased;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); overflow: hidden;
+}
+
+/* Children: one class of scope so the dark overrides in theme-dark.css (loaded later) still win ties. */
+.page-login-split {
+
+  & :where(button, input) { font: inherit; color: inherit; background: none; border: 0; }
+  & :where(button) { cursor: pointer; }
+  & :where(a) { color: inherit; }
+  svg.lucide { width: 16px; height: 16px; stroke-width: 1.6; flex: none; }
+
+  /* Left: form */
+  .form-side { display: grid; place-items: center; padding: 40px; overflow-y: auto; }
+  .form { width: min(400px, 100%); }
+  .logo { width: 52px; height: 52px; display: block; }
+  h1 { margin: 26px 0 28px; font-size: 30px; font-weight: 600; letter-spacing: -1.5px; }
+
+  .note { display: flex; gap: 10px; padding: 12px 14px; border-radius: var(--r-lg); background: var(--raised);
+    border: 1px solid #2F2F31; font-size: 14px; color: var(--fg-2); margin-bottom: 24px; }
+  .note svg.lucide { margin-top: 2px; color: var(--fg-2); }
+  .note b { display: block; font-weight: 400; color: var(--fg); }
+
+  .oauth { display: grid; gap: 10px; }
+  .btn { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 42px;
+    border-radius: var(--r-md); font-weight: 500; transition: background .15s, transform .1s; }
+  .btn:active { transform: scale(.99); }
+  .btn.secondary { background: var(--control); border: 1px solid var(--line); }
+  .btn.secondary:hover { background: #323234; }
+  .btn.secondary svg { position: absolute; left: 14px; width: 18px; height: 18px; fill: currentColor; }
+  .btn.primary { background: var(--fg); color: #141415; }
+  .btn.primary:hover { background: #DADADA; }
+
+  .or { display: flex; align-items: center; gap: 12px; margin: 22px 0 18px; font-size: 12px; color: var(--fg-3); }
+  .or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--line-soft); }
+
+  label { display: block; font-weight: 500; margin-bottom: 8px; }
+  .input { width: 100%; height: 42px; padding: 0 12px; border-radius: var(--r-md); background: #1F1F21; border: 1px solid var(--line);
+    outline: none; margin-bottom: 14px; }
+  .input::placeholder { color: var(--fg-3); }
+  .input:focus { border-color: #555; }
+
+  .switch { margin-top: 18px; text-align: center; font-size: 14px; color: var(--fg-3); }
+  .switch a { color: var(--fg); }
+  .sso { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 18px; padding-top: 18px;
+    border-top: 1px solid var(--line-soft); font-size: 13.5px; color: var(--fg-3); }
+  .sso svg.lucide { width: 14px; height: 14px; }
+  .sso span { color: var(--fg-2); }
+
+  /* Right: fire panel, inset like the home page's main area */
+  .fire { position: relative; overflow: hidden; margin: 12px 12px 12px 0; border-radius: 12px;
+    border: 1px solid var(--line-soft); background: #F7F0E6; display: grid; place-items: center; }
+  .fire > canvas.flames { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .ls-prompt { position: relative; display: flex; align-items: center; gap: 12px; width: min(520px, calc(100% - 64px));
+    min-height: 80px; padding: 14px 14px 14px 20px; border-radius: 16px; background: rgb(255 255 255 / .82);
+    backdrop-filter: blur(14px); box-shadow: 0 0 0 1px rgb(255 255 255 / .6), 0 20px 50px rgb(120 50 10 / .15); }
+  .typed { flex: 1; font: 500 17px/1.4 var(--font); color: #1C1C1E; }
+  .caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 1px; vertical-align: -0.15em; background: #FD3801;
+    animation: login-split-blink 1s steps(1) infinite; }
+  .btn.send { width: 44px; height: 44px; flex: none; border-radius: 50%; background: #141415; color: #fff; }
+  .btn.send svg.lucide { width: 18px; height: 18px; stroke-width: 2; }
+  @media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
+
+  @media (max-width: 900px) {
+    &.page { grid-template-columns: 1fr; }
+    .fire { display: none; }
+  }
+
+  &.page > .form-side { grid-row: 1; grid-column: 1; }
+  &.page > .fire { grid-row: 1; grid-column: 2; }
+}
+@keyframes login-split-blink { 50% { opacity: 0; } }
+
+/* Cross-fade from the log-in screen (see login.css). */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; }

@@ -1,0 +1,14 @@
+/* This take: the orbit ring sits above its label, both centred, instead of side by side. */
+.splash-orbit-loader.is-stacked {
+  flex-direction: column; gap: 14px;
+  padding-left: 0;
+}
+.splash-orbit-loader.is-stacked .splash-orbit-loader__ring { width: 22px; height: 22px; }
+.splash-orbit-loader.is-stacked .splash-orbit-loader__labels { justify-items: center; }
+/* balances the label's trailing tracking so each word sits optically centred under the ring */
+.splash-orbit-loader.is-stacked .splash-orbit-loader__label { padding-left: 0.28em; }
+@media (max-width: 480px) {
+  .splash-orbit-loader.is-stacked { gap: 12px; }
+  .splash-orbit-loader.is-stacked .splash-orbit-loader__ring { width: 20px; height: 20px; }
+  .splash-orbit-loader.is-stacked .splash-orbit-loader__label { padding-left: 0.24em; }
+}

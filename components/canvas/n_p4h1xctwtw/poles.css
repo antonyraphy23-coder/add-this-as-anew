@@ -1,0 +1,32 @@
+/* Logo top, tagline centre, loader bottom: three pieces on one centre line.
+   The logo and the loader keep the same distance from their edges; the tagline sits on the exact middle of the screen.
+   Scoped on its own class as well as the shared ones, so it wins whatever order the canvas styles load in. */
+.splash-poles-take { --edge: max(56px, 9vh); }
+
+.splash-caps-take.splash-emerge-take.splash-poles-take .page-splash.with-tagline .splash-brand {
+  position: absolute; top: var(--edge); left: 50%;
+  transform: translateX(calc(-50% - 1px)); /* the mark has a little empty space on its left: this centres what you see */
+  gap: 7px; font-size: 32px; white-space: nowrap;
+}
+.splash-poles-take.splash-emerge-take .page-splash .splash-brand img { width: 36px; height: 36px; }
+
+/* on its own in the middle, the tagline carries the screen: larger and brighter, still one simple line */
+.splash-emerge-take.splash-poles-take .splash-emerge {
+  top: 50%; transform: translate(-50%, -50%);
+  font-family: Inter, var(--font-ui), system-ui, sans-serif; font-style: normal; font-weight: 500;
+  width: 10.0714em; flex-shrink: 0; gap: 0; /* 423px at 42px: two lines */
+  font-size: min(42px, 8.6vw); /* 42px, easing down on phones with the width in step */
+  line-height: 1.1; letter-spacing: -0.03em; /* -1.26px at 42px */
+  color: #FFF; text-align: center;
+}
+
+/* the loader finishes on "Ready" and stays, so the bottom of the composition never empties */
+.splash-emerge-take.splash-poles-take .splash-orbit-loader {
+  bottom: var(--edge);
+  animation: splash-orbit-in 1s cubic-bezier(.45, 0, .25, 1) .4s both;
+}
+
+@media (max-width: 480px) {
+  .splash-caps-take.splash-emerge-take.splash-poles-take .page-splash.with-tagline .splash-brand { font-size: 28px; gap: 6px; }
+  .splash-poles-take.splash-emerge-take .page-splash .splash-brand img { width: 32px; height: 32px; }
+}

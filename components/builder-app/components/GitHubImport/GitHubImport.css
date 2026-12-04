@@ -1,0 +1,124 @@
+/* Import from GitHub modal: connect → pick a repo. Tokens from /ds/tokens.css; the modal is an overlay surface. */
+.gh-scrim { position: fixed; inset: 0; z-index: 90; background: rgb(0 0 0 / .6); animation: gh-fade .16s ease-out; }
+.gh { position: fixed; z-index: 91; top: 11vh; left: 50%; transform: translateX(-50%); width: min(600px, calc(100vw - 48px)); max-height: 78vh;
+  display: flex; flex-direction: column; overflow: hidden; border-radius: var(--r-2xl); background: var(--surface-overlay); border: 1px solid var(--border-3);
+  box-shadow: 0 1px 0 rgb(255 255 255 / .05) inset, 0 32px 90px rgb(0 0 0 / .65); color: var(--text-2); font: var(--fs-md)/1.5 var(--font-ui); animation: gh-in .16s ease-out; }
+.gh-scrim[hidden], .gh[hidden] { display: none; }
+@keyframes gh-fade { from { opacity: 0; } }
+@keyframes gh-in { from { opacity: 0; transform: translate(-50%, 8px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .gh, .gh-scrim { animation: none; } }
+.gh svg.lucide { width: 16px; height: 16px; flex: none; }
+.gh .gh-mark { width: 20px; height: 20px; flex: none; color: var(--text-1); }
+
+/* shared bits */
+.gh-head { display: flex; align-items: flex-start; gap: 12px; padding: 20px 20px 0; }
+.gh-head h2 { margin: 0; font: 500 var(--fs-lg) var(--font-ui); color: var(--text-1); display: flex; align-items: center; gap: 10px; }
+.gh-head p { margin: 4px 0 0; font-size: var(--fs-sm); color: var(--text-3); }
+.gh-head > div { flex: 1; min-width: 0; }
+.gh-x { width: 30px; height: 30px; margin: -4px -6px 0 0; display: grid; place-items: center; border: 0; border-radius: var(--r-md); background: none; color: var(--text-3); cursor: pointer; }
+.gh-x:hover { background: var(--row-hover); color: var(--text-1); }
+.gh-btn { height: 36px; padding: 0 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: var(--r-lg); cursor: pointer;
+  background: var(--btn-primary-bg); border: 1px solid var(--btn-primary-border); color: var(--btn-primary-fg); font: 500 var(--fs-sm) var(--font-ui); white-space: nowrap; }
+.gh-btn:hover:not(:disabled) { background: var(--btn-primary-bg-hover); }
+.gh-btn:disabled { color: var(--btn-disabled-fg); cursor: default; }
+.gh-btn.ghost { background: none; border-color: transparent; color: var(--text-2); }
+.gh-btn.ghost:hover { background: var(--row-hover); color: var(--text-1); }
+.gh-btn.big { width: 100%; height: 42px; font-size: var(--fs-md); }
+.gh-btn.big .gh-mark { width: 18px; height: 18px; }
+.gh-field { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; border-radius: var(--r-lg); background: var(--bg-1); border: 1px solid var(--border-3); }
+.gh-field:focus-within { border-color: var(--border-4); }
+.gh-field svg.lucide { color: var(--text-3); }
+.gh-field input { flex: 1; min-width: 0; border: 0; background: none; outline: none; color: var(--text-1); font: var(--fs-md) var(--font-ui); }
+.gh-field input::placeholder { color: var(--text-4); }
+.gh-or { display: flex; align-items: center; gap: 12px; margin: 16px 0; color: var(--text-4); font-size: var(--fs-xs); }
+.gh-or::before, .gh-or::after { content: ''; flex: 1; height: 1px; background: var(--border-2); }
+.gh-foot { display: flex; align-items: center; gap: 12px; padding: 14px 20px; font-size: var(--fs-sm); color: var(--text-3); }
+.gh-foot > span { flex: 1; min-width: 0; }
+.gh-foot a { color: var(--text-2); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+.gh-foot a:hover { color: var(--text-1); }
+.gh-foot a svg.lucide { width: 13px; height: 13px; }
+.gh-body { padding: 16px 20px 0; min-height: 0; display: flex; flex-direction: column; }
+.gh-lock { width: 13px !important; height: 13px !important; color: var(--text-4); }
+.gh-meta { font-size: var(--fs-sm); color: var(--text-3); }
+.gh-name { color: var(--text-1); display: flex; align-items: center; gap: 6px; min-width: 0; }
+.gh-name .own { color: var(--text-3); }
+.gh-name > span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.gh-empty { padding: 28px 0; text-align: center; color: var(--text-3); font-size: var(--fs-sm); }
+
+/* connect step */
+.gh-connect { padding: 28px 28px 24px; text-align: center; }
+.gh-logo { width: 52px; height: 52px; margin: 0 auto 16px; display: grid; place-items: center; border-radius: 14px; background: var(--bg-4); border: 1px solid var(--border-3); }
+.gh-logo .gh-mark { width: 26px; height: 26px; }
+.gh-connect h2 { margin: 0; font: 600 var(--fs-xl) var(--font-ui); letter-spacing: -.3px; color: var(--text-1); }
+.gh-connect > p { margin: 6px auto 20px; max-width: 380px; font-size: var(--fs-sm); color: var(--text-3); }
+.gh-connect .gh-field { text-align: left; }
+.gh-connect form { display: flex; gap: 8px; }
+.gh-connect form .gh-field { flex: 1; }
+
+/* repo list: bordered, Import on every row */
+.gh-list { margin-top: 12px; overflow-y: auto; border-radius: var(--r-xl); border: 1px solid var(--border-2); scrollbar-width: thin; }
+.gh-row { display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 16px; }
+.gh-row + .gh-row { border-top: 1px solid var(--border-2); }
+.gh-row > div { flex: 1; min-width: 0; }
+.gh-row .gh-btn { height: 32px; border-radius: var(--r-pill); }
+.gh-row:hover { background: var(--bg-3); }
+
+@keyframes gh-spin { to { transform: rotate(360deg); } }
+.gh-connect { position: relative; }
+.gh-connect > .gh-x { position: absolute; top: 16px; right: 16px; margin: 0; }
+.gh-foot b { color: var(--text-2); font-weight: 500; }
+
+/* Connect step is a tall, narrow card: everything stacks, full-width controls */
+.gh:has(.gh-connect) { width: min(380px, calc(100vw - 48px)); top: 14vh; }
+.gh-connect { padding: 40px 24px 24px; }
+.gh-connect .gh-logo { width: 60px; height: 60px; margin-bottom: 20px; border-radius: 16px; }
+.gh-connect .gh-logo .gh-mark { width: 30px; height: 30px; }
+.gh-connect > p { margin: 8px auto 28px; max-width: 290px; line-height: 1.55; }
+.gh-connect .gh-or { margin: 20px 0 16px; }
+.gh-connect form { flex-direction: column; }
+.gh-connect form .gh-btn { width: 100%; height: 40px; }
+.gh-connect form .gh-field { flex: none; }
+
+/* Repo step: slim card too (a little wider than connect so repo names fit), taller list */
+.gh { width: min(440px, calc(100vw - 48px)); }
+.gh-head { padding: 22px 20px 0; }
+.gh-head p { margin-top: 6px; }
+.gh-row { padding: 11px 10px 11px 14px; }
+.gh-row .gh-btn { height: 30px; padding: 0 12px; font-size: var(--fs-xs); }
+.gh-name { font-size: var(--fs-sm); }
+.gh-meta { font-size: var(--fs-xs); }
+.gh-foot { padding: 14px 20px 18px; font-size: var(--fs-xs); }
+
+/* Importing: same tall card, stages tick off, then the project opens in a tab */
+.gh:has(.gh-prog) { width: min(380px, calc(100vw - 48px)); top: 14vh; }
+.gh-prog h2 { font-size: var(--fs-lg); font-weight: 500; letter-spacing: 0; }
+.gh-repo { margin: 4px 0 20px; font-size: var(--fs-sm); color: var(--text-3); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.gh-pbar { height: 4px; border-radius: 999px; background: var(--bg-5); overflow: hidden; }
+.gh-pbar > span { display: block; height: 100%; border-radius: inherit; background: var(--text-1); transition: width .5s ease; }
+.gh-stages { margin: 20px 0 16px; padding: 0; list-style: none; text-align: left; display: grid; gap: 12px; font-size: var(--fs-sm); color: var(--text-4); }
+.gh-stages li { display: flex; align-items: center; gap: 10px; }
+.gh-stages li.now { color: var(--text-1); }
+.gh-stages li.done { color: var(--text-3); }
+.gh-st { width: 18px; height: 18px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--border-4); }
+.gh-stages li.now .gh-st { border: 0; }
+.gh-stages li.done .gh-st { border: 0; background: var(--text-1); color: var(--bg-0); }
+.gh-stages li.done .gh-st svg.lucide { width: 12px; height: 12px; stroke-width: 3; }
+.gh-stages li.now .gh-st svg.lucide { width: 18px; height: 18px; color: var(--text-1); animation: gh-spin 1s linear infinite; }
+.gh-pact { display: grid; gap: 6px; }
+.gh-pact .gh-btn { width: 100%; height: 40px; }
+.gh-connect > .gh-tip { margin: 14px auto 0; font-size: var(--fs-xs); color: var(--text-4); }
+@media (prefers-reduced-motion: reduce) { .gh-stages li.now .gh-st svg.lucide { animation-duration: 2.4s; } .gh-pbar > span { transition: none; } }
+
+/* Failed import: the broken step in danger colour, a plain-words reason, the log tail, then fix / retry / cancel */
+.gh-fail .gh-logo { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-fg); }
+.gh-fail .gh-logo svg.lucide { width: 26px; height: 26px; }
+.gh-fail .gh-repo { margin-bottom: 16px; }
+.gh-stages li.bad { color: var(--danger-fg); }
+.gh-stages li.bad .gh-st { border: 0; background: var(--danger-bg); color: var(--danger-fg); }
+.gh-stages li.bad .gh-st svg.lucide { width: 12px; height: 12px; stroke-width: 3; }
+.gh-fail .gh-stages { margin: 0 0 14px; }
+.gh-connect > .gh-why { margin: 0 0 10px; max-width: none; text-align: left; font-size: var(--fs-sm); color: var(--text-2); }
+.gh-log { margin: 0 0 16px; padding: 10px 12px; max-height: 120px; overflow: auto; text-align: left; white-space: pre-wrap; word-break: break-word;
+  border-radius: var(--r-lg); background: var(--bg-1); border: 1px solid var(--border-2); color: var(--text-3); font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.gh-pact .gh-btn svg.lucide { width: 15px; height: 15px; }
+.gh-two { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }

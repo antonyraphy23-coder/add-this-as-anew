@@ -1,0 +1,52 @@
+/* After the "Tagline, caps & tracked" opening (caps.css; the logo lands at 8.9s): the logo glides to the top,
+   then Log in surfaces near the bottom. Resting styles are the finished log-in screen. */
+.caps-login {
+  --glide: cubic-bezier(.25, .6, .3, 1);
+  --lift: 32vh;   /* from the centre to 18% down the screen */
+  --lift-at: 9.1s;
+}
+.caps-login .page-splash.with-tagline .splash-brand {
+  transform: translateY(calc(var(--lift) * -1));
+  animation: caps-login-lift 1.8s cubic-bezier(.65, 0, .2, 1) var(--lift-at) both;
+}
+
+/* covers the screen, so a click beside the button doesn't replay the splash underneath */
+.caps-login__layer {
+  position: fixed; inset: 0; z-index: 4; padding: 0 24px max(32px, 11.3vh);
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+}
+.caps-login__about {
+  position: relative; margin-bottom: 28px; text-align: center; text-wrap: balance;
+  font-family: Inter, var(--font-ui), system-ui, sans-serif;
+}
+/* a soft shade behind the words, so they stay readable as the flames move */
+.caps-login__about::before {
+  content: ""; position: absolute; z-index: -1; inset: -70px -110px;
+  background: radial-gradient(closest-side, rgb(10 10 11 / .82), rgb(10 10 11 / .7) 45%, rgb(10 10 11 / 0));
+}
+.caps-login__welcome { margin: 0; color: #F2F2F2; font-size: 22px; font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; }
+.caps-login__line { margin: 8px auto 0; max-width: min(40ch, 70vw); color: #D6D6D6; font-size: 16px; line-height: 1.5; }
+.caps-login__btn {
+  width: min(354px, 100%); height: 56px; border-radius: 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #F2F2F2; color: #141415; font: 500 17px/1 Inter, var(--font-ui), system-ui, sans-serif; text-decoration: none; cursor: pointer;
+  transition: background-color .15s, scale .15s;
+}
+.caps-login__btn:hover { background: #fff; }
+.caps-login__btn:active { background: #DEDEDE; scale: .98; }
+.caps-login__btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 3px #141415; }
+
+/* the splash loads a moment after the page: the button waits for its logo, so both run on the same clock */
+.caps-login:not(:has(.splash-brand)) :is(.caps-login__about, .caps-login__btn) { visibility: hidden; }
+.caps-login:has(.splash-brand) .caps-login__about { animation: caps-login-rise 1.2s var(--glide) calc(var(--lift-at) + 1s) both; }
+.caps-login:has(.splash-brand) .caps-login__btn { animation: caps-login-rise 1.2s var(--glide) calc(var(--lift-at) + 1.2s) both; }
+
+@keyframes caps-login-lift { from { transform: none; } }
+/* hidden, not just clear, until it shows: nothing unseen can be clicked or tabbed to */
+@keyframes caps-login-rise { from { opacity: 0; visibility: hidden; transform: translateY(18px); filter: blur(6px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .caps-login.splash-caps-take .page-splash .splash-tagline { display: none; }
+  .caps-login.splash-caps-take .page-splash.with-tagline :is(.splash-brand, .splash-brand img, .splash-word),
+  .caps-login:has(.splash-brand) :is(.caps-login__about, .caps-login__btn) { animation: none; transition: none; }
+}

@@ -1,0 +1,110 @@
+/* Logo left, tagline right: top-aligned on one line of type, just above the screen's middle, the same distance from their edges and the same type size.
+   Under the tagline the loading is type alone: a status that changes word by word, and a count on the tagline's right edge.
+   The fire is the shared one, untouched. Self-contained. */
+@property --splash-sides-n { syntax: "<integer>"; inherits: false; initial-value: 0; }
+
+.splash-sides-take {
+  display: contents;
+  --side: clamp(20px, 4.5vw, 96px);
+  --size: clamp(18px, 2.2vw, 34px);
+  --top: calc(50% - var(--size) * 3.2);   /* two tagline lines (2.2) and one size of clear space above the middle */
+  --glide: cubic-bezier(.25, .6, .3, 1);
+  --loop: 9s;
+  --start: 1s;   /* the row arrives once the tagline has been read in */
+}
+.splash-sides-take .page-splash .splash-tagline { display: none; }
+
+.splash-sides-take .page-splash.with-tagline .splash-brand {
+  position: absolute; left: var(--side); top: calc(var(--top) + var(--size) * .55); transform: translateY(-50%);   /* "OriginKit" shares the tagline's first line */
+  gap: .24em; white-space: nowrap;
+  font-size: var(--size); letter-spacing: -0.04em;
+}
+/* the mark's own empty edge is pulled out, so the flame itself starts on the margin */
+.splash-sides-take .page-splash.with-tagline .splash-brand img { width: 1.55em; height: 1.55em; margin-left: -.1em; }
+.splash-sides-take .page-splash.with-tagline .splash-brand img { animation: splash-sides-in 1.5s var(--glide) .1s both; }
+.splash-sides-take .page-splash.with-tagline .splash-word { animation: splash-sides-in 1.5s var(--glide) .2s both; }
+
+.splash-sides__right { position: fixed; right: var(--side); top: var(--top); z-index: 4; pointer-events: none; }
+.splash-sides__tagline {
+  margin: 0; text-align: left; color: #FFF; pointer-events: none;
+  font: 500 var(--size)/1.1 Inter, var(--font-ui), system-ui, sans-serif; letter-spacing: -0.03em;
+}
+.splash-sides__line { display: block; white-space: nowrap; }
+.splash-sides__word {
+  display: inline-block; will-change: opacity, transform, filter;
+  animation: splash-sides-in 1.5s var(--glide) both;
+  animation-delay: calc(.35s + var(--i) * 70ms);   /* reads left to right, line one into line two */
+}
+@keyframes splash-sides-in {
+  from { opacity: 0; transform: translateY(.2em); filter: blur(7px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* the row takes the tagline's width and never widens it; where that is narrow, a long status wraps beside the count */
+.splash-sides__row {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 1em;
+  width: 0; min-width: 100%; margin-top: calc(var(--size) * .7);
+  color: #C9C9C9; text-align: left;
+  font: 400 max(12px, calc(var(--size) * .5))/1.3 Inter, var(--font-ui), system-ui, sans-serif; letter-spacing: -0.01em;
+  text-shadow: 0 0 2px rgb(0 0 0 / .35), 0 0 14px rgb(0 0 0 / .6);   /* holds the grey off the flames */
+}
+.splash-sides__status { display: grid; flex: 1; min-width: 0; }
+.splash-sides__phrase { grid-area: 1 / 1; }   /* all three share one place, so the row never changes height */
+.splash-sides__step {
+  display: inline-block; opacity: 0; will-change: opacity, transform, filter;
+  animation: splash-sides-step-1 var(--loop) calc(var(--start) + var(--i) * 90ms) infinite both;
+}
+.splash-sides__phrase:nth-child(2) .splash-sides__step { animation-name: splash-sides-step-2; }
+.splash-sides__phrase:nth-child(3) .splash-sides__step { animation-name: splash-sides-step-3; }
+
+@keyframes splash-sides-step-1 {
+  0%       { opacity: 0; transform: translateY(.3em); filter: blur(6px); animation-timing-function: cubic-bezier(.25, .6, .3, 1); }
+  8%, 27%  { opacity: 1; transform: none; filter: blur(0); animation-timing-function: ease-in; }
+  32%, 100% { opacity: 0; transform: translateY(-.2em); filter: blur(6px); }
+}
+@keyframes splash-sides-step-2 {
+  0%, 32%  { opacity: 0; transform: translateY(.3em); filter: blur(6px); animation-timing-function: cubic-bezier(.25, .6, .3, 1); }
+  40%, 60% { opacity: 1; transform: none; filter: blur(0); animation-timing-function: ease-in; }
+  65%, 100% { opacity: 0; transform: translateY(-.2em); filter: blur(6px); }
+}
+@keyframes splash-sides-step-3 {
+  0%, 65%  { opacity: 0; transform: translateY(.3em); filter: blur(6px); animation-timing-function: cubic-bezier(.25, .6, .3, 1); }
+  73%, 92% { opacity: 1; transform: none; filter: blur(0); animation-timing-function: ease-in; }
+  97%, 100% { opacity: 0; transform: translateY(-.2em); filter: blur(6px); }
+}
+
+/* the count: whole numbers in tabular figures; it goes back to 0 while it is invisible */
+.splash-sides__count {
+  flex: none; min-width: 4ch; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums;
+  animation:
+    splash-sides-count var(--loop) var(--start) infinite both,
+    splash-sides-show var(--loop) var(--start) infinite both;
+}
+.splash-sides__count::before {
+  counter-reset: splash-sides var(--splash-sides-n);
+  content: counter(splash-sides) "%";
+  animation: splash-sides-count var(--loop) var(--start) infinite both;
+}
+@keyframes splash-sides-count {
+  0%         { --splash-sides-n: 0; animation-timing-function: cubic-bezier(.4, .2, .5, 1); }
+  86%, 98%   { --splash-sides-n: 100; animation-timing-function: step-end; }
+  100%       { --splash-sides-n: 0; }
+}
+@keyframes splash-sides-show {
+  0%        { opacity: 0; filter: blur(6px); animation-timing-function: cubic-bezier(.25, .6, .3, 1); }
+  8%, 92%   { opacity: 1; filter: blur(0); animation-timing-function: ease-in; }
+  97%, 100% { opacity: 0; filter: blur(6px); }
+}
+
+/* phones keep the two sides, at a size that leaves clear space between them */
+@media (max-width: 600px) {
+  .splash-sides-take { --size: clamp(14px, 4.1vw, 18px); }
+}
+/* still: the first status on its own, with no count standing at a number */
+@media (prefers-reduced-motion: reduce) {
+  .splash-sides__word, .splash-sides__row .splash-sides__step,
+  .splash-sides-take .page-splash.with-tagline .splash-brand img,
+  .splash-sides-take .page-splash.with-tagline .splash-word { animation: none; }
+  .splash-sides__phrase:first-child .splash-sides__step { opacity: 1; }
+  .splash-sides__count { display: none; }
+}

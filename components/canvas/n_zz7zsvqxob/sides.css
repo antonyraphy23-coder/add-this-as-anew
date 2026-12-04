@@ -1,0 +1,81 @@
+/* Logo left, tagline right: top-aligned on one line of type, just above the screen's middle, the same distance from their edges and the same type size.
+   The tagline rises line by line from behind a mask; the orbit loader sits at the bottom centre. The fire is the shared one, untouched. Self-contained. */
+.splash-sides-take {
+  display: contents;
+  --side: clamp(20px, 4.5vw, 96px);
+  --size: clamp(18px, 2.2vw, 34px);
+  --top: calc(50% - var(--size) * 3.2);   /* two tagline lines (2.2) and one size of clear space above the middle */
+  --glide: cubic-bezier(.25, .6, .3, 1);
+  --rise: cubic-bezier(.22, 1, .36, 1);
+}
+.splash-sides-take .page-splash .splash-tagline { display: none; }
+
+.splash-sides-take .page-splash.with-tagline .splash-brand {
+  position: absolute; left: var(--side); top: calc(var(--top) + var(--size) * .55); transform: translateY(-50%);   /* "OriginKit" shares the tagline's first line */
+  gap: .24em; white-space: nowrap;
+  font-size: var(--size); letter-spacing: -0.04em;
+}
+/* the mark's own empty edge is pulled out, so the flame itself starts on the margin */
+.splash-sides-take .page-splash.with-tagline .splash-brand img { width: 1.55em; height: 1.55em; margin-left: -.1em; }
+.splash-sides-take .page-splash.with-tagline .splash-brand img { animation: splash-sides-in 1.5s var(--glide) .1s both; }
+.splash-sides-take .page-splash.with-tagline .splash-word { animation: splash-sides-in 1.5s var(--glide) .2s both; }
+@keyframes splash-sides-in {
+  from { opacity: 0; transform: translateY(.2em); filter: blur(7px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+.splash-sides__right { position: fixed; right: var(--side); top: var(--top); z-index: 4; pointer-events: none; }
+.splash-sides__tagline {
+  margin: 0; text-align: left; color: #FFF;
+  font: 500 var(--size)/1.1 Inter, var(--font-ui), system-ui, sans-serif; letter-spacing: -0.03em;
+}
+/* each line is its own mask, let out a little so descenders and side edges are never cut */
+.splash-sides__line { display: block; white-space: nowrap; clip-path: inset(-.08em -.1em -.16em); }
+.splash-sides__rise {
+  display: block; will-change: transform;
+  animation: splash-sides-rise 1.5s var(--rise) both;
+  animation-delay: calc(.5s + var(--l) * .22s);
+}
+@keyframes splash-sides-rise { from { transform: translateY(125%); } to { transform: none; } }
+
+/* orbit loader: the arc circles, the ring closes as "Starting up" turns into "Ready", then it opens and circles again */
+.splash-sides__orbit {
+  --cycle: 6.9s;   /* six turns of the arc */
+  position: fixed; left: 50%; bottom: max(56px, 9vh); z-index: 4; transform: translateX(-50%);
+  display: grid; justify-items: center; gap: 14px; pointer-events: none;
+  animation: splash-sides-fade 1s cubic-bezier(.45, 0, .25, 1) 1.1s both;
+}
+.splash-sides__ring { display: block; width: 22px; height: 22px; }
+.splash-sides__ring circle { stroke: #FFF; stroke-width: 1.25; stroke-linecap: round; transform-origin: 9px 9px; }
+.splash-sides__ring .is-track { stroke: rgb(237 237 237 / .28); }
+.splash-sides__ring .is-arc { stroke-dasharray: 11.8 47.1; animation: splash-sides-spin 1.15s linear infinite, splash-sides-start var(--cycle) ease infinite; }
+.splash-sides__ring .is-done { stroke-dasharray: 47.13 47.13; transform: rotate(-90deg); animation: splash-sides-close var(--cycle) cubic-bezier(.45, 0, .25, 1) infinite both; }
+.splash-sides__labels { display: grid; justify-items: center; }
+.splash-sides__labels > span {
+  grid-area: 1 / 1; padding-left: .28em;   /* balances the trailing tracking */
+  font: 500 10.5px/1 Inter, var(--font-ui), system-ui, sans-serif; letter-spacing: .28em; text-transform: uppercase; white-space: nowrap; color: #EDEDED;
+}
+.splash-sides__labels .is-start { animation: splash-sides-start var(--cycle) ease infinite; }
+.splash-sides__labels .is-ready { opacity: 0; animation: splash-sides-ready var(--cycle) ease infinite; }
+@keyframes splash-sides-fade { from { opacity: 0; } }
+@keyframes splash-sides-spin { to { transform: rotate(360deg); } }
+@keyframes splash-sides-start { 0%, 60% { opacity: 1; } 67%, 93% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes splash-sides-ready { 0%, 67% { opacity: 0; } 74%, 88% { opacity: 1; } 94%, 100% { opacity: 0; } }
+@keyframes splash-sides-close {
+  0%, 58%  { stroke-dashoffset: 47.13; opacity: 0; }
+  59%      { stroke-dashoffset: 47.13; opacity: 1; }
+  72%, 88% { stroke-dashoffset: 0; opacity: 1; }
+  95%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+/* phones keep the two sides, at a size that leaves clear space between them */
+@media (max-width: 600px) {
+  .splash-sides-take { --size: clamp(14px, 4.1vw, 18px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash-sides__rise, .splash-sides__orbit,
+  .splash-sides__ring .is-arc, .splash-sides__ring .is-done, .splash-sides__labels > .is-start, .splash-sides__labels > .is-ready,
+  .splash-sides-take .page-splash.with-tagline .splash-brand img,
+  .splash-sides-take .page-splash.with-tagline .splash-word { animation: none; }
+  .splash-sides__ring .is-done { opacity: 0; }
+}

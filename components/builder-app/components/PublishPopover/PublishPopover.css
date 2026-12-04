@@ -1,0 +1,144 @@
+/* Publish popover — the GitHub / Share shell (GitHubPush.css). Only Publish-specific pieces here, all design-system values. */
+.tb-actions:has(.pb-trigger) { position: relative; }
+.ghp-pop.pb-pop { width: 380px; }
+
+/* address field: slug + grey ".originkit.site" suffix, inside the 36px recessed field */
+.pb-addr input { flex: 1; min-width: 0; padding-right: 0 !important; }
+.pb-addr .suffix { flex: none; padding-right: var(--space-3); color: var(--text-3); font-size: var(--fs-sm); }
+
+
+/* live site card */
+.pb-site .path { align-items: center; gap: var(--space-2); }
+.pb-globe { width: 14px; height: 14px; color: var(--text-3); flex: none; }
+.pb-live { flex: none; display: inline-flex; align-items: center; gap: 5px; height: 20px; padding: 0 7px; border-radius: var(--r-pill);
+  background: var(--success-bg); color: var(--success-fg); font: 500 11.5px var(--font-ui); }
+.pb-live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.pb-site .meta { color: var(--text-3); font-size: var(--fs-xs); }
+
+
+/* Visit site is a link styled as the primary button */
+.ghp-band a.ghp-btn.ghp-go { text-decoration: none; }
+.ghp-band a.ghp-btn svg.lucide { width: 14px; height: 14px; }
+
+/* first publish — reference layout on design-system values */
+.pb-label { color: var(--text-3); font-size: var(--fs-xs); }
+.pb-url { display: grid; border-radius: var(--r-lg); border: 1px solid var(--border-3); overflow: hidden; }
+.pb-url-top { display: flex; align-items: center; gap: var(--space-2); height: 44px; padding: 0 var(--space-2) 0 var(--space-3); background: var(--field-bg); cursor: text; }
+.pb-url-top:focus-within { box-shadow: inset 0 0 0 1px var(--field-border-focus); }
+.pb-logo { width: 18px; height: 18px; flex: none; }
+.pb-slug { flex: 1; min-width: 0; display: flex; align-items: baseline; overflow: hidden; white-space: nowrap; font-size: var(--fs-sm); }
+.pb-slug input { min-width: 0; max-width: 100%; padding: 0; border: 0; background: none; color: var(--text-1); font: inherit; outline: none; }
+.pb-slug .suffix { color: var(--text-3); }
+.pb-ok { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 var(--space-2); border-radius: var(--r-pill);
+  background: var(--success-bg); border: 1px solid var(--success-border); color: var(--success-fg); font: 500 var(--fs-xs) var(--font-ui); }
+.pb-ok::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.ghp-pop .pb-edit { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: var(--r-sm); background: none; border: 0; color: var(--text-3); cursor: pointer; }
+.ghp-pop .pb-edit:hover { background: var(--bg-3); color: var(--text-1); }
+.pb-edit svg.lucide { width: 14px; height: 14px; }
+.pb-url-bot { display: flex; align-items: center; gap: var(--space-2); height: 40px; padding: 0 var(--space-3); background: var(--bg-2); border-top: 1px solid var(--border-2);
+  color: var(--text-3); font-size: var(--fs-sm); }
+.pb-url-bot svg.lucide { width: 16px; height: 16px; flex: none; }
+
+/* footer band row: icon · title · quiet detail on the right */
+.pb-opt-band { padding-top: var(--space-2); padding-bottom: var(--space-2); }
+.ghp-pop .pb-opt { display: flex; align-items: center; gap: var(--space-3); width: calc(100% + 2 * var(--space-3)); height: 40px; margin: 0 calc(-1 * var(--space-3));
+  padding: 0 var(--space-3); border: 0; border-radius: var(--r-md); background: none; color: var(--text-1); font: inherit; cursor: pointer; text-align: left; }
+.ghp-pop .pb-opt:hover { background: var(--bg-3); }
+.pb-opt svg.lucide { width: 16px; height: 16px; color: var(--text-3); flex: none; }
+.pb-opt b { font-weight: 500; }
+.pb-opt span { margin-left: auto; color: var(--text-3); font-size: var(--fs-xs); }
+.pb-slug input { field-sizing: content; width: auto; }
+
+/* publishing: the white button stays white and shows a spinner (not the grey disabled look) */
+.ghp-pop .ghp-btn.ghp-go[aria-busy="true"] { background: var(--action-bg); border-color: var(--action-bg); color: var(--action-fg); cursor: progress; }
+.pb-spin { width: 14px; height: 14px; animation: pb-spin .8s linear infinite; }
+@keyframes pb-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .pb-spin { animation-duration: 2.4s; } }
+
+.pb-url { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.pb-pop .ghp-form { grid-template-columns: minmax(0, 1fr); }
+.pb-slug { flex: 1 1 0; }
+
+/* sizes from the reference (2x screenshot ÷ 2): 360 wide · 20 padding · 13px label · 36 + 36 URL rows ·
+   compact right-aligned Publish (28) · 12 gaps · footer row 36 in a ~56 band */
+.ghp-pop.pb-pop { width: 360px; }
+.pb-pop .ghp-form { gap: var(--space-3); }
+.pb-label { font-size: 13px; color: var(--text-2); margin-bottom: calc(-1 * var(--space-1)); }
+.pb-url-top { height: 36px; }
+.pb-url-bot { height: 36px; }
+.pb-ok { height: 20px; border-radius: 6px; border-color: transparent; }
+.pb-ok::before { width: 5px; height: 5px; }
+.pb-pop .pb-opt-band { margin-top: 0; padding-top: var(--space-2); padding-bottom: var(--space-2); }
+.ghp-pop .pb-opt { height: 40px; }
+
+/* v2 — measured from the reference (1.5x screenshot, values ÷ 1.5) */
+.ghp-pop.pb-pop.pb-v2 { width: 432px; padding: 16px 18px 0; gap: 0; border-radius: var(--r-lg); border-color: #323232; }
+.pb-v2 .ghp-form { gap: 0; }
+.pb-v2 .pb-label { margin: 0 0 var(--space-6); font-size: 13px; line-height: 18px; color: var(--text-3); }
+.pb-v2 .pb-url { border-radius: var(--r-sm); border-color: #323232; }
+.pb-v2 .pb-url-top { height: 40px; padding: 0 var(--space-3); gap: var(--space-3); background: var(--bg-0); }
+.pb-v2 .pb-url-bot { height: 40px; padding: 0 var(--space-3); gap: var(--space-3); font-size: 13.5px; border-top-color: #323232; }
+.pb-v2 .pb-slug { font-size: 14px; }
+.pb-v2 .pb-ok { height: 22px; min-width: 75px; justify-content: center; padding: 0 var(--space-2); border-radius: var(--r-pill); border-color: var(--success-border); font-size: 13px; }
+.pb-v2 .ghp-btn.pb-go { margin-top: 28px; height: 36px; border-radius: var(--r-sm); }
+.pb-v2 .pb-opt-band { position: relative; margin: var(--space-4) -18px 0; padding: 0 18px; background: none; border-radius: 0; }
+.pb-v2 .pb-opt-band::before { content: ''; position: absolute; top: 0; left: var(--space-2); right: var(--space-2); height: 1px; background: var(--border-1); }
+.ghp-pop.pb-v2 .pb-opt { height: 56px; gap: var(--space-4); width: 100%; margin: 0; padding: 0; border-radius: 0; }
+.ghp-pop.pb-v2 .pb-opt:hover { background: none; }
+.pb-v2 .pb-opt b { font-size: 14px; }
+.pb-v2 .pb-opt span { font-size: 13px; }
+.pb-v2 .pb-opt svg.lucide { width: 16px; height: 16px; }
+
+/* when space is short the grey suffix trims, never the name */
+.pb-slug input { flex: none; }
+.pb-slug .suffix { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* v2 look at the previous size: 360 wide, ~236 tall (36px rows, 16 gaps, 48 Optimize row) */
+.ghp-pop.pb-pop.pb-v2 { width: 360px; padding: 16px 16px 0; }
+.pb-v2 .pb-label { margin-bottom: var(--space-4); }
+.pb-v2 .pb-url-top, .pb-v2 .pb-url-bot { height: 36px; }
+.pb-v2 .pb-slug { font-size: 13.5px; }
+.pb-v2 .pb-ok { height: 20px; min-width: 0; font-size: 12px; }
+.pb-v2 .ghp-btn.pb-go { margin-top: var(--space-4); }
+.pb-v2 .pb-opt-band { margin: var(--space-3) -16px 0; padding: 0 16px; }
+.ghp-pop.pb-v2 .pb-opt { height: 48px; gap: var(--space-3); }
+.pb-v2 .pb-opt b { font-size: 13.5px; }
+.pb-v2 .pb-opt span { font-size: 12px; }
+
+/* URL card spacing: one 12px left edge, 16px icons, text at 40 on both rows; pencil inset 4 on every side (corner 8 − 1 − 4 = 3) */
+.pb-v2 .pb-url-top { padding: 0 4px 0 12px; gap: 12px; }
+.pb-v2 .pb-url-bot { padding: 0 12px; gap: 12px; }
+.pb-v2 .pb-logo { width: 16px; height: 16px; }
+.pb-v2 .pb-url-bot svg.lucide { width: 16px; height: 16px; }
+.pb-v2 .pb-ok { margin-left: auto; }
+.ghp-pop.pb-v2 .pb-edit { width: 28px; height: 28px; margin-left: -4px; border-radius: 3px; }
+
+/* publishing (first publish): centred status, 360 wide */
+.ghp-pop.pb-pop.pb-v2:has(.pb-run) { padding: var(--space-8) var(--space-5) var(--space-6); }
+.pb-run { position: relative; display: grid; justify-items: center; gap: var(--space-2); text-align: center; }
+.ghp-pop .pb-run-x { position: absolute; top: calc(-1 * var(--space-5)); right: calc(-1 * var(--space-2)); margin: 0; }
+.pb-run-logo { width: 28px; height: 28px; margin-bottom: var(--space-2); filter: grayscale(1) brightness(.75); opacity: .7; }
+.pb-run b { color: var(--text-1); font: 500 var(--fs-md) var(--font-ui); }
+.ghp-pop .pb-run-url { display: inline-flex; align-items: center; gap: var(--space-2); height: 24px; padding: 0 var(--space-2); border: 0; border-radius: var(--r-sm);
+  background: none; color: var(--text-3); font: var(--fs-sm) var(--font-ui); cursor: pointer; }
+.ghp-pop .pb-run-url:hover { background: var(--bg-3); color: var(--text-1); }
+.pb-run-url svg.lucide { width: 14px; height: 14px; }
+.pb-run-url svg.ok { color: var(--success-fg); }
+.pb-run-bar { position: relative; width: 200px; height: 4px; margin-top: var(--space-4); border-radius: var(--r-pill); overflow: hidden;
+  background: repeating-linear-gradient(-45deg, var(--bg-5) 0 3px, transparent 3px 6px); }
+.pb-run-bar i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--text-1); transition: width .25s ease; }
+.pb-run-step { color: var(--text-3); font-size: var(--fs-xs); }
+/* top-bar button while publishing */
+.pb-trigger .pb-spin { width: 14px; height: 14px; }
+
+/* nested corners: never sharper than 6px */
+.ghp-pop.pb-v2 .pb-edit { border-radius: 6px; }
+
+/* focus: brighten the whole card edge (rounded), not a square ring on the inner row */
+.pb-url-top:focus-within { box-shadow: none; }
+.pb-url:has(.pb-url-top:focus-within) { border-color: var(--field-border-focus); }
+.pb-url-top input:focus-visible { outline: 0; }
+
+/* design system's own sizes (2026-12-03, see GitHubPush.css): popover 16 in every state; the pencil is a button inside a field: rounded-chip 8 (DESIGN.md) */
+.ghp-pop.pb-pop.pb-v2 { border-radius: var(--r-xl); }
+.ghp-pop.pb-v2 .pb-edit { border-radius: var(--r-sm); }

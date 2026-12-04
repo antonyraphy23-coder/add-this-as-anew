@@ -1,0 +1,145 @@
+/* Home with projects: only what differs from the shared home shell (Sidebar.css). Port of home-projects/style.css. */
+:where(.page-home-projects) {
+  /* Scrollable main: hero fills most of the first view, projects panel peeks up below */
+  &.page > .main { display: block; overflow-y: auto; overscroll-behavior: contain; }
+  & .hero { min-height: 82%; display: flex; flex-direction: column; align-items: center; padding-bottom: 40px; }
+  & .hero h1 { margin-top: 170px; }
+
+  & .projects { position: relative; margin: 0 16px; padding: 18px 20px 32px; min-height: 100%;
+    background: #1C1C1E; border: 1px solid #2C2C2E; border-bottom: 0; border-radius: 14px 14px 0 0;
+    font: 15px/1.4 var(--font); color: var(--text-2); box-shadow: 0 -20px 60px rgb(60 20 0 / .18); }
+  & .projects svg.lucide { width: 16px; height: 16px; stroke-width: 1.6; }
+  & .proj-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  & .proj-search { display: flex; align-items: center; gap: 8px; width: 260px; height: 36px; padding: 0 12px;
+    border-radius: var(--r-md); background: #232325; border: 1px solid #333335; color: #8F8F8F; }
+  & .proj-search input { flex: 1; min-width: 0; outline: none; color: #F2F2F2; }
+  & .proj-search input::placeholder { color: #8F8F8F; }
+  & .proj-tabs { display: flex; gap: 4px; }
+  & .proj-tabs button { height: 36px; padding: 0 12px; border-radius: var(--r-md); color: #BDBDBD; }
+  & .proj-tabs button span { color: #8F8F8F; margin-left: 4px; }
+  & .proj-tabs button.on { background: #2A2A2C; color: #F2F2F2; border: 1px solid #333335; }
+  & .proj-tabs button:not(.on):hover { background: #242426; }
+  & .proj-bar .spacer { flex: 1; }
+
+  & .proj-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; }
+  @media (max-width: 1100px) { & .proj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  & .proj-grid { gap: 24px; }
+  /* Contrast + hierarchy: panel (darkest) < preview well < card surface < hover */
+  & .projects { background: #141415; border-color: #262628; }
+  & .proj-search { background: #1C1C1E; }
+
+  /* Fixed hero: fire + prompt stay pinned; the projects sheet scrolls up over them */
+  & .hero { position: sticky; top: 0; z-index: 0; height: 100%; min-height: 0; overflow: hidden; }
+  & .hero > canvas.flames { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  & .hero > :not(canvas) { position: relative; }
+  & .projects { z-index: 1; margin-top: -170px; }
+
+  /* Hero recedes as the projects sheet rises (--p: 0 → 1, set from scroll) */
+  & .hero::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: #0E0E0F; opacity: calc(var(--p, 0) * .55); }
+
+  /* what shows behind the receding hero: dark, so its edges blend into the dim */
+  &.page > .main { background: #0E0E0F; }
+
+  /* Toolbar sticks to the top of the scroll area; cards slide under it */
+  & .proj-bar { position: sticky; top: 0; z-index: 3; margin: -18px -20px 20px; padding: 18px 20px 14px;
+    background: #141415; border-radius: 14px 14px 0 0; border-bottom: 1px solid transparent;
+    transition: border-color .2s, box-shadow .2s; }
+  & .proj-bar.stuck { border-bottom-color: #2A2A2C; box-shadow: 0 8px 20px rgb(0 0 0 / .45); }
+
+  /* Toolbar parks 16px below the top, matching the sheet's resting gap */
+  & .proj-bar { top: 16px; }
+
+  /* Glitch-free parking: the sheet is exactly (viewport − 16px) tall, so the page simply
+     stops scrolling with the sheet 16px from the top. Cards scroll inside the sheet,
+     and only once it has parked (.parked), so the first scroll always raises the sheet. */
+  & .projects { height: calc(100% - 16px); min-height: 0; display: flex; flex-direction: column;
+    overflow: hidden; clip-path: none; padding-bottom: 0; }
+  & .proj-bar { position: static; margin: -18px -20px 0; padding: 18px 20px 14px; flex: none; }
+  & .proj-grid { flex: 1; min-height: 0; overflow-y: hidden; overscroll-behavior: auto;
+    align-content: start; margin: 0 -20px; padding: 6px 20px 28px; scrollbar-width: thin; scrollbar-color: #3A3A3C transparent; }
+  & .projects.parked .proj-grid { overflow-y: auto; }
+
+  /* ===== Design tokens applied (see tokens.css) — no orange in the UI ===== */
+  &.page, & .tabbar { background: var(--bg-0); }
+  & .tabbar { color: var(--text-3); }
+  & .tab.active { background: var(--bg-3); }
+
+  /* Sidebar */
+  & .side { color: var(--text-2); }
+  & .side svg.lucide { color: var(--text-2); }
+  & .top-row .word { color: var(--text-1); }
+  & .beta { background: var(--bg-2); border-color: var(--border-2); color: var(--text-2); }
+  & .split .more svg.lucide { color: var(--btn-primary-fg); }
+  & .nav { color: var(--text-3); }   /* not the current page: quieter, like Pages */
+  & .nav:hover { background: var(--bg-2); color: var(--text-1); }
+  & .nav.active { background: var(--bg-3); color: var(--text-1); }
+  & .nav.active svg.lucide { color: var(--text-1); }
+  & .label { color: var(--text-3); }
+  & .tile { background: var(--bg-2); border-color: var(--border-2); color: var(--text-3); }
+  & .nav:hover .tile { color: var(--text-1); border-color: var(--border-3); }
+  & .me-row { color: var(--text-1); }
+  & .version { color: var(--text-4); }
+
+  /* Prompt: focus pulse in ink, not orange */
+  & .prompt.called { animation-name: prompt-call-ink; }
+
+  /* Projects sheet: one step above the sidebar */
+  & .projects { background: var(--bg-1); border-color: var(--border-2); color: var(--text-2); }
+  & .proj-bar { background: var(--bg-1); }
+  & .proj-bar.stuck { border-bottom-color: var(--border-1); }
+  & .proj-search { background: transparent; border-color: var(--border-2); color: var(--text-3); }
+  & .proj-search:focus-within { border-color: var(--border-3); }
+  & .proj-search input { color: var(--text-1); }
+  & .proj-search input::placeholder { color: var(--text-3); }
+  & .proj-tabs button { color: var(--text-3); border: 1px solid transparent; }
+  & .proj-tabs button span { color: var(--text-4); }
+  & .proj-tabs button.on { background: var(--bg-3); border-color: var(--border-2); color: var(--text-1); }
+  & .proj-tabs button.on span { color: var(--text-3); }
+  & .proj-tabs button:not(.on):hover { background: var(--bg-2); color: var(--text-2); }
+
+  /* Rows keep their natural height (cards clip overflow, so auto rows would shrink them to fit) */
+  & .proj-grid { grid-auto-rows: max-content; }
+
+  /* model picker opens over the projects sheet */
+  & .hero:has(.picker:not([hidden])) { z-index: 2; }
+
+  /* Toolbar right: sort + grid/list */
+  & .proj-sort { position: relative; display: flex; align-items: center; }
+  & .proj-sort select { appearance: none; height: 36px; padding: 0 32px 0 34px; border-radius: var(--r-md); background: none; border: 1px solid transparent;
+    color: var(--text-2); font: 15px var(--font-ui); cursor: pointer; }
+  & .proj-sort select:hover { background: var(--bg-2); color: var(--text-1); }
+  & .proj-sort select:focus-visible { outline: none; border-color: var(--border-3); }
+  & .proj-sort select option { background: var(--bg-1); color: var(--text-1); }
+  & .proj-sort svg.lucide { position: absolute; pointer-events: none; width: 16px; height: 16px; color: var(--text-3); }
+  & .proj-sort svg.lucide:first-child { left: 10px; }
+  & .proj-sort svg.lucide:last-child { right: 10px; width: 14px; height: 14px; }
+  & .proj-view { display: flex; gap: 2px; padding: 2px; border-radius: var(--r-md); border: 1px solid var(--border-1); }
+  & .proj-view button { width: 32px; height: 30px; display: grid; place-items: center; border-radius: var(--r-sm); color: var(--text-3); cursor: pointer; }
+  & .proj-view button:hover { color: var(--text-1); }
+  & .proj-view button[aria-pressed="true"] { background: var(--bg-3); color: var(--text-1); }
+  & .proj-view svg.lucide { width: 16px; height: 16px; color: currentColor; }
+
+  /* List view */
+  & .proj-grid.list { grid-template-columns: 1fr; gap: 6px; }
+  & .proj-grid.list .card-p { display: flex; align-items: center; gap: 16px; padding: 8px 16px 8px 8px; transform: none; }
+  & .proj-grid.list .card-p .thumb, & .proj-grid.list .card-p:hover .thumb { width: 96px; flex: none; aspect-ratio: 1.6 / 1; padding: 4px; box-shadow: inset 0 0 0 4px #0C0C0D; border-radius: var(--r-md); font-size: 20px; }
+  & .proj-grid.list .card-foot { flex: 1; display: flex; align-items: center; gap: 16px; padding: 0; }
+  & .proj-grid.list .card-title { flex: 1; }
+  & .proj-grid.list .card-meta { margin: 0; gap: 16px; }
+
+  /* Option: flow scroll (?scroll=flow) — only the fire stays fixed;
+     heading + prompt move up with the projects sheet, no dimming or depth */
+  &[data-scroll="flow"] .hero::after { display: none; }
+  &[data-scroll="flow"] .hero > :not(canvas) { transform: translateY(calc(var(--y, 0) * -1px)); }
+
+  /* Projects sheet: darkest surface so the previews carry the colour (same as the project switcher) */
+  & .projects { background: var(--bg-0); }
+  & .proj-grid.cards-open:not(.list) { gap: 32px 24px; padding-top: 20px; }
+}
+
+@keyframes prompt-call-ink {
+  0%   { box-shadow: 0 0 0 0 rgb(20 20 20 / .35), 0 20px 50px rgb(120 50 10 / .12); }
+  100% { box-shadow: 0 0 0 14px rgb(20 20 20 / 0), 0 20px 50px rgb(120 50 10 / .12); }
+}

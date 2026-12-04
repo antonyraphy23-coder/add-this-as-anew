@@ -1,0 +1,85 @@
+/* Take: "Editorial serif" — the splash tagline in mixed case, an elegant display serif (Instrument Serif), ~44px.
+   "imagine" and "build" sit in italic white, the rest in soft grey. Each line rises word by word through a mask
+   just below its baseline, holds, then lifts out through the top; line 2 replaces line 1 in the same place.
+   Then the flame mark resolves in the centre and glides left as "OriginKit" unveils. */
+.splash-serif-take { display: contents; }
+.splash-serif-take .page-splash .splash-tagline {
+  font: 400 44px/1.15 "Instrument Serif", Georgia, "Times New Roman", serif;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  display: grid; justify-items: center;
+  opacity: 1; animation: none;
+  color: rgb(237 237 237 / .5);
+}
+/* both lines share one cell; each is its own mask, cut just under the baseline (room kept for descenders) */
+.splash-serif-take .page-splash .splash-tagline > span {
+  grid-area: 1 / 1; white-space: nowrap;
+  overflow: hidden; padding: 0.06em 0.12em 0.16em;
+  opacity: 1; animation: none;
+}
+.splash-serif-take .page-splash .splash-tagline .splash-tw {
+  display: inline-block; will-change: transform;
+  opacity: 1; filter: none; color: inherit;
+  animation: splash-serif-rise 2.7s cubic-bezier(.22, .9, .25, 1) both;
+}
+/* each word follows the one before by a breath; line 2 starts once line 1 has lifted away */
+.splash-serif-take .page-splash .splash-tl-1 .splash-tw { animation-delay: calc(.4s + var(--w) * 75ms); }
+.splash-serif-take .page-splash .splash-tl-2 .splash-tw { animation-delay: calc(3.2s + (var(--w) - 5) * 75ms); }
+/* the key words: italic, full white */
+.splash-serif-take .page-splash .splash-tl-1 .splash-tw:nth-child(4),
+.splash-serif-take .page-splash .splash-tl-2 .splash-tw:nth-child(3) {
+  font-style: italic; color: #fff; padding-right: 0.04em;
+}
+
+@keyframes splash-serif-rise {
+  0%   { transform: translateY(118%); }
+  26%  { transform: translateY(0); }
+  76%  { transform: translateY(0); animation-timing-function: cubic-bezier(.6, 0, .8, .2); }
+  100% { transform: translateY(-118%); }
+}
+
+/* the logo follows once line 2 has lifted out:
+   1 · the flame mark resolves alone in the centre of the screen
+   2 · it glides left to its place while "OriginKit" unveils beside it, moving with it */
+.splash-serif-take .page-splash.with-tagline .splash-brand {
+  --mark-shift: calc((8px + 3.585em) / 2);
+}
+.splash-serif-take .page-splash.with-tagline .splash-brand img {
+  animation: splash-serif-mark 2.6s cubic-bezier(.65, 0, .35, 1) 6.1s both;
+}
+.splash-serif-take .page-splash.with-tagline .splash-word {
+  animation: splash-serif-word 1.3s cubic-bezier(.65, 0, .35, 1) 7.4s both;
+}
+@keyframes splash-serif-mark {
+  0%   { opacity: 0; transform: translateX(var(--mark-shift)) scale(.9); filter: blur(8px); }
+  42%  { opacity: 1; transform: translateX(var(--mark-shift)) scale(1); filter: blur(0); }
+  50%  { opacity: 1; transform: translateX(var(--mark-shift)); filter: blur(0); }
+  100% { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes splash-serif-word {
+  from { opacity: 0; transform: translateX(var(--mark-shift)); filter: blur(6px); clip-path: inset(-12px 100% -12px -12px); }
+  to   { opacity: 1; transform: none; filter: blur(0); clip-path: inset(-12px -12px -12px -12px); }
+}
+
+@media (max-width: 640px) {
+  .splash-serif-take .page-splash .splash-tagline { font-size: 34px; }
+}
+@media (max-width: 400px) {
+  .splash-serif-take .page-splash .splash-tagline { font-size: 28px; }
+}
+
+/* reduced motion: no rising or gliding — each line simply fades in place, then the logo fades in whole */
+@media (prefers-reduced-motion: reduce) {
+  .splash-serif-take .page-splash .splash-tagline .splash-tw { animation: none; transform: none; }
+  .splash-serif-take .page-splash .splash-tagline > span { animation: splash-serif-fade 2.6s ease both; }
+  .splash-serif-take .page-splash .splash-tagline > .splash-tl-1 { animation-delay: .3s; }
+  .splash-serif-take .page-splash .splash-tagline > .splash-tl-2 { animation-delay: 3s; }
+  .splash-serif-take .page-splash.with-tagline .splash-brand img,
+  .splash-serif-take .page-splash.with-tagline .splash-word {
+    animation: splash-serif-appear .8s ease 5.8s both; transform: none; filter: none; clip-path: none;
+  }
+}
+@keyframes splash-serif-fade {
+  0% { opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; }
+}
+@keyframes splash-serif-appear { from { opacity: 0; } to { opacity: 1; } }

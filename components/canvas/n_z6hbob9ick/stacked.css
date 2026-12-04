@@ -1,0 +1,98 @@
+/* This take: the orbit ring sits above its label, both centred, instead of side by side. */
+.splash-orbit-loader.is-stacked {
+  flex-direction: column; gap: 14px;
+  padding-left: 0;
+}
+.splash-orbit-loader.is-stacked .splash-orbit-loader__ring { width: 22px; height: 22px; }
+.splash-orbit-loader.is-stacked .splash-orbit-loader__labels { justify-items: center; }
+/* balances the label's trailing tracking so each word sits optically centred under the ring */
+.splash-orbit-loader.is-stacked .splash-orbit-loader__label { padding-left: 0.28em; }
+@media (max-width: 480px) {
+  .splash-orbit-loader.is-stacked { gap: 12px; }
+  .splash-orbit-loader.is-stacked .splash-orbit-loader__ring { width: 20px; height: 20px; }
+  .splash-orbit-loader.is-stacked .splash-orbit-loader__label { padding-left: 0.24em; }
+}
+
+/* ---------- Morphing status ----------
+   The logo and the whole tagline arrive together in one still fade; the motion lives in the
+   spinner's label, which melts Starting up → Loading projects → Ready (Text Morph: gooey blur + scale),
+   landing on Ready exactly as the ring closes. */
+
+/* 1 · logo + tagline: one fade-in together, then they simply stay */
+.splash-morph-take.splash-caps-take .page-splash .splash-tagline {
+  animation: splash-morph-show 1.1s cubic-bezier(.45, 0, .25, 1) .3s both;
+  row-gap: 0.15em;
+}
+.splash-morph-take.splash-caps-take .page-splash .splash-tagline > span {
+  grid-area: auto;
+  animation: none; opacity: 1; filter: none; scale: 1;
+}
+.splash-morph-take.splash-caps-take .page-splash.with-tagline .splash-brand {
+  animation: splash-morph-show 1.1s cubic-bezier(.45, 0, .25, 1) .3s both;
+}
+.splash-morph-take.splash-caps-take .page-splash.with-tagline .splash-brand img,
+.splash-morph-take.splash-caps-take .page-splash.with-tagline .splash-word {
+  animation: none; opacity: 1; transform: none; filter: none; clip-path: none;
+}
+@keyframes splash-morph-show {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* 2 · the spinner keeps its stacked layout; its finish moves up to meet the morph */
+.splash-morph-take .splash-orbit-loader.is-stacked {
+  animation: splash-orbit-in 1.2s cubic-bezier(.45, 0, .25, 1) .6s both,
+             splash-orbit-out .9s cubic-bezier(.45, 0, .25, 1) 7s forwards;
+}
+.splash-morph-take .splash-orbit-loader.is-stacked .splash-orbit-loader__arc {
+  animation: splash-orbit-spin 1.15s linear infinite, splash-orbit-fade .5s ease 4.7s forwards;
+}
+.splash-morph-take .splash-orbit-loader.is-stacked .splash-orbit-loader__done {
+  animation: splash-orbit-close .9s cubic-bezier(.45, 0, .25, 1) 4.6s forwards;
+}
+
+/* 3 · Text Morph: the labels share one cell; the gooey filter is switched on only while a morph runs,
+   so the small caps stay crisp the rest of the time */
+.splash-morph-take .splash-morph-labels {
+  filter: none;
+  animation: splash-morph-goo 6s linear forwards;
+}
+.splash-morph-take .splash-morph-svg { position: absolute; width: 0; height: 0; overflow: hidden; }
+.splash-morph-take .splash-orbit-loader__labels > .splash-morph-label {
+  /* the goo threshold makes text opaque, so the soft grey is mixed solid rather than translucent */
+  color: rgb(198 198 198);
+  transform-origin: 50% 55%;
+  will-change: opacity, filter, scale;
+}
+.splash-morph-take .splash-orbit-loader__labels > .splash-morph-label.is-start {
+  animation: splash-morph-out .8s cubic-bezier(.45, 0, .25, 1) 2.4s forwards;
+}
+.splash-morph-take .splash-orbit-loader__labels > .splash-morph-label.is-loading {
+  animation: splash-morph-in .8s cubic-bezier(.45, 0, .25, 1) 2.4s both,
+             splash-morph-out .8s cubic-bezier(.45, 0, .25, 1) 4.7s forwards;
+}
+.splash-morph-take .splash-orbit-loader__labels > .splash-morph-label.is-ready {
+  color: #fff;
+  animation: splash-morph-in .8s cubic-bezier(.45, 0, .25, 1) 4.7s both;
+}
+@keyframes splash-morph-out {
+  0%   { opacity: 1; filter: blur(0); scale: 1; }
+  100% { opacity: 0; filter: blur(7px); scale: 1.14; }
+}
+@keyframes splash-morph-in {
+  0%   { opacity: 0; filter: blur(7px); scale: .86; }
+  100% { opacity: 1; filter: blur(0); scale: 1; }
+}
+/* goo on during the two morphs (2.35–3.25s and 4.65–5.55s of a 6s run) */
+@keyframes splash-morph-goo {
+  0%, 39.1%     { filter: none; }
+  39.2%, 54.1%  { filter: url(#splash-morph-goo); }
+  54.2%, 77.4%  { filter: none; }
+  77.5%, 92.4%  { filter: url(#splash-morph-goo); }
+  92.5%, 100%   { filter: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-morph-take .splash-morph-labels { animation: none; }
+  .splash-morph-take .splash-orbit-loader__labels > .splash-morph-label { will-change: auto; }
+}

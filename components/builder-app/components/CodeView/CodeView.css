@@ -1,0 +1,72 @@
+/* Code view over the canvas (below the canvas bar). Tree on the shell grey, code on the panel; tokens only (--code-* for syntax). */
+.cv { position: absolute; inset: 48px 0 0; z-index: 8; display: grid; grid-template-columns: 260px minmax(0, 1fr); background: var(--bg-1);
+  color: var(--text-2); font: var(--fs-sm)/1.4 var(--font-ui); animation: cv-in .16s ease-out; }
+@keyframes cv-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cv { animation: none; } }
+.cv button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.cv svg.lucide { width: 15px; height: 15px; flex: none; }
+.cv [data-tip] { position: relative; }
+
+/* tree */
+.cv-side { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; background: var(--bg-0); border-right: 1px solid var(--border-2); }
+.cv-search { display: flex; align-items: center; gap: 4px; padding: 10px 8px 8px 10px; }
+.cv-field { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; border-radius: var(--r-lg);
+  background: var(--field-bg-panel); border: 1px solid var(--field-border); transition: border-color .12s; }
+.cv-field:hover { border-color: var(--field-border-hover); }
+.cv-field:focus-within { border-color: var(--field-border-focus); }
+.cv-field svg.lucide { width: 14px; height: 14px; color: var(--text-3); }
+.cv-field input { flex: 1; min-width: 0; border: 0; background: none; outline: none; color: var(--text-1); font: inherit; }
+.cv-field input::placeholder { color: var(--field-placeholder); }
+.cv-tree, .cv-tree ul { list-style: none; margin: 0; padding: 0; }
+.cv-tree { overflow-y: auto; padding: 2px 6px 12px; scrollbar-width: thin; }
+.cv-row { width: 100%; display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 8px 0 calc(6px + var(--d) * 14px); border-radius: var(--r-md);
+  color: var(--text-2) !important; text-align: left; white-space: nowrap; transition: background-color .1s, color .1s; }
+.cv-row span { overflow: hidden; text-overflow: ellipsis; }
+.cv-row em { margin-left: auto; padding-left: 8px; color: var(--text-4); font-style: normal; font-size: var(--fs-xs); overflow: hidden; text-overflow: ellipsis; }
+.cv-row:hover { background: var(--bg-2); color: var(--text-1) !important; }
+.cv-row.on { background: var(--bg-3); color: var(--text-1) !important; }
+.cv-row:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.cv-chev { width: 14px !important; height: 14px !important; flex: none; color: var(--text-4); transition: transform .12s; }
+.cv-chev.open { transform: rotate(90deg); }
+span.cv-chev { display: inline-block; }
+.cv-ic { color: var(--text-3); }
+.cv-row.on .cv-ic { color: var(--text-1); }
+.cv-none { padding: 10px; color: var(--text-3); }
+
+/* tabs + actions */
+.cv-main { display: grid; grid-template-rows: 44px 32px minmax(0, 1fr); min-width: 0; min-height: 0; }
+.cv-tabs { display: flex; align-items: stretch; gap: 0; padding-right: 8px; border-bottom: 1px solid var(--border-2); background: var(--bg-0); min-width: 0; }
+.cv-tab { display: flex; align-items: center; gap: 8px; padding: 0 8px 0 14px; border-right: 1px solid var(--border-2); color: var(--text-3); cursor: pointer; white-space: nowrap; }
+.cv-tab:hover { color: var(--text-1); }
+.cv-tab.on { background: var(--bg-1); color: var(--text-1); box-shadow: inset 0 -1px 0 var(--bg-1), inset 0 2px 0 var(--text-1); }
+.cv-tab button { width: 20px; height: 20px; display: grid; place-items: center; border-radius: var(--r-sm); color: var(--text-4); opacity: 0; }
+.cv-tab.on button, .cv-tab:hover button, .cv-tab button:focus-visible { opacity: 1; }
+.cv-tab button:hover { background: var(--bg-4); color: var(--text-1); }
+.cv-tab button svg.lucide { width: 13px; height: 13px; }
+.cv-fill { flex: 1; }
+.cv-tabs > .cv-ro, .cv-tabs > .cv-ib, .cv-tabs > .cv-btn { align-self: center; }
+.cv-ro { margin-right: 4px; padding: 0 8px; height: 22px; display: inline-flex; align-items: center; border-radius: var(--r-pill); background: var(--bg-3); color: var(--text-3); font-size: var(--fs-xs); }
+.cv-ib { width: 30px; height: 30px; display: grid; place-items: center; border-radius: var(--r-md); color: var(--text-3) !important; transition: background-color .12s, color .12s; }
+.cv-ib:hover { background: var(--bg-3); color: var(--text-1) !important; }
+.cv-btn { display: inline-flex; align-items: center; gap: 6px; height: 30px; margin: 0 2px; padding: 0 10px; border-radius: var(--r-md); border: 1px solid var(--border-3) !important;
+  background: var(--bg-3) !important; color: var(--text-1) !important; font-weight: 500 !important; transition: background-color .12s; }
+.cv-btn:hover { background: var(--bg-4) !important; }
+.cv-ib:focus-visible, .cv-btn:focus-visible, .cv-tab:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.cv-path { display: flex; align-items: center; padding: 0 16px; border-bottom: 1px solid var(--border-1); color: var(--text-3); font-size: var(--fs-xs); white-space: nowrap; overflow: hidden; }
+.cv-path span:last-child { color: var(--text-1); }
+.cv-path i { padding: 0 6px; font-style: normal; color: var(--text-4); }
+
+/* code */
+.cv-code { margin: 0; padding: 10px 0 40px; overflow: auto; scrollbar-width: thin; outline: none; color: var(--code-text);
+  font: 13px/1.7 ui-monospace, 'Geist Mono', 'SF Mono', Menlo, monospace; tab-size: 2; }
+.cv-line { display: grid; grid-template-columns: 52px minmax(0, 1fr); }
+.cv-line:hover { background: color-mix(in srgb, var(--text-1) 3%, transparent); }
+.cv-n { padding-right: 16px; text-align: right; color: var(--code-line); user-select: none; }
+.cv-line code { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; padding-right: 20px; }
+.tk-kw { color: var(--code-kw); }
+.tk-st { color: var(--code-str); }
+.tk-tg { color: var(--code-tag); }
+.tk-nu { color: var(--code-num); }
+.tk-cm { color: var(--code-cm); font-style: italic; }
+.cv-empty { margin: 0; padding: 24px; color: var(--text-3); }
+.cv-tree li + li, .cv-tree ul { margin-top: 2px; }   /* rows don't touch: hover and the open file read as separate */

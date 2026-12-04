@@ -1,0 +1,15 @@
+/* This take: the orbit spinner sits in the bottom-right corner instead of low and centred. */
+.splash-orbit-loader.is-corner {
+  left: auto; right: max(32px, 3vw); bottom: max(28px, 4vh);
+  transform: none;
+  mix-blend-mode: difference; /* inverts against the flame: light on the dark, dark on the bright glow */
+}
+/* difference reads best in white, so the ring and label go full white here */
+.splash-orbit-loader.is-corner .splash-orbit-loader__label,
+.splash-orbit-loader.is-corner .splash-orbit-loader__label.is-ready { color: #fff; }
+.splash-orbit-loader.is-corner .splash-orbit-loader__arc,
+.splash-orbit-loader.is-corner .splash-orbit-loader__done { stroke: #fff; }
+.splash-orbit-loader.is-corner .splash-orbit-loader__track { stroke: rgb(255 255 255 / .25); }
+@media (max-width: 480px) {
+  .splash-orbit-loader.is-corner { right: 20px; bottom: 24px; }
+}

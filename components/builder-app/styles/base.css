@@ -1,0 +1,15 @@
+/* Global resets. Each page renders a root <div className="page page-<name> …"> that stands in for <body>,
+   so page CSS uses .page where the old static pages used body. */
+* { box-sizing: border-box; margin: 0; }
+html, body, #root { height: 100%; }
+body { background: var(--bg-0); color: var(--text-2); font-family: var(--font-ui); font-feature-settings: var(--font-features); letter-spacing: var(--tracking-ui); -webkit-font-smoothing: antialiased; }
+.page { min-height: 100%; }
+button, input, textarea, select { font: inherit; color: inherit; }
+img, svg { display: block; }
+
+
+/* No orphans: paragraphs never end on a lone word; headings balance their lines (user, 2026-12-02) */
+p, li, figcaption, blockquote { text-wrap: pretty; }
+h1, h2, h3, h4 { text-wrap: balance; }
+/* short centred blurbs (empty states) split into even lines */
+.es p { text-wrap: balance; }

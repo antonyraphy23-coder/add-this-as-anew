@@ -1,0 +1,49 @@
+/* Project card — one rounded tile: recessed preview well on top, footer with name, time and status.
+   Used by the projects home and the project switcher. Tokens from /ds/tokens.css.
+   <article class="card-p"><div class="thumb" style="background-image:url(…)"></div>
+     <div class="card-foot"><div class="card-title">Name</div><div class="card-meta"><span>20h ago</span><span class="status status-published">Published</span></div></div></article> */
+.card-p { display: block; color: inherit; cursor: pointer; overflow: hidden; outline: none; border-radius: 12px;
+  background: var(--bg-2); border: 1px solid var(--border-2);
+  transition: background .15s, border-color .15s, transform .2s, box-shadow .2s; }
+.card-p:hover, .card-p:focus-visible { background: var(--bg-3); border-color: var(--border-3); transform: translateY(-2px); }
+.card-p:focus-visible { box-shadow: 0 0 0 2px var(--focus); }
+.card-p .thumb { aspect-ratio: 1.95 / 1; padding: 12px; border-bottom: 1px solid var(--border-1);
+  background: var(--bg-inset) center / contain no-repeat; background-origin: content-box; background-clip: content-box;
+  box-shadow: inset 0 0 0 12px var(--bg-inset); }
+.card-p .thumb.empty { position: relative; font-size: 0; }
+/* no preview yet: the OriginKit mark in grey, centred */
+.card-p .thumb.empty::after { content: ''; position: absolute; inset: 0; margin: auto; width: 34px; height: 33px; background: var(--border-4);
+  -webkit-mask: url(/assets/logo.svg) center / contain no-repeat; mask: url(/assets/logo.svg) center / contain no-repeat; }
+.card-foot { padding: 14px 16px 16px; }
+.card-title { font-size: 16px; font-weight: 500; color: var(--text-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-meta { display: flex; align-items: center; margin-top: 4px; font-size: 14px; color: var(--text-3); }
+
+/* Status chips: dark tint + coloured text */
+.status { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px;
+  border-radius: var(--r-pill); font-size: var(--fs-xs); border: 1px solid transparent; }
+.status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.status-published { color: var(--success-fg); background: var(--success-bg); border-color: var(--success-border); }
+.status-draft { color: var(--neutral-fg); background: var(--neutral-bg); border-color: var(--neutral-border); }
+
+/* Open cards — add .cards-open to the grid: the preview is the card (no box), name + "Edited …" underneath,
+   quiet status on the right. Used by the projects home and the project switcher. */
+.cards-open:not(.list) .card-p, .cards-open:not(.list) .card-p:hover, .cards-open:not(.list) .card-p.is-sel { display: block; padding: 0; background: none; border: 0; border-radius: 0;
+  overflow: visible; transform: none; box-shadow: none; }
+.cards-open:not(.list) .card-p .thumb { aspect-ratio: 4 / 3; padding: 0; border: 1px solid var(--border-2); border-radius: 14px; box-shadow: none;
+  background: var(--bg-inset) center / cover no-repeat; transition: border-color .15s; }
+.cards-open:not(.list) .card-p .thumb.empty { background: var(--bg-1); }
+.cards-open:not(.list) .card-p:hover .thumb, .cards-open:not(.list) .card-p:focus-visible .thumb, .cards-open:not(.list) .card-p.is-sel .thumb { border-color: var(--border-4); }
+.cards-open:not(.list) .card-p:focus-visible { box-shadow: none; }
+.cards-open:not(.list) .card-p:focus-visible .thumb { box-shadow: 0 0 0 2px var(--focus); }
+.cards-open:not(.list) .card-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 16px 0 0; }
+.cards-open:not(.list) .card-title { font-size: 16px; font-weight: 400; color: var(--text-1); }
+.cards-open:not(.list) .card-meta { display: contents; }
+.cards-open:not(.list) .card-meta > span:first-child { grid-column: 1; margin-top: 4px; font-size: 14px; color: var(--text-3); }
+.cards-open:not(.list) .card-meta > span:first-child::before { content: 'Edited '; }
+/* status: tinted text, no dot or border */
+.cards-open:not(.list) .card-meta .status { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; height: 24px; padding: 0 8px; border: 0; border-radius: 6px; font-size: 13px; }
+.cards-open:not(.list) .card-meta .status::before { content: none; }
+.cards-open:not(.list) .card-meta .status-draft { color: var(--text-2); background: var(--bg-3); }
+
+/* Published site link: hidden by default; a layout can show it in place of the Published chip (see lab/projects-framed-link) */
+.card-p .card-site { display: none; }

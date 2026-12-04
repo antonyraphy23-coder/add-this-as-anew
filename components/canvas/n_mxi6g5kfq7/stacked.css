@@ -1,0 +1,115 @@
+/* This take: the orbit ring sits above its label, both centred, instead of side by side. */
+.splash-orbit-loader.is-stacked {
+  flex-direction: column; gap: 14px;
+  padding-left: 0;
+}
+.splash-orbit-loader.is-stacked .splash-orbit-loader__ring { width: 22px; height: 22px; }
+.splash-orbit-loader.is-stacked .splash-orbit-loader__labels { justify-items: center; }
+.splash-orbit-loader.is-stacked .splash-orbit-loader__label { padding-left: 0.28em; }
+@media (max-width: 480px) {
+  .splash-orbit-loader.is-stacked { gap: 12px; }
+  .splash-orbit-loader.is-stacked .splash-orbit-loader__ring { width: 20px; height: 20px; }
+  .splash-orbit-loader.is-stacked .splash-orbit-loader__label { padding-left: 0.24em; }
+}
+
+/* ── Precision frame ──
+   The splash is an object on a design canvas: logo + tagline sit inside a selected-layer
+   frame (four L brackets, a live W × H label), a thin white crosshair is the cursor. */
+
+/* the builder's own tagline steps aside; the frame renders it */
+.splash-caps-take.splash-precision-take .page-splash .splash-tagline,
+.splash-caps-take.splash-precision-take .page-splash .splash-tagline > span { display: none !important; animation: none !important; }
+
+/* logo: resolves in place at the top of the frame (frame 132px tall, logo 48px, 20px inset) */
+.splash-caps-take.splash-precision-take .page-splash.with-tagline .splash-brand { transform: translateY(-22px); }
+.splash-caps-take.splash-precision-take .page-splash.with-tagline .splash-brand img {
+  animation: splash-mark 1.1s cubic-bezier(.16, 1, .3, 1) .2s both !important;
+}
+.splash-caps-take.splash-precision-take .page-splash.with-tagline .splash-word {
+  animation: splash-word 1.1s cubic-bezier(.16, 1, .3, 1) .3s both !important;
+}
+
+/* the selected-layer frame */
+.splash-precision-take .splash-precision-frame {
+  position: fixed; left: 50%; top: 50%; z-index: 4;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  width: max-content; max-width: calc(100% - 32px);
+  height: 132px;
+  padding: 0 24px 20px;
+  display: flex; align-items: flex-end; justify-content: center;
+  pointer-events: none;
+}
+.splash-precision-take .splash-precision-frame__corner {
+  position: absolute; width: 10px; height: 10px;
+  border: 0 solid rgb(255 255 255 / .9);
+  opacity: 0; transform: translate(var(--cx), var(--cy));
+  transition: opacity .25s ease, transform .45s cubic-bezier(.16, 1, .3, 1);
+}
+/* the crosshair loader snaps each bracket on as it reaches that corner */
+.splash-precision-frame[data-step="1"] .is-tl,
+.splash-precision-frame[data-step="2"] :is(.is-tl, .is-tr),
+.splash-precision-frame[data-step="3"] :is(.is-tl, .is-tr, .is-br),
+.splash-precision-frame:is([data-step="4"], [data-step="5"]) .splash-precision-frame__corner { opacity: 1; transform: none; }
+.splash-precision-take .splash-precision-frame__corner.is-tl { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; --cx: 8px; --cy: 8px; }
+.splash-precision-take .splash-precision-frame__corner.is-tr { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; --cx: -8px; --cy: 8px; }
+.splash-precision-take .splash-precision-frame__corner.is-bl { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; --cx: 8px; --cy: -8px; }
+.splash-precision-take .splash-precision-frame__corner.is-br { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; --cx: -8px; --cy: -8px; }
+@keyframes splash-precision-corner {
+  from { opacity: 0; transform: translate(var(--cx), var(--cy)); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* dimension label, hung under the frame like a design tool's size chip */
+.splash-precision-take .splash-precision-frame__size {
+  position: absolute; left: 50%; top: calc(100% + 10px);
+  transform: translateX(-50%);
+  padding: 2px 6px; border-radius: 3px;
+  background: rgb(255 255 255 / .1);
+  font: 500 10.5px/14px Inter, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums; letter-spacing: .02em;
+  color: rgb(237 237 237 / .7); white-space: nowrap;
+  opacity: 0; transition: opacity .5s ease;
+}
+.splash-precision-frame[data-step="5"] .splash-precision-frame__size { opacity: 1; }
+@keyframes splash-precision-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Inter throughout */
+.splash-precision-take .page-splash .splash-brand { font-family: Inter, system-ui, sans-serif; }
+
+/* Text Emerge, inside the frame: Inter medium, a touch larger */
+.splash-precision-take .splash-precision-frame .splash-emerge {
+  position: static; transform: none;
+  margin: 0; width: max-content; max-width: 100%;
+  display: grid; justify-items: center;
+  font: 500 17px/26px Inter, system-ui, sans-serif;
+  letter-spacing: -0.02em; text-transform: none;
+  color: #fff; text-align: center;
+}
+.splash-precision-take .splash-emerge__line { display: block; white-space: nowrap; }
+.splash-precision-take .splash-emerge__word {
+  display: inline-block;
+  will-change: opacity, transform, filter;
+  animation: splash-precision-word .75s cubic-bezier(.16, 1, .3, 1) both;
+  animation-delay: calc(.22s + var(--d, 0) * 70ms);
+}
+.splash-precision-take .splash-emerge__word.is-soft { color: rgb(237 237 237 / .5); }
+@keyframes splash-precision-word {
+  from { opacity: 0; transform: scale(.55); filter: blur(10px); }
+  60%  { opacity: 1; filter: blur(0); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+@media (max-width: 480px) {
+  .splash-caps-take.splash-precision-take .page-splash.with-tagline .splash-brand { transform: translateY(-20px); }
+  .splash-precision-take .splash-precision-frame { height: 124px; padding: 0 14px 18px; }
+  .splash-precision-take .splash-precision-frame .splash-emerge { font-size: 14.5px; line-height: 22px; }
+}
+@media (max-width: 360px) {
+  .splash-precision-take .splash-precision-frame .splash-emerge { font-size: 13.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash-precision-take .splash-emerge__word,
+  .splash-precision-take .splash-precision-frame__corner,
+  .splash-precision-take .splash-precision-frame__size { transition: none; }
+}

@@ -1,0 +1,115 @@
+/* Take: one line, word swap. "IF YOU CAN IMAGINE IT," rises word by word into a clipped slot; "IF" fades and folds away,
+   "IMAGINE" rolls up and out as "BUILD" rolls in from below, the line closes up on "YOU CAN BUILD IT.",
+   then contracts to the centre and dissolves into the flame mark, which glides left as "OriginKit" unveils.
+   Built on the shared markup only: both lines' words are laid into one five-slot grid row. */
+.splash-caps-take { display: contents; }
+
+.splash-caps-take .page-splash .splash-tagline {
+  font: 500 17px/1.6 Inter, var(--font-ui), system-ui, sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 0 0.1em 0 0.32em;          /* left pad balances the trailing tracking */
+  display: grid; grid-auto-flow: column; justify-content: center; align-items: baseline;
+  overflow: hidden;                   /* the slot: words roll in and out through the line's own edges */
+  opacity: 1;
+  animation: ckw-contract 1.1s cubic-bezier(.6, 0, .3, 1) 5.5s forwards;
+  will-change: transform, filter, opacity;
+}
+.splash-caps-take .page-splash .splash-tagline > span { display: contents; }
+.splash-caps-take .page-splash .splash-tagline .splash-tw {
+  grid-row: 1; min-width: 0; white-space: nowrap; justify-self: start;
+  margin-right: 0.3em; will-change: transform, opacity;
+}
+
+/* slots: 1 IF · 2 YOU · 3 CAN · 4 IMAGINE/BUILD · 5 IT,/IT. */
+.splash-caps-take .page-splash .splash-tl-1 .splash-tw:nth-child(1) { grid-column: 1; }
+.splash-caps-take .page-splash .splash-tl-1 .splash-tw:nth-child(2) { grid-column: 2; }
+.splash-caps-take .page-splash .splash-tl-1 .splash-tw:nth-child(3) { grid-column: 3; }
+.splash-caps-take .page-splash .splash-tl-1 .splash-tw:nth-child(4),
+.splash-caps-take .page-splash .splash-tl-2 .splash-tw:nth-child(3) { grid-column: 4; }
+.splash-caps-take .page-splash .splash-tl-1 .splash-tw:nth-child(5),
+.splash-caps-take .page-splash .splash-tl-2 .splash-tw:nth-child(4) { grid-column: 5; margin-right: 0; }
+/* line 2's "YOU CAN" is line 1's, which simply stays */
+.splash-caps-take .page-splash .splash-tl-2 .splash-tw:nth-child(-n+2) { display: none; }
+
+/* grey / white contrast: the lead-in sits back, the verb and "IT" carry the line */
+.splash-caps-take .page-splash .splash-tl-1 .splash-tw:nth-child(-n+3) { color: color-mix(in srgb, currentColor 45%, transparent); }
+
+/* entrance: line 1 rises word by word from below the slot */
+.splash-caps-take .page-splash .splash-tl-1 .splash-tw {
+  animation: ckw-in .9s cubic-bezier(.2, .8, .2, 1) calc(.35s + var(--w) * .09s) both;
+}
+/* "IF" fades, then folds its width away so the line closes up */
+.splash-caps-take .page-splash .splash-tl-1 .splash-tw:nth-child(1) {
+  animation: ckw-in .9s cubic-bezier(.2, .8, .2, 1) .35s both,
+             ckw-fold 1.3s cubic-bezier(.65, 0, .35, 1) 2.6s forwards;
+}
+/* "IMAGINE" rolls up and out, then gives its width back */
+.splash-caps-take .page-splash .splash-tl-1 .splash-tw:nth-child(4) {
+  animation: ckw-in .9s cubic-bezier(.2, .8, .2, 1) calc(.35s + 3 * .09s) both,
+             ckw-roll-out 1.5s cubic-bezier(.6, 0, .2, 1) 2.95s forwards;
+}
+/* "BUILD" rolls in from below, a beat behind */
+.splash-caps-take .page-splash .splash-tl-2 .splash-tw:nth-child(3) {
+  animation: ckw-roll-in .8s cubic-bezier(.2, .8, .2, 1) 3.08s both;
+}
+/* the comma becomes a full stop */
+.splash-caps-take .page-splash .splash-tl-1 .splash-tw:nth-child(5) {
+  animation: ckw-in .9s cubic-bezier(.2, .8, .2, 1) calc(.35s + 4 * .09s) both,
+             ckw-fade-out .35s ease 3.35s forwards;
+}
+.splash-caps-take .page-splash .splash-tl-2 .splash-tw:nth-child(4) {
+  animation: ckw-fade-in .35s ease 3.35s both;
+}
+
+@keyframes ckw-in       { from { opacity: 0; transform: translateY(105%); } }
+@keyframes ckw-roll-in  { from { opacity: 0; transform: translateY(105%); } to { opacity: 1; transform: none; } }
+@keyframes ckw-fade-in  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ckw-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes ckw-fold {
+  0%   { opacity: 1; max-width: 1.5em; margin-right: .3em; }
+  35%  { opacity: 0; max-width: 1.5em; margin-right: .3em; }
+  100% { opacity: 0; max-width: 0; margin-right: 0; }
+}
+@keyframes ckw-roll-out {
+  0%   { opacity: 1; transform: none; max-width: 6em; }
+  45%  { opacity: 0; transform: translateY(-105%); max-width: 6em; }
+  100% { opacity: 0; transform: translateY(-105%); max-width: 0; }
+}
+/* the finished line draws in on itself toward the centre and burns down to a point */
+@keyframes ckw-contract {
+  0%   { opacity: 1; letter-spacing: .22em; transform: translate(-50%, -50%); filter: blur(0); }
+  55%  { opacity: .85; letter-spacing: -.12em; transform: translate(-50%, -50%) scale(.55, .9); filter: blur(3px); }
+  100% { opacity: 0; letter-spacing: -.4em; transform: translate(-50%, -50%) scale(.08, .5); filter: blur(10px); }
+}
+
+/* the mark condenses where the line vanished, flares softly, then glides left as "OriginKit" unveils */
+.splash-caps-take .page-splash.with-tagline .splash-brand {
+  --mark-shift: calc((8px + 3.585em) / 2);   /* half of (gap + wordmark width): mark at the screen's centre */
+}
+.splash-caps-take .page-splash.with-tagline .splash-brand img {
+  animation: ckw-mark 2.6s cubic-bezier(.65, 0, .35, 1) 6.05s both;
+}
+.splash-caps-take .page-splash.with-tagline .splash-word {
+  animation: ckw-word 1.25s cubic-bezier(.65, 0, .35, 1) 7.4s both;
+}
+@keyframes ckw-mark {
+  0%   { opacity: 0; transform: translateX(var(--mark-shift)) scale(.5); filter: blur(10px) drop-shadow(0 0 0 rgb(255 120 40 / 0)); }
+  28%  { opacity: 1; transform: translateX(var(--mark-shift)) scale(1.06); filter: blur(0) drop-shadow(0 0 16px rgb(255 120 40 / .55)); }
+  44%  { opacity: 1; transform: translateX(var(--mark-shift)) scale(1); filter: blur(0) drop-shadow(0 0 0 rgb(255 120 40 / 0)); }
+  52%  { opacity: 1; transform: translateX(var(--mark-shift)); filter: blur(0) drop-shadow(0 0 0 rgb(255 120 40 / 0)); }
+  100% { opacity: 1; transform: none; filter: blur(0) drop-shadow(0 0 0 rgb(255 120 40 / 0)); }
+}
+@keyframes ckw-word {
+  from { opacity: 0; transform: translateX(var(--mark-shift)); filter: blur(6px); clip-path: inset(-12px 100% -12px -12px); }
+  to   { opacity: 1; transform: none; filter: blur(0); clip-path: inset(-12px -12px -12px -12px); }
+}
+
+@media (max-width: 480px) {
+  .splash-caps-take .page-splash .splash-tagline { font-size: 14px; letter-spacing: 0.18em; padding-left: 0.28em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash-caps-take .page-splash .splash-tagline { display: none; }
+  .splash-caps-take .page-splash.with-tagline .splash-brand img,
+  .splash-caps-take .page-splash.with-tagline .splash-word { animation: none; }
+}
