@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ComponentType, FormEvent, ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Check, Link as LinkIcon, LoaderCircle, PenLine, Plug, Plus, Search, Shapes, Sparkles, Trash2, X } from "lucide-react";
+// @ts-ignore: the builder app is plain JS
 import * as store from "@/components/builder-app/components/PluginsSkills/store.js";
 import BrandMark from "@/components/builder-app/components/PluginsSkills/BrandMark.jsx";
 
