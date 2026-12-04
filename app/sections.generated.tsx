@@ -3,6 +3,7 @@ import type { ComponentType } from "react";
 
 export const sectionLoaders: Readonly<Record<string, () => Promise<{ readonly default: ComponentType }>>> = {
   "idea-first": () => import("@/components/originkit/idea-first"),
+  "no-box": () => import("@/components/originkit/no-box"),
   "screen-default-loader": () => import("@/components/originkit/screen-default-loader"),
   "screen-draft": () => import("@/components/originkit/screen-draft"),
   "screen-draft-analytics": () => import("@/components/originkit/screen-draft-analytics"),

@@ -1,0 +1,120 @@
+/* The add dialog, over the library. One column, everything on the same left edge and the same width.
+   card bg-1 → fields bg-3; switches sit in a bg-inset groove, the sign-in card is the one thing with a line around it. */
+.mcn-over { position: fixed; inset: 0; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); place-items: start center; padding: clamp(24px, 12vh, 140px) 24px 24px; overflow-y: auto; background: rgb(0 0 0 / .7); animation: mcn-fade .15s ease-out; }
+.mcn-dialog { --hint: #A0A1A6; --focus: var(--text-2); position: relative; width: min(520px, 100%); padding: 24px; border-radius: var(--r-2xl); background: var(--bg-1);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .04), 0 2px 6px rgb(0 0 0 / .5), 0 32px 80px -8px rgb(0 0 0 / .8); animation: mcn-rise .25s var(--soft); }
+.mcn-dialog header { margin-bottom: 20px; }
+.mcn-dialog h2 { color: var(--text-1); font: 600 18px/24px var(--font-ui); letter-spacing: -.3px; }
+.mcn-dialog header p { margin-top: 4px; color: var(--hint); }
+.mcn-dialog .mcn-x { color: var(--hint); }
+.mcn-dialog .mcn-x:hover { background: var(--bg-5); color: var(--text-1); }
+
+/* one thing asked: label, control, a line about it */
+.mcn-rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.mcn-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.mcn-label { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.mcn-label :is(label, b) { color: var(--text-1); font-size: 13.5px; font-weight: 500; line-height: 18px; }
+.mcn-label span { color: var(--hint); font-size: 12.5px; line-height: 18px; font-variant-numeric: tabular-nums; }
+.mcn-field > small { color: var(--hint); font-size: 12.5px; line-height: 18px; overflow-wrap: anywhere; }
+.mcn-dialog .mcn-fail { color: var(--danger-fg); }
+
+/* fields: a soft fill, no line until you're in it */
+.mcn-field :is(input, textarea) { display: block; width: 100%; min-height: 40px; margin: 0; padding: 10px 12px; border: 0; outline: 0; border-radius: var(--r-md); background: var(--bg-3); color: var(--text-1); font: 13.5px/20px var(--font-ui); letter-spacing: inherit; transition: background-color .15s, box-shadow .15s; }
+.mcn-field textarea { max-height: 100px; resize: none; field-sizing: content; scrollbar-width: thin; scrollbar-color: var(--bg-6) transparent; }
+.mcn-field textarea.mcn-long { min-height: min(180px, 24vh); max-height: min(320px, 34vh); }
+.mcn-field .mcn-mono { font: 13px/20px ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: 0; }
+.mcn-field :is(input, textarea)::placeholder { color: #A0A1A6; opacity: 1; }
+.mcn-field :is(input, textarea):hover { background: var(--bg-4); }
+.mcn-field :is(input, textarea):focus { background: var(--bg-4); box-shadow: inset 0 0 0 1px var(--field-border-focus); }
+.mcn-field :is(input, textarea)[aria-invalid="true"] { background: color-mix(in srgb, var(--danger-fg) 8%, var(--bg-3)); box-shadow: inset 0 0 0 1px var(--danger-fg); }
+.mcn-box { position: relative; min-width: 0; }
+.mcn-box:has(.mcn-tile, .mcn-eye) input { padding-right: 44px; }
+.mcn-dialog .mcn-tile { position: absolute; top: calc(50% - 12px); right: 8px; width: 24px; height: 24px; border-radius: 6px; background: var(--bg-6); box-shadow: none; font-size: 12px; pointer-events: none; }
+.mcn-dialog .mcn-tile :is(img, svg, svg.lucide) { width: 14px; height: 14px; }
+.mcn-file { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; padding: 4px 4px 4px 12px; border-radius: var(--r-md); background: var(--bg-3); color: var(--text-1); }
+.mcn-file span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mcn-dialog .mcn-file .mcn-btn { height: 32px; border-radius: var(--r-sm); }
+
+.mcn-eye { position: absolute; top: calc(50% - 15px); right: 5px; }
+
+/* sign-in: what's picked, with the choices in a list under it */
+.mcn-pick { position: relative; }
+.mcn-card { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; padding: 10px 14px; border: 0; border-radius: var(--r-xl); background: var(--bg-0); box-shadow: inset 0 0 0 1px var(--border-3); color: var(--text-1); font: inherit; letter-spacing: inherit; text-align: left; transition: box-shadow .15s; }
+.mcn-card:is(:hover, [aria-expanded="true"]) { box-shadow: inset 0 0 0 1px var(--border-4); }
+.mcn-card span { flex: 1; min-width: 0; }
+.mcn-card strong { display: block; font-weight: 500; }
+.mcn-card small { display: block; color: var(--hint); font-size: 12.5px; line-height: 18px; }
+.mcn-card > svg.lucide-chevron-down { color: var(--hint); transition: transform .2s var(--soft); }
+.mcn-card[aria-expanded="true"] > svg.lucide-chevron-down { transform: rotate(180deg); }
+.mcn-scrim .mcn-list { position: absolute; inset: calc(100% + 4px) 0 auto; z-index: 2; padding: 4px; border-radius: var(--r-lg); background: var(--bg-inset); box-shadow: inset 0 0 0 1px var(--border-2), 0 16px 40px rgb(0 0 0 / .55); transform-origin: top; animation: mcn-rise .15s var(--soft); }
+.mcn-list li { display: flex; align-items: center; justify-content: space-between; height: 34px; padding: 0 10px; border-radius: 8px; color: var(--text-1); cursor: pointer; }
+.mcn-list li.mcn-at { background: var(--bg-3); }
+
+/* what few people need, folded away */
+.mcn-fold { display: flex; align-items: center; gap: 8px; min-height: 24px; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--hint); font: inherit; letter-spacing: inherit; text-align: left; transition: color .15s; }
+.mcn-fold:is(:hover, [aria-expanded="true"]) { color: var(--text-1); }
+.mcn-fold svg.lucide { margin-left: -4px; transition: transform .2s var(--soft); }
+.mcn-fold[aria-expanded="true"] svg.lucide { transform: rotate(90deg); }
+#mcn-more { margin-top: 16px; animation: mcn-fade .2s ease-out; }
+.mcn-dialog [hidden] { display: none; }
+
+/* switches: a dark groove, shared out equally */
+.mcn-dialog .mcn-seg { position: relative; display: flex; height: 36px; padding: 2px; border-radius: var(--r-md); background: var(--bg-inset); box-shadow: none; }
+.mcn-thumb { position: absolute; inset: 0; background: var(--bg-3); pointer-events: none; transition: clip-path .2s cubic-bezier(.32, .72, 0, 1); }
+.mcn-dialog .mcn-seg button { position: relative; flex: 1 1 0; height: 32px; padding: 0 12px; border-radius: 8px; color: var(--hint); }
+.mcn-dialog .mcn-seg button:hover { color: var(--text-1); }
+.mcn-dialog .mcn-seg button[aria-pressed="true"] { background: none; box-shadow: none; color: var(--text-1); }
+
+/* headers and environment: a name, its value */
+.mcn-keys { display: grid; gap: 8px; }
+.mcn-dialog .mcn-more { justify-self: start; height: 36px; }
+.mcn-key { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 30px; align-items: center; gap: 8px; }
+
+/* it didn't answer */
+.mcn-dialog .mcn-result { display: flex; align-items: center; gap: 8px; margin-top: 20px; padding: 10px 12px; border-radius: var(--r-md); overflow-wrap: anywhere; }
+.mcn-result.mcn-fail { background: var(--danger-bg); }
+
+/* buttons: filled, never outlined; the bright one is the only white thing here */
+.mcn-dialog .mcn-btn { background: var(--bg-4); box-shadow: none; }
+.mcn-dialog .mcn-btn:hover { background: var(--bg-5); }
+.mcn-dialog .mcn-btn.mcn-quiet { background: none; color: var(--hint); }
+.mcn-dialog .mcn-btn.mcn-quiet:hover { background: var(--bg-4); color: var(--text-1); }
+.mcn-dialog .mcn-btn.mcn-action { background: var(--action-bg); color: var(--action-fg); }
+.mcn-dialog .mcn-btn.mcn-action:hover { background: var(--action-bg-hover); }
+/* not filled in yet: the same button, dimmed. Pressing it still says what's missing */
+.mcn-dialog .mcn-btn.mcn-action.mcn-wait { background: #8E8F93; color: var(--action-fg); }
+.mcn-dialog .mcn-btn.mcn-action.mcn-wait:hover { background: #9C9DA1; }
+.mcn-dialog footer { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 24px; }
+.mcn-dialog footer .mcn-btn { height: 36px; padding: 0 14px; }
+.mcn-dialog footer p { flex: 1; min-width: 0; color: var(--hint); }
+.mcn-dialog footer .mcn-action { min-width: 104px; }
+.mcn-dialog .mcn-action svg.lucide.mcn-spin { color: inherit; }
+
+@keyframes mcn-sheet { from { opacity: 0; transform: translateY(32px); } }
+
+@media (max-width: 860px) {
+  .mcn-over { padding: 16px; }
+  .mcn-field .mcn-mono { font-size: 16px; }
+  .mcn-list li, .mcn-fold { height: 44px; }
+  .mcn-eye { top: calc(50% - 20px); right: 2px; }
+  .mcn-field :is(input, textarea) { font-size: 16px; }
+  .mcn-field :is(input, textarea) { min-height: 44px; padding-block: 12px; }
+  .mcn-dialog .mcn-seg { height: 44px; }
+  .mcn-dialog .mcn-seg button { height: 40px; }
+  .mcn-dialog .mcn-x { width: 40px; height: 40px; }
+  .mcn-dialog :is(.mcn-btn, .mcn-more), .mcn-dialog footer .mcn-btn { height: 44px; }
+  .mcn-dialog .mcn-file .mcn-btn { height: 40px; }
+  .mcn-key { grid-template-columns: minmax(0, 1fr) 40px; }
+  .mcn-key > input:nth-child(2) { grid-row: 2; }
+  .mcn-key > .mcn-x { grid-area: 1 / 2 / span 2; }
+}
+@media (max-width: 640px) {
+  /* on a phone it's a sheet, up from the bottom edge */
+  .mcn-over { padding: 0; place-items: end stretch; overflow: hidden; }
+  .mcn-dialog { width: 100%; max-height: 92dvh; padding: 20px 16px max(16px, env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; border-radius: var(--r-2xl) var(--r-2xl) 0 0; animation: mcn-sheet .3s var(--soft); }
+  .mcn-dialog .mcn-seg button { padding: 0 6px; }
+  .mcn-dialog footer { flex-wrap: wrap; gap: 8px; }
+  .mcn-dialog footer .mcn-btn { flex: 1; }
+  .mcn-dialog footer p { flex: 1 0 100%; }
+  .mcn-scrim .mcn-list { inset: auto 0 calc(100% + 4px); transform-origin: bottom; }
+}

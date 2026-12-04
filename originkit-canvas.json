@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "revision": 72,
+  "revision": 107,
   "boards": [
     {
       "id": "b_main",
-      "name": "Canvas",
+      "name": "Playground",
       "order": 0
     },
     {
@@ -16,21 +16,54 @@
   "nodes": [
     {
       "_tag": "Group",
-      "id": "n_fibursl16q",
+      "id": "n_tupvtlurnq",
       "board": "b_main",
-      "x": -32,
-      "y": -104,
-      "width": 6864,
-      "height": 3016,
-      "order": 0,
+      "x": 0,
+      "y": 3467,
+      "width": 2724,
+      "height": 936,
+      "order": -4,
+      "name": "Log in splash designs"
+    },
+    {
+      "_tag": "Group",
+      "id": "n_l6qig6dsyr",
+      "board": "b_main",
+      "x": 0,
+      "y": 2291,
+      "width": 5484,
+      "height": 936,
+      "order": -3,
+      "name": "Light shafts background versions"
+    },
+    {
+      "_tag": "Group",
+      "id": "n_8ljq2o8nm9",
+      "board": "b_main",
+      "x": 0,
+      "y": 1115,
+      "width": 13764,
+      "height": 936,
+      "order": -2,
+      "name": "Splash loading states"
+    },
+    {
+      "_tag": "Group",
+      "id": "n_b790yr3jge",
+      "board": "b_main",
+      "x": 0,
+      "y": -61,
+      "width": 20664,
+      "height": 936,
+      "order": -1,
       "name": "OriginKit builder screens"
     },
     {
       "_tag": "Frame",
       "id": "n_1fmwqqcsjd",
       "board": "b_main",
-      "x": 0,
-      "y": 0,
+      "x": 2792,
+      "y": 43,
       "width": 1280,
       "height": 800,
       "order": 1,
@@ -42,8 +75,8 @@
       "_tag": "Frame",
       "id": "n_o61tax2e3u",
       "board": "b_main",
-      "x": 1380,
-      "y": 0,
+      "x": 4172,
+      "y": 43,
       "width": 1280,
       "height": 800,
       "order": 2,
@@ -55,8 +88,8 @@
       "_tag": "Frame",
       "id": "n_i29zixw060",
       "board": "b_main",
-      "x": 2760,
-      "y": 0,
+      "x": 5552,
+      "y": 43,
       "width": 1280,
       "height": 800,
       "order": 3,
@@ -68,8 +101,8 @@
       "_tag": "Frame",
       "id": "n_2qil81qpjj",
       "board": "b_main",
-      "x": 4140,
-      "y": 0,
+      "x": 32,
+      "y": 43,
       "width": 1280,
       "height": 800,
       "order": 4,
@@ -81,8 +114,8 @@
       "_tag": "Frame",
       "id": "n_khvfvysbu3",
       "board": "b_main",
-      "x": 5520,
-      "y": 0,
+      "x": 1412,
+      "y": 43,
       "width": 1280,
       "height": 800,
       "order": 5,
@@ -94,8 +127,8 @@
       "_tag": "Frame",
       "id": "n_ikt2ek7vmu",
       "board": "b_main",
-      "x": 0,
-      "y": 1040,
+      "x": 6932,
+      "y": 43,
       "width": 1280,
       "height": 800,
       "order": 6,
@@ -107,8 +140,8 @@
       "_tag": "Frame",
       "id": "n_2stdsmq9m8",
       "board": "b_main",
-      "x": 1380,
-      "y": 1040,
+      "x": 8312,
+      "y": 43,
       "width": 1280,
       "height": 800,
       "order": 7,
@@ -120,8 +153,8 @@
       "_tag": "Frame",
       "id": "n_jm1f4autlg",
       "board": "b_main",
-      "x": 4140,
-      "y": 1040,
+      "x": 9692,
+      "y": 43,
       "width": 1280,
       "height": 800,
       "order": 8,
@@ -133,8 +166,8 @@
       "_tag": "Frame",
       "id": "n_pr8105luc3",
       "board": "b_main",
-      "x": 0,
-      "y": 2080,
+      "x": 11072,
+      "y": 43,
       "width": 1280,
       "height": 800,
       "order": 9,
@@ -146,8 +179,8 @@
       "_tag": "Frame",
       "id": "n_tz7bg4qi4u",
       "board": "b_main",
-      "x": 1380,
-      "y": 2080,
+      "x": 12452,
+      "y": 43,
       "width": 1280,
       "height": 800,
       "order": 10,
@@ -159,8 +192,8 @@
       "_tag": "Frame",
       "id": "n_3l7b5pth3o",
       "board": "b_main",
-      "x": 2760,
-      "y": 1040,
+      "x": 13832,
+      "y": 43,
       "width": 1280,
       "height": 800,
       "order": 12,
@@ -172,8 +205,8 @@
       "_tag": "Frame",
       "id": "n_nsdqm054eg",
       "board": "b_main",
-      "x": 5520,
-      "y": 1040,
+      "x": 15212,
+      "y": 43,
       "width": 1280,
       "height": 800,
       "order": 13,
@@ -185,8 +218,8 @@
       "_tag": "Frame",
       "id": "n_x22ijkslcq",
       "board": "b_main",
-      "x": 2760,
-      "y": 2080,
+      "x": 16592,
+      "y": 43,
       "width": 1280,
       "height": 800,
       "order": 14,
@@ -198,12 +231,12 @@
       "_tag": "Frame",
       "id": "n_narqudeerv",
       "board": "b_main",
-      "x": 6932,
-      "y": 0,
+      "x": 0,
+      "y": 4643,
       "width": 1280,
       "height": 800,
       "order": 15,
-      "name": "Splash",
+      "name": "Splash frame duplicate",
       "path": "/splash",
       "device": "desktop"
     },
@@ -211,12 +244,12 @@
       "_tag": "Design",
       "id": "n_ipk1ysvtr8",
       "board": "b_main",
-      "x": 8312,
-      "y": 0,
+      "x": 32,
+      "y": 1219,
       "width": 1280,
       "height": 800,
       "order": 16,
-      "name": "Splash, with tagline",
+      "name": "Splash with tagline",
       "device": "desktop",
       "from": {
         "_tag": "Section",
@@ -225,26 +258,15 @@
       }
     },
     {
-      "_tag": "Group",
-      "id": "n_ba7amvbvwt",
-      "board": "b_main",
-      "x": 9660,
-      "y": -104,
-      "width": 12384,
-      "height": 2176,
-      "order": 18,
-      "name": "Splash tagline versions"
-    },
-    {
       "_tag": "Design",
       "id": "n_gs807u5a19",
       "board": "b_main",
-      "x": 9692,
-      "y": 0,
+      "x": 1412,
+      "y": 1219,
       "width": 1280,
       "height": 800,
       "order": 19,
-      "name": "Tagline, caps & tracked",
+      "name": "Tagline caps tracked",
       "device": "desktop",
       "from": {
         "_tag": "Design",
@@ -256,12 +278,12 @@
       "_tag": "Design",
       "id": "n_7ybms2tg0x",
       "board": "b_main",
-      "x": 12452,
-      "y": 1100,
+      "x": 8312,
+      "y": 1219,
       "width": 1280,
       "height": 800,
       "order": 25,
-      "name": "Cinematic focus",
+      "name": "Cinematic focus variant",
       "device": "desktop",
       "from": {
         "_tag": "Design",
@@ -273,12 +295,12 @@
       "_tag": "Design",
       "id": "n_m0mtmy1f55",
       "board": "b_main",
-      "x": 11072,
-      "y": 0,
+      "x": 2792,
+      "y": 1219,
       "width": 1280,
       "height": 800,
       "order": 28,
-      "name": "Hairline progress",
+      "name": "Hairline progress variant",
       "device": "desktop",
       "from": {
         "_tag": "Design",
@@ -290,12 +312,12 @@
       "_tag": "Design",
       "id": "n_3drp5uzaua",
       "board": "b_main",
-      "x": 12452,
-      "y": 0,
+      "x": 4172,
+      "y": 1219,
       "width": 1280,
       "height": 800,
       "order": 29,
-      "name": "Orbit spinner",
+      "name": "Orbit spinner variant",
       "device": "desktop",
       "from": {
         "_tag": "Design",
@@ -307,12 +329,12 @@
       "_tag": "Design",
       "id": "n_7tzx2nkquy",
       "board": "b_main",
-      "x": 13832,
-      "y": 1100,
+      "x": 5552,
+      "y": 1219,
       "width": 1280,
       "height": 800,
       "order": 30,
-      "name": "Orbit spinner, bottom right",
+      "name": "Orbit spinner bottom right",
       "device": "desktop",
       "from": {
         "_tag": "Design",
@@ -324,12 +346,12 @@
       "_tag": "Design",
       "id": "n_6ez9ht0n4a",
       "board": "b_main",
-      "x": 15212,
-      "y": 1100,
+      "x": 6932,
+      "y": 1219,
       "width": 1280,
       "height": 800,
       "order": 31,
-      "name": "Orbit spinner, stacked",
+      "name": "Orbit spinner stacked",
       "device": "desktop",
       "from": {
         "_tag": "Design",
@@ -339,172 +361,31 @@
     },
     {
       "_tag": "Design",
-      "id": "n_0f9ppofy4u",
-      "board": "b_main",
-      "x": 12280,
-      "y": 3251,
-      "width": 1280,
-      "height": 800,
-      "order": 35,
-      "name": "Emerge, all at once",
-      "device": "desktop",
-      "from": {
-        "_tag": "Design",
-        "id": "n_6ez9ht0n4a"
-      },
-      "backdrop": "site"
-    },
-    {
-      "_tag": "Design",
       "id": "n_wy3x9npkjl",
       "board": "b_main",
-      "x": 16592,
-      "y": 1100,
+      "x": 12452,
+      "y": 1219,
       "width": 1280,
       "height": 800,
       "order": 36,
-      "name": "Emerge, pulse & shimmer",
+      "name": "Emerge pulse shimmer",
       "device": "desktop",
       "from": {
         "_tag": "Design",
         "id": "n_0f9ppofy4u"
       },
       "backdrop": "site"
-    },
-    {
-      "_tag": "Group",
-      "id": "n_pzurmejc51",
-      "board": "b_main",
-      "x": 13628,
-      "y": 3147,
-      "width": 1344,
-      "height": 1076,
-      "order": 38,
-      "name": "Emerge versions"
-    },
-    {
-      "_tag": "Design",
-      "id": "n_irilz4v82y",
-      "board": "b_main",
-      "x": 13660,
-      "y": 3251,
-      "width": 1280,
-      "height": 800,
-      "order": 39,
-      "name": "Typed prompt",
-      "device": "desktop",
-      "from": {
-        "_tag": "Design",
-        "id": "n_0f9ppofy4u"
-      },
-      "backdrop": "site"
-    },
-    {
-      "_tag": "Design",
-      "id": "n_p4h1xctwtw",
-      "board": "b_main",
-      "x": 15072,
-      "y": 3251,
-      "width": 1280,
-      "height": 800,
-      "order": 40,
-      "name": "Logo top, loader bottom",
-      "device": "desktop",
-      "from": {
-        "_tag": "Design",
-        "id": "n_0f9ppofy4u"
-      },
-      "backdrop": "site"
-    },
-    {
-      "_tag": "Group",
-      "id": "n_s9dd8dbbwd",
-      "board": "b_main",
-      "x": 16420,
-      "y": 3147,
-      "width": 4104,
-      "height": 1076,
-      "order": 42,
-      "name": "Tagline animations"
-    },
-    {
-      "_tag": "Design",
-      "id": "n_jgmyqcg8rx",
-      "board": "b_main",
-      "x": 16452,
-      "y": 3251,
-      "width": 1280,
-      "height": 800,
-      "order": 43,
-      "name": "Mask reveal",
-      "device": "desktop",
-      "from": {
-        "_tag": "Design",
-        "id": "n_p4h1xctwtw"
-      },
-      "backdrop": "site"
-    },
-    {
-      "_tag": "Design",
-      "id": "n_iz1hksk97b",
-      "board": "b_main",
-      "x": 17832,
-      "y": 3251,
-      "width": 1280,
-      "height": 800,
-      "order": 44,
-      "name": "Ember sweep",
-      "device": "desktop",
-      "from": {
-        "_tag": "Design",
-        "id": "n_p4h1xctwtw"
-      },
-      "backdrop": "site"
-    },
-    {
-      "_tag": "Design",
-      "id": "n_53ncg4ftpq",
-      "board": "b_main",
-      "x": 19212,
-      "y": 3251,
-      "width": 1280,
-      "height": 800,
-      "order": 45,
-      "name": "Dust to words",
-      "device": "desktop",
-      "from": {
-        "_tag": "Design",
-        "id": "n_p4h1xctwtw"
-      },
-      "backdrop": "site"
-    },
-    {
-      "_tag": "Design",
-      "id": "n_3ly6krtydq",
-      "board": "b_main",
-      "x": 22144,
-      "y": 0,
-      "width": 1280,
-      "height": 800,
-      "order": 46,
-      "name": "Smoother tagline",
-      "device": "desktop",
-      "from": {
-        "_tag": "Section",
-        "instanceId": "4ba041fa-5241-4db4-8600-5799fe03ff45",
-        "slug": "screen-splash"
-      }
     },
     {
       "_tag": "Design",
       "id": "n_yip2mbjx7h",
       "board": "b_main",
-      "x": 20624,
-      "y": 3251,
+      "x": 9692,
+      "y": 1219,
       "width": 1280,
       "height": 800,
       "order": 47,
-      "name": "Logo left, tagline right",
+      "name": "Logo left tagline right",
       "device": "desktop",
       "from": {
         "_tag": "Design",
@@ -516,8 +397,8 @@
       "_tag": "Design",
       "id": "n_ywpbcdn5pj",
       "board": "b_main",
-      "x": 26176,
-      "y": 3251,
+      "x": 11072,
+      "y": 1219,
       "width": 1280,
       "height": 800,
       "order": 48,
@@ -530,88 +411,15 @@
       "backdrop": "site"
     },
     {
-      "_tag": "Group",
-      "id": "n_gzt0o5ogl1",
-      "board": "b_main",
-      "x": 21972,
-      "y": 3147,
-      "width": 4104,
-      "height": 1076,
-      "order": 50,
-      "name": "Logo left, tagline right versions"
-    },
-    {
-      "_tag": "Design",
-      "id": "n_h72rwpstzz",
-      "board": "b_main",
-      "x": 22004,
-      "y": 3251,
-      "width": 1280,
-      "height": 800,
-      "order": 51,
-      "name": "Full-width hairline",
-      "device": "desktop",
-      "from": {
-        "_tag": "Design",
-        "id": "n_yip2mbjx7h"
-      },
-      "backdrop": "site"
-    },
-    {
-      "_tag": "Design",
-      "id": "n_zz7zsvqxob",
-      "board": "b_main",
-      "x": 23384,
-      "y": 3251,
-      "width": 1280,
-      "height": 800,
-      "order": 52,
-      "name": "Orbit at the bottom",
-      "device": "desktop",
-      "from": {
-        "_tag": "Design",
-        "id": "n_yip2mbjx7h"
-      },
-      "backdrop": "site"
-    },
-    {
-      "_tag": "Design",
-      "id": "n_omneco8ff0",
-      "board": "b_main",
-      "x": 27556,
-      "y": 3251,
-      "width": 1280,
-      "height": 800,
-      "order": 53,
-      "name": "Light shafts in the fire",
-      "device": "desktop",
-      "from": {
-        "_tag": "Design",
-        "id": "n_ywpbcdn5pj"
-      },
-      "backdrop": "site"
-    },
-    {
-      "_tag": "Group",
-      "id": "n_bqa8gbnt19",
-      "board": "b_main",
-      "x": 28904,
-      "y": 3147,
-      "width": 5484,
-      "height": 1076,
-      "order": 55,
-      "name": "Light shafts versions"
-    },
-    {
       "_tag": "Design",
       "id": "n_x1dzl8vkr1",
       "board": "b_main",
-      "x": 28936,
-      "y": 3251,
+      "x": 32,
+      "y": 2395,
       "width": 1280,
       "height": 800,
       "order": 56,
-      "name": "Light shafts, monochrome",
+      "name": "Light shafts monochrome",
       "device": "desktop",
       "from": {
         "_tag": "Design",
@@ -623,12 +431,12 @@
       "_tag": "Design",
       "id": "n_opuy92by5z",
       "board": "b_main",
-      "x": 30316,
-      "y": 3251,
+      "x": 1412,
+      "y": 2395,
       "width": 1280,
       "height": 800,
       "order": 59,
-      "name": "Soft grey",
+      "name": "Light shafts soft grey",
       "device": "desktop",
       "from": {
         "_tag": "Design",
@@ -640,12 +448,12 @@
       "_tag": "Design",
       "id": "n_5gflj4bqv2",
       "board": "b_main",
-      "x": 31696,
-      "y": 3251,
+      "x": 2792,
+      "y": 2395,
       "width": 1280,
       "height": 800,
       "order": 60,
-      "name": "Warm ash",
+      "name": "Light shafts warm ash",
       "device": "desktop",
       "from": {
         "_tag": "Design",
@@ -657,12 +465,12 @@
       "_tag": "Design",
       "id": "n_7hd6zbnm4o",
       "board": "b_main",
-      "x": 33076,
-      "y": 3251,
+      "x": 4172,
+      "y": 2395,
       "width": 1280,
       "height": 800,
       "order": 61,
-      "name": "Two-tone grey",
+      "name": "Light shafts two tone grey",
       "device": "desktop",
       "from": {
         "_tag": "Design",
@@ -674,12 +482,12 @@
       "_tag": "Design",
       "id": "n_g25mawb26q",
       "board": "b_main",
-      "x": 34488,
-      "y": 3251,
+      "x": 1412,
+      "y": 3571,
       "width": 1280,
       "height": 800,
       "order": 62,
-      "name": "Light shafts, log in",
+      "name": "Light shafts log in",
       "device": "desktop",
       "from": {
         "_tag": "Design",
@@ -691,112 +499,16 @@
       "_tag": "Design",
       "id": "n_ry1a81hw45",
       "board": "b_main",
-      "x": 23524,
-      "y": 0,
+      "x": 32,
+      "y": 3571,
       "width": 1280,
       "height": 800,
       "order": 63,
-      "name": "Caps & tracked, log in",
+      "name": "Caps tracked log in",
       "device": "desktop",
       "from": {
         "_tag": "Design",
         "id": "n_gs807u5a19"
-      },
-      "backdrop": "site"
-    },
-    {
-      "_tag": "Group",
-      "id": "n_0hzifzoolx",
-      "board": "b_main",
-      "x": 24872,
-      "y": -104,
-      "width": 4104,
-      "height": 2176,
-      "order": 65,
-      "name": "Log in copy versions"
-    },
-    {
-      "_tag": "Design",
-      "id": "n_mgln3p7525",
-      "board": "b_main",
-      "x": 24904,
-      "y": 0,
-      "width": 1280,
-      "height": 800,
-      "order": 66,
-      "name": "Short & direct",
-      "device": "desktop",
-      "from": {
-        "_tag": "Design",
-        "id": "n_ry1a81hw45"
-      },
-      "backdrop": "site"
-    },
-    {
-      "_tag": "Design",
-      "id": "n_dvalcs00wf",
-      "board": "b_main",
-      "x": 26284,
-      "y": 0,
-      "width": 1280,
-      "height": 800,
-      "order": 67,
-      "name": "Pick up again",
-      "device": "desktop",
-      "from": {
-        "_tag": "Design",
-        "id": "n_ry1a81hw45"
-      },
-      "backdrop": "site"
-    },
-    {
-      "_tag": "Design",
-      "id": "n_3pdk3fb23h",
-      "board": "b_main",
-      "x": 24904,
-      "y": 1100,
-      "width": 1280,
-      "height": 800,
-      "order": 68,
-      "name": "Next website",
-      "device": "desktop",
-      "from": {
-        "_tag": "Design",
-        "id": "n_ry1a81hw45"
-      },
-      "backdrop": "site"
-    },
-    {
-      "_tag": "Design",
-      "id": "n_g9fdm0e5vd",
-      "board": "b_main",
-      "x": 26284,
-      "y": 1100,
-      "width": 1280,
-      "height": 800,
-      "order": 69,
-      "name": "Warm & friendly",
-      "device": "desktop",
-      "from": {
-        "_tag": "Design",
-        "id": "n_ry1a81hw45"
-      },
-      "backdrop": "site"
-    },
-    {
-      "_tag": "Design",
-      "id": "n_h79jebx9k1",
-      "board": "b_43pb7smpo5",
-      "x": 0,
-      "y": 0,
-      "width": 1280,
-      "height": 800,
-      "order": 72,
-      "name": "Idea first",
-      "device": "desktop",
-      "from": {
-        "_tag": "Design",
-        "id": "n_ry1a81hw45"
       },
       "backdrop": "site"
     },
@@ -833,6 +545,201 @@
         "id": "n_x1dzl8vkr1"
       },
       "backdrop": "site"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_fubb688yvi",
+      "board": "b_main",
+      "x": 17972,
+      "y": 43,
+      "width": 1280,
+      "height": 800,
+      "order": 75,
+      "name": "Plugins",
+      "device": "desktop"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_wzojp9i169",
+      "board": "b_main",
+      "x": 19352,
+      "y": 43,
+      "width": 1280,
+      "height": 800,
+      "order": 76,
+      "name": "Skills",
+      "device": "desktop"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_zoi2vhvosg",
+      "board": "b_main",
+      "x": 54,
+      "y": 8231,
+      "width": 1280,
+      "height": 800,
+      "order": 77,
+      "name": "Skills copy",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_wzojp9i169"
+      }
+    },
+    {
+      "_tag": "Group",
+      "id": "n_yhbdm8pu8f",
+      "board": "b_main",
+      "x": 1402,
+      "y": 8127,
+      "width": 9624,
+      "height": 2176,
+      "order": 79,
+      "name": "Add MCPs & skills modal"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_npzi1sujft",
+      "board": "b_main",
+      "x": 1434,
+      "y": 8231,
+      "width": 1280,
+      "height": 800,
+      "order": 80,
+      "name": "Browse library",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_zoi2vhvosg"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_eqpkqchktb",
+      "board": "b_main",
+      "x": 2814,
+      "y": 8231,
+      "width": 1280,
+      "height": 800,
+      "order": 83,
+      "name": "Like Settings",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_npzi1sujft"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_rivumcruca",
+      "board": "b_main",
+      "x": 4194,
+      "y": 8231,
+      "width": 1280,
+      "height": 800,
+      "order": 84,
+      "name": "Start from a goal",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_npzi1sujft"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_mb73j6hwrk",
+      "board": "b_main",
+      "x": 2814,
+      "y": 9331,
+      "width": 1280,
+      "height": 800,
+      "order": 85,
+      "name": "Pick several",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_npzi1sujft"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_1banfxxbs8",
+      "board": "b_main",
+      "x": 5574,
+      "y": 8231,
+      "width": 1280,
+      "height": 800,
+      "order": 87,
+      "name": "Connected first",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_npzi1sujft"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_m9mrvy84pv",
+      "board": "b_main",
+      "x": 6954,
+      "y": 8231,
+      "width": 1280,
+      "height": 800,
+      "order": 88,
+      "name": "Sidebar and shelves",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_1banfxxbs8"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_kumoxmj42v",
+      "board": "b_main",
+      "x": 8334,
+      "y": 8231,
+      "width": 1280,
+      "height": 800,
+      "order": 91,
+      "name": "No box",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_m9mrvy84pv"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_07vqbvlb1q",
+      "board": "b_main",
+      "x": 9714,
+      "y": 8231,
+      "width": 1280,
+      "height": 800,
+      "order": 92,
+      "name": "Own row",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_m9mrvy84pv"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_ja4b2fnnps",
+      "board": "b_main",
+      "x": 11126,
+      "y": 8231,
+      "width": 1280,
+      "height": 800,
+      "order": 93,
+      "name": "No box, simple first",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_kumoxmj42v"
+      }
     }
   ],
   "rooms": [
@@ -893,83 +800,6 @@
     },
     {
       "takes": [
-        "n_0f9ppofy4u",
-        "n_l2x5bvqln1",
-        "n_z6hbob9ick"
-      ],
-      "moved": [
-        {
-          "id": "n_ba7amvbvwt",
-          "from": {
-            "x": 9660,
-            "y": -104,
-            "width": 8244,
-            "height": 2176
-          },
-          "to": {
-            "x": 9660,
-            "y": -104,
-            "width": 12384,
-            "height": 2176
-          }
-        },
-        {
-          "id": "n_nb0ukgsruz",
-          "from": {
-            "x": 16592,
-            "y": 1100,
-            "width": 1280,
-            "height": 800
-          },
-          "to": {
-            "x": 20732,
-            "y": 1100,
-            "width": 1280,
-            "height": 800
-          }
-        }
-      ]
-    },
-    {
-      "takes": [
-        "n_irilz4v82y"
-      ],
-      "moved": []
-    },
-    {
-      "takes": [
-        "n_jgmyqcg8rx",
-        "n_iz1hksk97b",
-        "n_53ncg4ftpq"
-      ],
-      "moved": []
-    },
-    {
-      "takes": [
-        "n_h72rwpstzz",
-        "n_zz7zsvqxob",
-        "n_xci0m3vpf5"
-      ],
-      "moved": [
-        {
-          "id": "n_ywpbcdn5pj",
-          "from": {
-            "x": 22004,
-            "y": 3251,
-            "width": 1280,
-            "height": 800
-          },
-          "to": {
-            "x": 26176,
-            "y": 3251,
-            "width": 1280,
-            "height": 800
-          }
-        }
-      ]
-    },
-    {
-      "takes": [
         "n_x1dzl8vkr1"
       ],
       "moved": []
@@ -1000,30 +830,55 @@
     },
     {
       "takes": [
-        "n_mgln3p7525",
-        "n_dvalcs00wf",
-        "n_3pdk3fb23h",
-        "n_g9fdm0e5vd"
+        "n_npzi1sujft",
+        "n_eh4nlbgx7o",
+        "n_q73o3rm8fk"
       ],
       "moved": []
     },
     {
       "takes": [
-        "n_h79jebx9k1"
+        "n_eqpkqchktb",
+        "n_rivumcruca",
+        "n_mb73j6hwrk",
+        "n_ft6u6a9i3k"
       ],
       "moved": [
         {
-          "id": "n_0hzifzoolx",
+          "id": "n_yhbdm8pu8f",
           "from": {
-            "x": 24872,
-            "y": -104,
-            "width": 2724,
+            "x": 1402,
+            "y": 8127,
+            "width": 4104,
+            "height": 1076
+          },
+          "to": {
+            "x": 1402,
+            "y": 8127,
+            "width": 4104,
+            "height": 2176
+          }
+        }
+      ]
+    },
+    {
+      "takes": [
+        "n_kumoxmj42v",
+        "n_07vqbvlb1q"
+      ],
+      "moved": [
+        {
+          "id": "n_yhbdm8pu8f",
+          "from": {
+            "x": 1402,
+            "y": 8127,
+            "width": 6864,
             "height": 2176
           },
           "to": {
-            "x": 24872,
-            "y": -104,
-            "width": 4104,
+            "x": 1402,
+            "y": 8127,
+            "width": 9624,
             "height": 2176
           }
         }

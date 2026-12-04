@@ -1,0 +1,206 @@
+/* Browse library, start from a goal: the MCPs & skills modal over Home. Colours, corners and type come from the app's tokens. */
+.mgo-scrim { --edge: inset 0 0 0 1px rgb(255 255 255 / .18); --focus: var(--text-3); --soft: cubic-bezier(.22, 1, .36, 1); position: fixed; inset: 0; z-index: 80; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; padding: 24px; background: rgb(0 0 0 / .6);
+  color: var(--text-2); font: 13.5px/20px var(--font-ui); font-feature-settings: normal; letter-spacing: -.15px; animation: mgo-fade .15s ease-out; }
+.mgo-scrim *, .mgo-scrim *::before, .mgo-scrim *::after { box-sizing: border-box; }
+.mgo-scrim button { cursor: pointer; }
+.mgo-scrim svg.lucide { width: 16px; height: 16px; flex: none; stroke-width: 1.6; }
+.mgo-scrim :is(button, a):focus-visible { outline: 1px solid var(--focus); outline-offset: 2px; }
+@keyframes mgo-fade { from { opacity: 0; } }
+@keyframes mgo-rise { from { opacity: 0; transform: scale(.96); } }
+
+.mgo-modal { position: relative; display: flex; flex-direction: column; width: min(1040px, 100%); height: min(612px, 100%); min-height: 0; overflow: hidden; outline: 0;
+  border-radius: var(--r-2xl); background: var(--surface-overlay); box-shadow: 0 32px 90px rgb(0 0 0 / .6); animation: mgo-rise .25s var(--soft); }
+.mgo-modal::after { content: ''; position: absolute; inset: 0; z-index: 5; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--border-3); pointer-events: none; }
+
+/* top bar */
+.mgo-bar { display: flex; align-items: center; gap: 8px; flex: none; padding: 12px 12px 8px 24px; }
+.mgo-bar h2 { flex: 1; min-width: 0; margin: 0; color: var(--text-3); font: 400 13.5px/20px var(--font-ui); letter-spacing: inherit; }
+.mgo-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 30px; padding: 0 12px; flex: none; border: 0; border-radius: var(--r-md);
+  background: none; box-shadow: var(--edge); color: var(--text-1); font: 500 13.5px/18px var(--font-ui); letter-spacing: inherit; white-space: nowrap; transition: background-color .15s, box-shadow .15s, color .15s; }
+.mgo-btn:hover { background: var(--bg-4); }
+.mgo-btn small { color: var(--text-3); font-size: 12px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.mgo-btn:is(:hover, [aria-pressed="true"]) small { color: var(--text-2); }
+.mgo-btn.mgo-primary { background: var(--bg-5); }
+.mgo-btn.mgo-primary:hover { background: var(--bg-6); }
+.mgo-btn.mgo-quiet { box-shadow: none; color: var(--text-2); }
+.mgo-btn.mgo-quiet:hover, .mgo-btn.mgo-quiet[aria-pressed="true"] { background: var(--bg-4); color: var(--text-1); }
+.mgo-x { display: grid; place-items: center; width: 30px; height: 30px; flex: none; padding: 0; border: 0; border-radius: var(--r-md); background: none; color: var(--text-3); transition: background-color .15s, color .15s; }
+.mgo-x:hover { background: var(--bg-4); color: var(--text-1); }
+
+/* the question, or where you are */
+.mgo-top { flex: none; padding: 12px 24px 16px; }
+.mgo-top h3 { margin: 0; outline: 0; color: var(--text-1); font: 600 28px/36px var(--font-ui); letter-spacing: -1.2px; text-wrap: balance; }
+.mgo-top > p { margin: 4px 0 0; color: var(--text-3); }
+.mgo-back { display: inline-flex; align-items: center; gap: 8px; height: 30px; margin: 0 0 8px -10px; padding: 0 12px 0 10px; border: 0; border-radius: var(--r-md); background: none; color: var(--text-2); font: 13.5px/18px var(--font-ui); letter-spacing: inherit; transition: background-color .15s, color .15s; }
+.mgo-back:hover { background: var(--bg-4); color: var(--text-1); }
+.mgo-search { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 2px 0 11px; border: 1px solid var(--border-3); border-radius: var(--r-md); background: var(--bg-1); color: var(--text-3); transition: border-color .15s; margin-top: 16px; }
+.mgo-search:focus-within { border-color: var(--border-4); }
+.mgo-search input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: var(--text-1); font: 13.5px/18px var(--font-ui); letter-spacing: inherit; text-overflow: ellipsis; }
+.mgo-search input::placeholder { color: var(--text-3); }
+
+/* MCPs | Skills and the categories */
+.mgo-filters { display: flex; align-items: center; gap: 14px; min-width: 0; margin-top: 14px; }
+.mgo-seg { display: inline-flex; flex: none; height: 32px; padding: 3px; border-radius: var(--r-lg); background: var(--bg-inset); box-shadow: inset 0 0 0 1px var(--border-3); }
+.mgo-seg button { display: inline-flex; flex: 1; align-items: center; justify-content: center; gap: 6px; height: 26px; padding: 0 12px; border: 0; border-radius: 9px; background: none; color: var(--text-3); font: 500 13.5px/18px var(--font-ui); letter-spacing: inherit; white-space: nowrap; transition: background-color .15s, box-shadow .15s, color .15s; }
+.mgo-seg button:hover { color: var(--text-1); }
+.mgo-seg button[aria-pressed="true"] { background: var(--bg-5); box-shadow: inset 0 0 0 1px var(--border-4); color: var(--text-1); }
+.mgo-seg small { color: var(--text-3); font-size: 12px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.mgo-chips { display: flex; gap: 2px; flex: 1; min-width: 0; padding: 3px; overflow-x: auto; scrollbar-width: none; }
+.mgo-chips::-webkit-scrollbar { display: none; }
+.mgo-chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; flex: none; border: 0; border-radius: var(--r-md); background: none; color: var(--text-2); font: 13.5px/18px var(--font-ui); letter-spacing: inherit; transition: background-color .15s, box-shadow .15s, color .15s; }
+.mgo-chip:hover { background: var(--bg-4); color: var(--text-1); }
+.mgo-chip[aria-pressed="true"] { background: var(--bg-5); box-shadow: var(--edge); color: var(--text-1); }
+
+.mgo-scroll { display: flex; flex: 1; flex-direction: column; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 24px 24px; scrollbar-width: thin; scrollbar-color: var(--border-3) transparent; animation: mgo-fade .15s ease-out; }
+.mgo-scroll.mgo-list { padding-bottom: 76px; }
+
+/* goal tiles */
+.mgo-goals { display: grid; flex: 1 0 auto; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(156px, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.mgo-goals li { display: grid; }
+.mgo-goal { display: flex; flex-direction: column; align-items: flex-start; width: 100%; padding: 16px; border: 0; border-radius: var(--r-xl); background: var(--bg-1); box-shadow: inset 0 0 0 1px var(--border-1); color: var(--text-3); text-align: left; transition: background-color .15s, box-shadow .15s, color .15s; }
+.mgo-goal:hover { background: var(--bg-4); box-shadow: var(--edge); color: var(--text-2); }
+.mgo-goal strong { color: var(--text-1); font: 500 15px/20px var(--font-ui); letter-spacing: inherit; text-wrap: balance; }
+.mgo-goal > span:not(.mgo-stack) { margin-top: 2px; font-size: 12.5px; line-height: 17.5px; }
+.mgo-stack { display: flex; align-items: center; gap: 4px; margin-top: auto; padding-top: 14px; }
+.mgo-stack .mgo-tile { width: 28px; height: 28px; font-size: 12.5px; transition: background-color .15s; }
+.mgo-goal:hover .mgo-stack .mgo-tile { background: var(--bg-6); }
+.mgo-stack .mgo-tile svg:not(.lucide) { width: 15px; height: 15px; }
+.mgo-scrim .mgo-stack .mgo-tile svg.lucide { width: 14px; height: 14px; }
+.mgo-stack .mgo-tile img { width: 16px; height: 16px; }
+.mgo-stack small { margin-left: 4px; color: inherit; font-size: 12px; font-variant-numeric: tabular-nums; }
+
+/* goals that match a search */
+.mgo-hits { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+
+/* rows: logo, name and tag, one line, Add */
+.mgo-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; margin: 0; padding: 0; list-style: none; }
+.mgo-row { display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 62px; padding: 12px 2px; border-bottom: 1px solid var(--border-2); }
+.mgo-row .mgo-text { flex: 1; }
+.mgo-row.mgo-off .mgo-tile, .mgo-row.mgo-off .mgo-name strong { color: var(--text-3); }
+.mgo-row.mgo-fresh .mgo-tile { box-shadow: inset 0 0 0 1px var(--success-fg); }
+.mgo-name { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.mgo-tag { flex: none; padding: 0 6px; border-radius: var(--r-pill); background: var(--bg-5); color: var(--text-2); font: 11px/18px var(--font-ui); letter-spacing: inherit; }
+.mgo-tile { display: grid; place-items: center; width: 32px; height: 32px; flex: none; overflow: hidden; border-radius: var(--r-sm); background: var(--bg-3); box-shadow: inset 0 0 0 1px var(--border-2); color: var(--text-1); font: 500 14px/1 var(--font-ui); }
+.mgo-tile svg:not(.lucide) { width: 17px; height: 17px; }
+.mgo-scrim .mgo-tile svg.lucide { width: 16px; height: 16px; }
+.mgo-tile img { width: 19px; height: 19px; border-radius: 4px; object-fit: contain; }
+.mgo-text { display: block; min-width: 0; }
+.mgo-text strong { display: block; min-width: 0; overflow: hidden; color: var(--text-1); font: 500 14px/19px var(--font-ui); letter-spacing: inherit; text-overflow: ellipsis; white-space: nowrap; }
+.mgo-text > span { display: -webkit-box; margin-top: 1px; overflow: hidden; color: var(--text-3); font-size: 12.5px; line-height: 17.5px; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.mgo-add { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 28px; padding: 0 10px 0 8px; flex: none; border: 0; border-radius: var(--r-sm); background: none; box-shadow: var(--edge); color: var(--text-1); font: 500 12.5px/16px var(--font-ui); letter-spacing: inherit; white-space: nowrap; transition: background-color .15s, box-shadow .15s, color .15s; }
+.mgo-add:hover { background: var(--bg-4); }
+.mgo-scrim .mgo-add svg.lucide { width: 14px; height: 14px; }
+.mgo-add.mgo-added { background: var(--success-bg); box-shadow: none; color: var(--success-fg); }
+.mgo-add.mgo-added:hover { background: rgb(60 180 110 / .22); }
+.mgo-missing { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 24px 0 0; color: var(--text-3); }
+
+/* yours: switch + remove */
+.mgo-manage { display: flex; align-items: center; gap: 8px; flex: none; }
+.mgo-remove { height: 28px; padding: 0 8px; flex: none; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-3); font: 12.5px/16px var(--font-ui); letter-spacing: inherit; transition: background-color .15s, color .15s; }
+.mgo-remove:hover { background: var(--danger-bg); color: var(--danger-fg); }
+.mgo-switch { position: relative; width: 28px; height: 16px; flex: none; padding: 0; border: 0; border-radius: var(--r-pill); background: #0A0A0A; box-shadow: inset 0 0 0 1px var(--border-4); transition: background-color .08s, box-shadow .08s; }
+.mgo-switch::before { content: ''; position: absolute; inset: -12px -6px; }
+.mgo-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--text-4); transition: transform .18s var(--soft), background-color .08s; }
+.mgo-switch[aria-checked="true"] { background: var(--action-bg); box-shadow: none; }
+.mgo-switch[aria-checked="true"]::after { background: var(--action-fg); transform: translateX(12px) scale(1.08); }
+
+.mgo-empty { display: grid; justify-items: center; gap: 6px; padding: 56px 16px; text-align: center; }
+.mgo-empty strong { color: var(--text-1); font-size: 13.5px; font-weight: 500; overflow-wrap: anywhere; }
+.mgo-empty p { margin: 0; color: var(--text-3); }
+.mgo-empty div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+
+/* the way to the full list */
+.mgo-every { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex: none; padding: 12px 24px; border-top: 1px solid var(--border-2); color: var(--text-3); }
+.mgo-every p { margin: 0; }
+
+/* what just happened */
+.mgo-toast { position: absolute; bottom: 16px; left: 50%; z-index: 4; display: flex; align-items: center; gap: 8px; width: max-content; max-width: min(420px, calc(100% - 32px)); min-height: 44px; padding: 8px 12px; border-radius: var(--r-xl);
+  background: var(--bg-3); box-shadow: var(--edge), 0 12px 32px rgb(0 0 0 / .5); color: var(--text-1); font-size: 13px; line-height: 18px; white-space: nowrap; transform: translateX(-50%); animation: mgo-fade .15s ease-out; }
+.mgo-every ~ [role="status"] .mgo-toast { bottom: 70px; }
+.mgo-toast span { overflow: hidden; text-overflow: ellipsis; }
+.mgo-toast svg.lucide { color: var(--success-fg); }
+.mgo-toast button { height: 28px; margin-right: -4px; padding: 0 10px; border: 0; border-radius: var(--r-sm); background: var(--bg-5); box-shadow: var(--edge); color: var(--text-1); font: 500 12.5px/16px var(--font-ui); letter-spacing: inherit; transition: background-color .15s; }
+.mgo-toast button:hover { background: var(--bg-6); }
+
+/* add your own */
+.mgo-form { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.mgo-fields { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 24px 24px; scrollbar-width: thin; scrollbar-color: var(--border-3) transparent; }
+.mgo-fields > div { display: grid; gap: 16px; width: min(520px, 100%); }
+.mgo-kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mgo-kind { display: flex; align-items: center; gap: 10px; padding: 12px; border: 0; border-radius: var(--r-lg); background: none; box-shadow: var(--edge); text-align: left; transition: background-color .15s, box-shadow .15s, color .15s; }
+.mgo-kind:hover { background: var(--bg-4); }
+.mgo-kind[aria-pressed="true"] { background: var(--bg-5); }
+.mgo-kind:is(:hover, [aria-pressed="true"]) .mgo-text span { color: var(--text-2); }
+.mgo-field { display: grid; align-content: start; gap: 6px; min-width: 0; }
+.mgo-field > span { color: var(--text-3); font-size: 12px; line-height: 16px; }
+.mgo-label { display: flex; align-items: center; gap: 4px; color: var(--text-3); font-size: 12px; line-height: 16px; }
+.mgo-info { position: relative; display: grid; place-items: center; width: 16px; height: 16px; flex: none; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--text-3); }
+.mgo-info::before { content: ''; position: absolute; inset: -4px; }
+.mgo-info:is(:hover, :focus) { color: var(--text-1); }
+.mgo-scrim .mgo-info svg.lucide { width: 13px; height: 13px; }
+.mgo-tip { position: absolute; top: calc(100% + 6px); left: -8px; z-index: 6; width: max-content; max-width: 256px; }
+.mgo-info:is(:hover, :focus) .mgo-tip { opacity: 1; transform: none; transition-delay: .08s; }
+.mgo-field input, .mgo-field textarea { width: 100%; padding: 7px 12px; border: 1px solid var(--border-3); border-radius: var(--r-lg); outline: 0; background: var(--bg-1); color: var(--text-1); font: 13.5px/20px var(--font-ui); letter-spacing: inherit; resize: vertical; transition: border-color .15s; }
+.mgo-field :is(input, textarea)::placeholder { color: var(--text-3); }
+.mgo-field :is(input, textarea):focus { border-color: var(--border-4); }
+.mgo-field small { color: var(--text-3); font-size: 12px; line-height: 16px; }
+.mgo-field.mgo-bad :is(input, textarea) { border-color: var(--danger-fg); }
+.mgo-field.mgo-bad small { color: var(--danger-fg); }
+.mgo-found { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--r-lg); background: var(--success-bg); }
+.mgo-foot { display: flex; flex: none; justify-content: flex-end; gap: 8px; padding: 12px 24px; border-top: 1px solid var(--border-2); }
+
+/* hover hints: a short name under its control, 200ms in and gone at once */
+.mgo-tip, .mgo-scrim [data-tip]::after { padding: 5px 8px; border-radius: var(--r-md); background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--border-3), 0 6px 16px rgb(0 0 0 / .4); color: var(--text-1); font: 500 12px/16px var(--font-ui); letter-spacing: -.15px; text-align: left; white-space: normal;
+  opacity: 0; transform: scale(.98); transition: opacity .15s ease-out, transform .15s ease-out; pointer-events: none; }
+.mgo-scrim [data-tip] { position: relative; }
+.mgo-scrim [data-tip]::after { content: attr(data-tip); position: absolute; top: calc(100% + 6px); right: 0; z-index: 6; white-space: nowrap; }
+.mgo-scrim [data-tip]:is(:hover, :focus-visible)::after { opacity: 1; transform: none; transition-delay: .2s; }
+.mgo-btn:has(> svg) { padding-left: 10px; }
+.mgo-btn:has(> :is(.lucide-arrow-right, .lucide-chevron-down)) { padding: 0 10px 0 12px; }
+.mgo-btn > svg.lucide { color: var(--text-2); transition: color .15s; }
+.mgo-btn:hover > svg.lucide { color: var(--text-1); }
+.mgo-btn.mgo-action, .mgo-btn.mgo-action:hover > svg.lucide, .mgo-btn.mgo-action > svg.lucide { color: var(--action-fg); }
+.mgo-btn.mgo-action { background: var(--action-bg); box-shadow: none; }
+.mgo-btn.mgo-action:hover { background: var(--action-bg-hover); }
+
+@media (max-width: 900px) {
+  .mgo-scrim { padding: 16px; }
+  .mgo-goals { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(160px, 1fr); }
+  .mgo-rows { grid-template-columns: minmax(0, 1fr); }
+  .mgo-filters { flex-wrap: wrap; gap: 10px; }
+  .mgo-chips { flex: 1 0 100%; }
+}
+@media (max-width: 600px) {
+  .mgo-scrim { padding: 0; }
+  .mgo-modal { height: 100%; border: 0; border-radius: 0; }
+  .mgo-bar { flex-wrap: wrap; padding: 10px 8px 10px 16px; }
+  .mgo-bar .mgo-primary { order: 3; flex: 1 0 calc(100% - 8px); height: 42px; margin-right: 8px; }
+  .mgo-top { padding: 8px 16px 14px; }
+  .mgo-top h3 { font-size: 26px; }
+  .mgo-top > p { font-size: 14px; }
+  .mgo-back { margin-bottom: 6px; height: 40px; }
+  .mgo-search { height: 48px; margin-top: 14px; }
+  .mgo-scroll { padding: 4px 16px 20px; }
+  .mgo-goals { grid-auto-rows: minmax(150px, auto); gap: 10px; }
+  .mgo-goal { padding: 14px; }
+  .mgo-goal strong { font-size: 17px; }
+  .mgo-goal > span:not(.mgo-stack) { font-size: 13px; }
+  .mgo-stack .mgo-tile { width: 30px; height: 30px; }
+  .mgo-stack small { margin-left: 7px; }
+  .mgo-row { gap: 12px; }
+  .mgo-add { height: 36px; }
+  .mgo-manage { gap: 4px; }
+  .mgo-every { padding: 12px 16px; }
+  .mgo-every p { display: none; }
+  .mgo-every .mgo-btn { flex: 1; height: 42px; }
+  .mgo-fields { padding: 8px 16px 18px; }
+  .mgo-kind { flex-direction: column; align-items: flex-start; }
+  .mgo-field input, .mgo-field textarea { font-size: 16px; }
+  .mgo-foot { padding: 12px 16px; }
+  .mgo-foot .mgo-primary { flex: 1; height: 42px; }
+  .mgo-foot .mgo-quiet { height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mgo-scrim, .mgo-modal, .mgo-scroll, .mgo-toast { animation: none; }
+  .mgo-switch::after { transition: none; }
+}

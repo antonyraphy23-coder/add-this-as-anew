@@ -8,6 +8,7 @@ import HomeProjectsPage from './pages/home-projects/HomeProjectsPage.jsx';
 import DraftNewPage from './pages/draft-new/DraftNewPage.jsx';
 import DraftPage from './pages/draft/DraftPage.jsx';
 import SettingsPage from './pages/settings/SettingsPage.jsx';
+import PluginsSkillsPage from './pages/plugins-skills/PluginsSkillsPage.jsx';
 import DraftCanvasPage from './pages/draft-canvas/DraftCanvasPage.jsx';
 import DraftAnalyticsPage from './pages/draft-analytics/DraftAnalyticsPage.jsx';
 import DraftDataPage from './pages/draft-data/DraftDataPage.jsx';
@@ -29,6 +30,7 @@ export default function App() {
       <Route path="/draft/data" element={<DraftDataPage />} />
       <Route path="/draft/canvas" element={<DraftCanvasPage />} />
       <Route path="/settings/:section?" element={<SettingsPage />} />
+      <Route path="/plugins/:tab?" element={<PluginsSkillsPage />} />
       <Route path="/states/:board?" element={<Suspense fallback={null}><StatesPage /></Suspense>} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

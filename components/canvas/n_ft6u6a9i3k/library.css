@@ -1,0 +1,185 @@
+/* Yours on top: what the AI can already use sits in a band above the library. Colours, corners and type come from the app's tokens. */
+.yot-scrim { position: fixed; inset: 0; z-index: 80; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; padding: 32px; background: rgb(0 0 0 / .64);
+  color: var(--text-2); font: 14px/1.45 var(--font-ui); letter-spacing: var(--tracking-ui); animation: yot-fade .16s ease-out; }
+.yot-scrim *, .yot-scrim *::before, .yot-scrim *::after { box-sizing: border-box; }
+.yot-scrim button { cursor: pointer; }
+.yot-scrim svg.lucide { width: 16px; height: 16px; flex: none; stroke-width: 1.75; }
+.yot-scrim button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@keyframes yot-fade { from { opacity: 0; } }
+@keyframes yot-rise { from { opacity: 0; transform: translateY(10px) scale(.985); } }
+
+.yot-modal { position: relative; display: flex; flex-direction: column; width: min(1080px, 100%); height: min(820px, 100%); min-height: 0; overflow: hidden; outline: 0;
+  background: var(--bg-1); border: 1px solid var(--border-3); border-radius: var(--r-2xl); box-shadow: 0 32px 90px rgb(0 0 0 / .6); animation: yot-rise .22s cubic-bezier(.2, .8, .2, 1); }
+
+/* header */
+.yot-head { display: flex; align-items: flex-start; gap: 12px; flex: none; padding: 22px 24px 18px; background: var(--bg-2); }
+.yot-heading { flex: 1; min-width: 0; }
+.yot-heading h2 { margin: 0; color: var(--text-1); font: 600 22px/1.25 var(--font-ui); letter-spacing: -.02em; }
+.yot-heading p { margin: 4px 0 0; color: var(--text-3); font-size: 14px; }
+.yot-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 36px; padding: 0 14px; flex: none; border-radius: var(--r-md);
+  border: 1px solid var(--border-4); background: var(--bg-5); color: var(--text-1); font: 500 14px/1 var(--font-ui); white-space: nowrap; transition: background-color .12s; }
+.yot-btn:hover { background: var(--bg-6); }
+.yot-btn.yot-primary { border-color: var(--action-bg); background: var(--action-bg); color: var(--action-fg); }
+.yot-btn.yot-primary:hover { background: var(--action-bg-hover); }
+.yot-btn.yot-quiet { border-color: transparent; background: none; color: var(--text-2); }
+.yot-btn.yot-quiet:hover { background: var(--bg-3); }
+.yot-x { display: grid; place-items: center; width: 36px; height: 36px; flex: none; padding: 0; border: 0; border-radius: var(--r-md); background: none; color: var(--text-3); }
+.yot-x:hover { background: var(--bg-4); color: var(--text-1); }
+.yot-scrim .yot-x svg.lucide { width: 18px; height: 18px; }
+
+/* the band: what the AI can use. Its height holds still, so adding never moves the list under the cursor */
+.yot-band { flex: none; padding: 0 24px 20px; border-bottom: 1px solid var(--border-2); background: var(--bg-2); }
+.yot-bandtop { display: flex; align-items: center; gap: 8px; height: 32px; margin-bottom: 8px; }
+.yot-bandtop h3, .yot-tools h3 { margin: 0; flex: none; color: var(--text-1); font: 600 16px/1.3 var(--font-ui); letter-spacing: -.01em; }
+.yot-count { color: var(--text-3); font-size: 13px; font-variant-numeric: tabular-nums; }
+.yot-status { display: flex; justify-content: flex-end; flex: 1; min-width: 0; }
+.yot-note { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--text-2); font-size: 13.5px; white-space: nowrap; animation: yot-fade .16s ease-out; }
+.yot-note span { overflow: hidden; text-overflow: ellipsis; }
+.yot-scrim .yot-note svg.lucide { color: var(--success-fg); }
+.yot-note button { height: 30px; flex: none; padding: 0 12px; border: 1px solid var(--border-4); border-radius: var(--r-pill); background: var(--bg-5); color: var(--text-1); font: 500 13px/1 var(--font-ui); }
+.yot-note button:hover { background: var(--bg-6); }
+.yot-shelf { display: grid; grid-template-columns: minmax(0, 1fr) 212px; gap: 16px; }
+.yot-chips { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; height: 148px; margin: -3px; padding: 3px; overflow-y: auto; overscroll-behavior: contain; list-style: none; scrollbar-width: thin; scrollbar-color: var(--border-4) transparent; }
+.yot-chip { display: flex; align-items: center; gap: 8px; height: 42px; flex: none; max-width: 100%; margin: 0; padding: 0 5px 0 6px; list-style: none; border: 1px solid var(--border-3); border-radius: var(--r-lg); background: var(--bg-4); transition: border-color .3s; }
+.yot-chip.yot-fresh { border-color: var(--success-fg); }
+.yot-chip > strong { max-width: 150px; overflow: hidden; color: var(--text-1); font: 500 13.5px/1.4 var(--font-ui); text-overflow: ellipsis; white-space: nowrap; }
+.yot-chip .yot-tile { width: 28px; height: 28px; border: 0; border-radius: var(--r-sm); background: var(--bg-6); font-size: 13px; }
+.yot-chip .yot-tile svg:not(.lucide) { width: 15px; height: 15px; }
+.yot-scrim .yot-chip .yot-tile svg.lucide { width: 15px; height: 15px; }
+.yot-chip .yot-tile img { width: 17px; height: 17px; }
+.yot-chip .yot-tile.yot-round { border-radius: 50%; }
+.yot-chip.yot-off { background: none; }
+.yot-chip.yot-off > strong, .yot-chip.yot-off .yot-tile { color: var(--text-3); }
+.yot-chip.yot-off .yot-tile img { opacity: .5; }
+.yot-chip.yot-ghost { position: fixed; z-index: 90; max-width: none; border-color: var(--success-fg); box-shadow: 0 14px 34px rgb(0 0 0 / .55); pointer-events: none; }
+.yot-switch { position: relative; width: 32px; height: 19px; flex: none; margin-left: 4px; padding: 0; border: 1px solid var(--border-4); border-radius: var(--r-pill); background: var(--bg-5); }
+.yot-switch::before { content: ''; position: absolute; inset: -11px -5px; }
+.yot-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: var(--text-3); transition: transform .15s; }
+.yot-switch[aria-checked="true"] { border-color: var(--action-bg); background: var(--action-bg); }
+.yot-switch[aria-checked="true"]::after { background: var(--action-fg); transform: translateX(13px); }
+.yot-drop { display: grid; place-items: center; width: 26px; height: 30px; flex: none; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-3); }
+.yot-drop:hover { background: var(--danger-bg); color: var(--danger-fg); }
+.yot-scrim .yot-drop svg.lucide { width: 14px; height: 14px; }
+.yot-none { align-self: center; margin: 0; color: var(--text-3); }
+.yot-slot { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 10px; min-width: 0; padding: 14px; border: 1.5px dashed var(--border-4); border-radius: var(--r-xl); background: none; text-align: left; transition: border-color .12s, background-color .12s; }
+.yot-slot:hover { border-color: var(--text-3); background: var(--bg-3); }
+.yot-slot .yot-tile { border-color: var(--action-bg); background: var(--action-bg); color: var(--action-fg); }
+
+/* add more: search, switch, categories */
+.yot-tools { display: grid; grid-template: "title search" auto "seg cats" auto / auto minmax(0, 1fr); align-items: center; gap: 12px 16px; flex: none; padding: 18px 24px 10px; }
+.yot-tools h3 { grid-area: title; }
+.yot-search { display: flex; grid-area: search; align-items: center; gap: 10px; height: 42px; padding: 0 4px 0 14px; border: 1px solid var(--field-border); border-radius: var(--r-lg); background: var(--field-bg); color: var(--text-3); }
+.yot-search:hover { border-color: var(--field-border-hover); }
+.yot-search:focus-within { border-color: var(--field-border-focus); }
+.yot-search input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: var(--text-1); font: 15px var(--font-ui); }
+.yot-search input::placeholder { color: var(--field-placeholder); }
+.yot-search .yot-x { width: 34px; height: 34px; }
+.yot-seg { display: inline-flex; gap: 2px; flex: none; padding: 3px; border: 1px solid var(--border-2); border-radius: var(--r-lg); background: var(--bg-inset); }
+.yot-tools .yot-seg { grid-area: seg; }
+.yot-seg button { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 13px; border: 0; border-radius: 9px; background: none; color: var(--text-3); font: 500 14px/1 var(--font-ui); }
+.yot-seg button:hover { color: var(--text-1); }
+.yot-seg button[aria-pressed="true"] { background: var(--bg-5); color: var(--text-1); }
+.yot-seg small { color: var(--text-3); font-size: 12px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.yot-cats { display: flex; grid-area: cats; gap: 2px; min-width: 0; padding: 3px; overflow-x: auto; scrollbar-width: none; }
+.yot-cats::-webkit-scrollbar { display: none; }
+.yot-cat { height: 32px; padding: 0 12px; flex: none; border: 0; border-radius: var(--r-pill); background: none; color: var(--text-3); font: 13.5px/1 var(--font-ui); }
+.yot-cat:hover { color: var(--text-1); }
+.yot-cat[aria-pressed="true"] { background: var(--bg-5); color: var(--text-1); }
+
+/* the borderless list */
+.yot-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 14px 24px; scrollbar-width: thin; scrollbar-color: var(--border-3) transparent; }
+.yot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 8px; margin: 0; padding: 0; list-style: none; }
+.yot-item { display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 78px; margin: 0; padding: 10px; border-radius: var(--r-lg); transition: background-color .12s; }
+.yot-item:hover { background: var(--bg-2); }
+.yot-item > .yot-text { flex: 1; }
+.yot-item > :is(.yot-tile, .yot-text) { transition: opacity .2s; }
+.yot-item.yot-gone > :is(.yot-tile, .yot-text) { opacity: .45; }
+.yot-tile { display: grid; place-items: center; width: 40px; height: 40px; flex: none; overflow: hidden; border: 1px solid var(--border-2); border-radius: var(--r-lg); background: var(--bg-3); color: var(--text-1); font: 600 16px/1 var(--font-ui); }
+.yot-tile svg:not(.lucide) { width: 20px; height: 20px; }
+.yot-scrim .yot-tile svg.lucide { width: 19px; height: 19px; }
+.yot-tile img { width: 23px; height: 23px; border-radius: 5px; object-fit: contain; }
+.yot-text { display: block; min-width: 0; }
+.yot-text strong { display: block; overflow: hidden; color: var(--text-1); font: 500 14.5px/1.35 var(--font-ui); text-overflow: ellipsis; white-space: nowrap; }
+.yot-text span { display: -webkit-box; margin-top: 1px; overflow: hidden; color: var(--text-3); font-size: 13px; line-height: 1.4; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.yot-add { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 32px; flex: none; padding: 0 12px 0 9px; border: 1px solid var(--border-3); border-radius: var(--r-pill); background: none; color: var(--text-1); font: 500 13px/1 var(--font-ui); transition: background-color .12s, color .12s; }
+.yot-add:hover { border-color: var(--action-bg); background: var(--action-bg); color: var(--action-fg); }
+.yot-scrim .yot-add svg.lucide { width: 14px; height: 14px; stroke-width: 2.2; }
+.yot-scrim .yot-add[aria-disabled="true"] { padding: 0 4px; border-color: transparent; background: none; color: var(--success-fg); cursor: default; }
+
+.yot-empty { display: grid; justify-items: center; gap: 6px; padding: 44px 16px; text-align: center; }
+.yot-empty strong { color: var(--text-1); font-size: 16px; font-weight: 500; }
+.yot-empty p { margin: 0; color: var(--text-3); }
+.yot-empty div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+
+/* add your own */
+.yot-form { display: flex; flex: 1; flex-direction: column; min-height: 0; margin: 0; border-top: 1px solid var(--border-2); }
+.yot-fields { flex: 1; min-height: 0; overflow-y: auto; padding: 24px; scrollbar-width: thin; scrollbar-color: var(--border-3) transparent; }
+.yot-fields > div { display: grid; gap: 20px; width: min(580px, 100%); margin: 0 auto; }
+.yot-kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.yot-kind { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--border-2); border-radius: var(--r-xl); background: var(--bg-2); text-align: left; }
+.yot-kind:hover { border-color: var(--border-4); }
+.yot-kind[aria-pressed="true"] { border-color: var(--text-1); background: var(--bg-3); }
+.yot-field { display: grid; gap: 7px; }
+.yot-field > span { color: var(--text-1); font-weight: 500; }
+.yot-field :is(input, textarea) { width: 100%; padding: 11px 14px; border: 1px solid var(--field-border); border-radius: var(--r-lg); outline: 0; background: var(--field-bg); color: var(--text-1); font: 15px/1.5 var(--font-ui); resize: vertical; }
+.yot-field :is(input, textarea)::placeholder { color: var(--text-4); }
+.yot-field :is(input, textarea):hover { border-color: var(--field-border-hover); }
+.yot-field :is(input, textarea):focus { border-color: var(--text-3); }
+.yot-field small { color: var(--text-3); font-size: 13px; }
+.yot-field.yot-bad :is(input, textarea) { border-color: var(--danger-fg); }
+.yot-field.yot-bad small { color: var(--danger-fg); }
+.yot-found { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--success-border); border-radius: var(--r-xl); background: var(--success-bg); }
+.yot-foot { display: flex; justify-content: flex-end; gap: 8px; flex: none; padding: 14px 24px; border-top: 1px solid var(--border-1); }
+
+@media (max-width: 960px) {
+  .yot-scrim { padding: 16px; }
+  .yot-shelf { grid-template-columns: minmax(0, 1fr) 176px; }
+  .yot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-height: 720px) {
+  .yot-scrim { padding-block: 16px; }
+  .yot-head { padding-block: 16px 10px; }
+  .yot-chips { height: 98px; }
+  .yot-slot { justify-content: center; }
+  .yot-slot .yot-tile { display: none; }
+}
+@media (max-width: 640px) {
+  .yot-scrim { padding: 0; }
+  .yot-modal { height: 100%; border: 0; border-radius: 0; }
+  .yot-head { padding: 16px 16px 10px; }
+  .yot-heading h2 { font-size: 20px; }
+  .yot-heading p { font-size: 13px; }
+  .yot-band { padding: 0 16px 14px; }
+  .yot-bandtop { height: 28px; margin-bottom: 6px; }
+  .yot-shelf { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .yot-chips { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, 42px); grid-auto-columns: max-content; height: auto; margin: -3px -16px; padding: 3px 16px; overflow: auto hidden; scrollbar-width: none; }
+  .yot-chips::-webkit-scrollbar { display: none; }
+  .yot-none { grid-row: 1 / -1; width: calc(100vw - 32px); }
+  .yot-drop { width: 32px; height: 38px; }
+  .yot-slot { flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; padding: 9px 12px; }
+  .yot-slot .yot-tile { display: grid; width: 34px; height: 34px; }
+  .yot-note { position: absolute; z-index: 2; right: 16px; bottom: 16px; left: 16px; min-height: 48px; padding: 8px 10px 8px 14px; border: 1px solid var(--border-4); border-radius: var(--r-xl); background: var(--bg-4); box-shadow: 0 12px 32px rgb(0 0 0 / .5); }
+  .yot-note span { flex: 1; }
+  .yot-tools { grid-template: "title seg" auto "search search" auto "cats cats" auto / minmax(0, 1fr) auto; gap: 10px; padding: 12px 16px 4px; }
+  .yot-search input, .yot-field :is(input, textarea) { font-size: 16px; }
+  .yot-cats { margin: 0 -16px; padding: 3px 12px; }
+  .yot-scroll { padding: 4px 6px 76px; }
+  .yot-grid { grid-template-columns: minmax(0, 1fr); }
+  .yot-item { min-height: 68px; }
+  .yot-add { height: 38px; }
+  .yot-fields { padding: 18px 16px; }
+  .yot-kind { flex-direction: column; align-items: flex-start; }
+  .yot-foot { padding: 12px 16px; }
+  .yot-foot .yot-btn { height: 42px; }
+  .yot-foot .yot-primary { flex: 1; }
+}
+/* too short for a fixed band: the whole window scrolls */
+@media (max-height: 540px) {
+  .yot-modal { overflow-y: auto; }
+  .yot-scroll { flex: none; overflow: visible; }
+  .yot-note { position: fixed; z-index: 2; right: 24px; bottom: 24px; left: auto; padding: 8px 12px; border: 1px solid var(--border-4); border-radius: var(--r-xl); background: var(--bg-4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yot-scrim, .yot-modal { animation: none; }
+  .yot-switch::after { transition: none; }
+}

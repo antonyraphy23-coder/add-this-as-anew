@@ -6,7 +6,7 @@ import "@/components/canvas/n_x1dzl8vkr1/shafts.css";
 
 const TAGLINE = "If you can imagine it, you can build it.";
 
-// Splash (held): the orange fire, the mark on the centre, the tagline under it, the orbit loader at the bottom.
+// Splash (held): the orange fire, the mark on the centre, the tagline under it.
 export default function Screen() {
   return (
     <div className="shafts-mono-take">
@@ -20,17 +20,6 @@ export default function Screen() {
           </span>
         ))}
       </p>
-      <div className="shafts-mono__orbit" role="progressbar" aria-label="Starting OriginKit">
-        <svg className="shafts-mono__ring" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-          <circle className="is-track" cx="9" cy="9" r="7.5" />
-          <circle className="is-arc" cx="9" cy="9" r="7.5" />
-          <circle className="is-done" cx="9" cy="9" r="7.5" />
-        </svg>
-        <span className="shafts-mono__labels" aria-hidden="true">
-          <span className="is-start">Starting up</span>
-          <span className="is-ready">Ready</span>
-        </span>
-      </div>
     </div>
   );
 }

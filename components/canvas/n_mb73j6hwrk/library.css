@@ -1,0 +1,227 @@
+/* Pick several: a wall of logo tiles with a tray that collects the picks. Colours, corners and type come from the app's tokens. */
+.mpk-scrim { --edge: inset 0 0 0 1px rgb(255 255 255 / .18); --focus: var(--text-3); --soft: cubic-bezier(.22, 1, .36, 1); position: fixed; inset: 0; z-index: 80; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; padding: 24px; background: rgb(0 0 0 / .6);
+  color: var(--text-2); font: 13.5px/20px var(--font-ui); font-feature-settings: normal; letter-spacing: -.15px; animation: mpk-fade .15s ease-out; }
+.mpk-scrim *, .mpk-scrim *::before, .mpk-scrim *::after { box-sizing: border-box; }
+.mpk-scrim button { cursor: pointer; }
+.mpk-scrim svg.lucide { width: 16px; height: 16px; flex: none; stroke-width: 1.6; }
+.mpk-scrim :is(button, a):focus-visible { outline: 1px solid var(--focus); outline-offset: 2px; }
+@keyframes mpk-fade { from { opacity: 0; } }
+@keyframes mpk-rise { from { opacity: 0; transform: scale(.96); } }
+@keyframes mpk-pop { from { opacity: 0; transform: scale(.6); } }
+
+.mpk-modal { position: relative; display: flex; flex-direction: column; width: min(960px, 100%); height: min(720px, 100%); min-height: 0; overflow: hidden; outline: 0;
+  border-radius: var(--r-2xl); background: var(--surface-overlay); box-shadow: 0 32px 90px rgb(0 0 0 / .6); animation: mpk-rise .25s var(--soft); }
+.mpk-modal::after { content: ''; position: absolute; inset: 0; z-index: 5; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--border-3); pointer-events: none; }
+
+/* header */
+.mpk-head { display: flex; align-items: flex-start; gap: 8px; padding: 20px 20px 0 24px; }
+.mpk-heading { flex: 1; min-width: 0; }
+.mpk-heading h2 { margin: 0; color: var(--text-1); font: 500 24px/30px var(--font-ui); letter-spacing: -.4px; }
+.mpk-heading p { margin: 2px 0 0; color: var(--text-3); font-size: 13.5px; line-height: 20px; }
+.mpk-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 30px; padding: 0 12px; flex: none; border: 0; border-radius: var(--r-md);
+  background: none; box-shadow: var(--edge); color: var(--text-1); font: 500 13.5px/18px var(--font-ui); letter-spacing: inherit; white-space: nowrap; transition: background-color .15s, box-shadow .15s, color .15s; }
+.mpk-btn:hover { background: var(--bg-4); }
+.mpk-btn.mpk-primary { background: var(--bg-5); }
+.mpk-btn.mpk-primary:hover { background: var(--bg-6); }
+.mpk-btn.mpk-quiet { box-shadow: none; color: var(--text-2); }
+.mpk-btn.mpk-quiet:hover { background: var(--bg-4); color: var(--text-1); }
+.mpk-x { display: grid; place-items: center; width: 30px; height: 30px; flex: none; padding: 0; border: 0; border-radius: var(--r-md); background: none; color: var(--text-3); transition: background-color .15s, color .15s; }
+.mpk-x:hover { background: var(--bg-4); color: var(--text-1); }
+
+/* switch + search on one line, categories under */
+.mpk-tools { display: grid; gap: 10px; padding: 16px 24px 10px; }
+.mpk-find { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.mpk-search { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 2px 0 11px; border: 1px solid var(--border-3); border-radius: var(--r-md); background: var(--bg-1); color: var(--text-3); transition: border-color .15s; flex: 1; min-width: 0; }
+.mpk-search:focus-within { border-color: var(--border-4); }
+.mpk-search input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: var(--text-1); font: 13.5px/18px var(--font-ui); letter-spacing: inherit; text-overflow: ellipsis; }
+.mpk-search input::placeholder { color: var(--text-3); }
+.mpk-seg { display: inline-flex; flex: none; height: 36px; padding: 3px; border-radius: var(--r-lg); background: var(--bg-inset); box-shadow: inset 0 0 0 1px var(--border-3); }
+.mpk-seg button { display: inline-flex; flex: 1; align-items: center; justify-content: center; gap: 6px; height: 30px; padding: 0 12px; border: 0; border-radius: 9px; background: none; color: var(--text-3); font: 500 13.5px/18px var(--font-ui); letter-spacing: inherit; white-space: nowrap; transition: background-color .15s, box-shadow .15s, color .15s; }
+.mpk-seg button:hover { color: var(--text-1); }
+.mpk-seg button[aria-pressed="true"] { background: var(--bg-5); box-shadow: inset 0 0 0 1px var(--border-4); color: var(--text-1); }
+.mpk-seg small, .mpk-cat small { color: var(--text-3); font-size: 12px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.mpk-filters { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.mpk-cats { display: flex; flex: 1; gap: 2px; min-width: 0; padding: 3px; margin-left: -3px; overflow-x: auto; scrollbar-width: none; }
+.mpk-cats::-webkit-scrollbar { display: none; }
+.mpk-cat { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; flex: none; border: 0; border-radius: var(--r-md); background: none; color: var(--text-2); font: 13.5px/18px var(--font-ui); letter-spacing: inherit; transition: background-color .15s, box-shadow .15s, color .15s; }
+.mpk-cat:hover { background: var(--bg-4); color: var(--text-1); }
+.mpk-cat[aria-pressed="true"] { background: var(--bg-5); box-shadow: var(--edge); color: var(--text-1); }
+.mpk-cat[aria-pressed="true"] small { color: var(--text-2); }
+
+/* the wall */
+.mpk-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 10px 24px 36px; scrollbar-width: thin; scrollbar-color: var(--border-3) transparent;
+  -webkit-mask-image: linear-gradient(transparent, #000 10px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(transparent, #000 10px, #000 calc(100% - 36px), transparent); }
+.mpk-wall { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.mpk-wall > li { min-width: 0; margin: 0; }
+.mpk-tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; height: 112px; padding: 10px 8px 11px; border: 0; border-radius: var(--r-lg);
+  background: var(--bg-1); box-shadow: inset 0 0 0 1px var(--border-1); color: var(--text-1); text-align: center; transition: background-color .15s, box-shadow .15s, color .15s; }
+.mpk-tile:hover { background: var(--bg-4); box-shadow: var(--edge); }
+.mpk-face { display: grid; flex: 1; place-items: center; width: 100%; min-height: 0; }
+.mpk-face > * { grid-area: 1 / 1; transition: opacity .12s; }
+.mpk-logo { display: grid; place-items: center; width: 32px; height: 32px; flex: none; color: var(--text-1); font: 500 20px/1 var(--font-ui); }
+.mpk-logo svg:not(.lucide) { width: 24px; height: 24px; }
+.mpk-scrim .mpk-logo svg.lucide { width: 22px; height: 22px; }
+.mpk-logo img { width: 26px; height: 26px; border-radius: 6px; object-fit: contain; }
+.mpk-about { display: -webkit-box; overflow: hidden; color: var(--text-2); font-size: 12px; line-height: 1.35; text-wrap: balance; opacity: 0; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
+.mpk-name { display: -webkit-box; flex: none; max-width: 100%; overflow: hidden; color: var(--text-1); font: 500 13px/16px var(--font-ui); letter-spacing: inherit; text-wrap: balance; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.mpk-tile:focus-visible .mpk-about { opacity: 1; }
+.mpk-tile:focus-visible .mpk-logo { opacity: 0; }
+@media (hover: hover) {
+  .mpk-tile:hover .mpk-about { opacity: 1; }
+  .mpk-tile:hover .mpk-logo { opacity: 0; }
+}
+.mpk-tile[aria-pressed="true"] { background: var(--bg-5); box-shadow: inset 0 0 0 1px var(--action-bg); }
+.mpk-tick { position: absolute; top: 8px; right: 8px; z-index: 1; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--action-bg); color: var(--action-fg); animation: mpk-pop .18s var(--soft); }
+.mpk-scrim .mpk-tick svg.lucide { width: 12px; height: 12px; stroke-width: 2.4; }
+.mpk-tile[aria-pressed="true"] .mpk-about { padding: 0 16px; }
+.mpk-tile.mpk-has { background: none; }
+.mpk-tile.mpk-has:hover { background: var(--bg-4); }
+.mpk-tile.mpk-has .mpk-name { -webkit-line-clamp: 1; }
+.mpk-got { display: inline-flex; align-items: center; gap: 4px; flex: none; margin-top: -3px; color: var(--success-fg); font-size: 12px; line-height: 1.2; }
+.mpk-scrim .mpk-got svg.lucide { width: 12px; height: 12px; stroke-width: 2; }
+.mpk-tile.mpk-own { border: 1px dashed var(--border-4); background: none; box-shadow: none; transition: border-color .15s; }
+.mpk-tile.mpk-own:hover { border-color: var(--text-3); }
+
+/* the tray */
+.mpk-tray { display: grid; grid-template-rows: 0fr; flex: none; transition: grid-template-rows .2s var(--soft); }
+.mpk-tray.mpk-up { grid-template-rows: 1fr; border-top: 1px solid var(--border-2); }
+.mpk-tray > div { min-height: 0; overflow: hidden; }
+.mpk-last { display: none; margin: 0; padding: 12px 16px 0; color: var(--text-2); font-size: 13px; }
+.mpk-last strong { color: var(--text-1); font-weight: 500; }
+.mpk-bar { display: flex; align-items: center; gap: 8px; padding: 12px 24px; }
+.mpk-picks { display: flex; flex: 1; gap: 6px; min-width: 0; margin: 0 0 0 -4px; padding: 4px; overflow-x: auto; list-style: none; scrollbar-width: none; }
+.mpk-picks::-webkit-scrollbar { display: none; }
+.mpk-picks li { flex: none; margin: 0; animation: mpk-pop .18s cubic-bezier(.2, .8, .2, 1); }
+.mpk-pick { position: relative; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; overflow: hidden; border: 0; border-radius: var(--r-md); background: var(--bg-5); box-shadow: var(--edge); color: var(--text-1); transition: background-color .15s; }
+.mpk-pick:hover { background: var(--bg-6); }
+.mpk-pick > * { grid-area: 1 / 1; }
+.mpk-pick > svg.lucide { opacity: 0; }
+.mpk-pick:is(:hover, :focus-visible) > svg.lucide { opacity: 1; }
+.mpk-pick:is(:hover, :focus-visible) .mpk-logo { opacity: .12; }
+.mpk-small { width: 20px; height: 20px; font-size: 14px; }
+.mpk-small svg:not(.lucide) { width: 17px; height: 17px; }
+.mpk-scrim .mpk-small svg.lucide { width: 16px; height: 16px; }
+.mpk-small img { width: 18px; height: 18px; border-radius: 4px; }
+.mpk-bar .mpk-action { min-width: 88px; font-variant-numeric: tabular-nums; }
+
+/* what was added */
+.mpk-done { display: grid; flex: 1; min-height: 0; padding: 32px 24px; overflow-y: auto; animation: mpk-fade .2s ease-out; }
+.mpk-done > div { display: grid; justify-items: center; width: min(640px, 100%); margin: auto; text-align: center; }
+.mpk-ok { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--success-bg); color: var(--success-fg); animation: mpk-pop .2s var(--soft); }
+.mpk-scrim .mpk-ok svg.lucide { width: 18px; height: 18px; }
+.mpk-done h3 { margin: 14px 0 0; color: var(--text-1); font: 500 24px/30px var(--font-ui); letter-spacing: -.4px; }
+.mpk-done p { margin: 2px 0 0; color: var(--text-3); }
+.mpk-done ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.mpk-done li { display: flex; align-items: center; gap: 8px; max-width: 100%; margin: 0; padding: 8px 12px 8px 10px; border-radius: var(--r-lg); background: var(--bg-1); box-shadow: inset 0 0 0 1px var(--border-1); color: var(--text-1); text-align: left; }
+.mpk-done li small { color: var(--text-3); font-size: 12px; }
+.mpk-acts { display: flex; gap: 8px; margin-top: 24px; }
+
+/* yours: switch + remove */
+.mpk-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.mpk-rows > li { display: flex; align-items: center; gap: 10px; min-width: 0; margin: 0; padding: 12px; border-radius: var(--r-lg); background: var(--bg-1); box-shadow: inset 0 0 0 1px var(--border-1); }
+.mpk-rows > li.mpk-fresh { box-shadow: inset 0 0 0 1px var(--success-border); }
+.mpk-rows > li.mpk-off :is(.mpk-logo, strong) { color: var(--text-3); }
+.mpk-text { display: block; flex: 1; min-width: 0; }
+.mpk-text strong { display: block; min-width: 0; overflow: hidden; color: var(--text-1); font: 500 14px/19px var(--font-ui); letter-spacing: inherit; text-overflow: ellipsis; white-space: nowrap; }
+.mpk-text span { display: -webkit-box; margin-top: 1px; overflow: hidden; color: var(--text-3); font-size: 12.5px; line-height: 17.5px; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.mpk-remove { height: 28px; padding: 0 8px; flex: none; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-3); font: 12.5px/16px var(--font-ui); letter-spacing: inherit; transition: background-color .15s, color .15s; }
+.mpk-remove:hover { background: var(--danger-bg); color: var(--danger-fg); }
+.mpk-switch { position: relative; width: 28px; height: 16px; flex: none; padding: 0; border: 0; border-radius: var(--r-pill); background: #0A0A0A; box-shadow: inset 0 0 0 1px var(--border-4); transition: background-color .08s, box-shadow .08s; }
+.mpk-switch::before { content: ''; position: absolute; inset: -12px -6px; }
+.mpk-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--text-4); transition: transform .18s var(--soft), background-color .08s; }
+.mpk-switch[aria-checked="true"] { background: var(--action-bg); box-shadow: none; }
+.mpk-switch[aria-checked="true"]::after { background: var(--action-fg); transform: translateX(12px) scale(1.08); }
+
+.mpk-empty { display: grid; justify-items: center; gap: 6px; padding: 72px 16px; text-align: center; }
+.mpk-empty strong { color: var(--text-1); font-size: 13.5px; font-weight: 500; overflow-wrap: anywhere; }
+.mpk-empty p { margin: 0; color: var(--text-3); }
+.mpk-empty div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+
+/* removed + undo, sits just above the tray */
+.mpk-say { position: relative; z-index: 2; flex: none; height: 0; }
+.mpk-toast { position: absolute; bottom: 16px; left: 50%; z-index: 4; display: flex; align-items: center; gap: 8px; width: max-content; max-width: min(420px, calc(100% - 32px)); min-height: 44px; padding: 8px 12px; border-radius: var(--r-xl);
+  background: var(--bg-3); box-shadow: var(--edge), 0 12px 32px rgb(0 0 0 / .5); color: var(--text-1); font-size: 13px; line-height: 18px; white-space: nowrap; transform: translateX(-50%); animation: mpk-fade .15s ease-out; }
+.mpk-toast span { overflow: hidden; text-overflow: ellipsis; }
+.mpk-toast button { height: 28px; margin-right: -4px; padding: 0 10px; border: 0; border-radius: var(--r-sm); background: var(--bg-5); box-shadow: var(--edge); color: var(--text-1); font: 500 12.5px/16px var(--font-ui); letter-spacing: inherit; transition: background-color .15s; }
+.mpk-toast button:hover { background: var(--bg-6); }
+
+/* add your own */
+.mpk-form { display: flex; flex: 1; flex-direction: column; min-height: 0; margin-top: 16px; border-top: 1px solid var(--border-2); }
+.mpk-fields { flex: 1; min-height: 0; overflow-y: auto; padding: 24px; scrollbar-width: thin; scrollbar-color: var(--border-3) transparent; }
+.mpk-fields > div { display: grid; gap: 16px; width: min(520px, 100%); margin: 0 auto; }
+.mpk-kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mpk-kind { display: flex; align-items: center; gap: 10px; padding: 12px; border: 0; border-radius: var(--r-lg); background: none; box-shadow: var(--edge); text-align: left; transition: background-color .15s, box-shadow .15s, color .15s; }
+.mpk-kind:hover { background: var(--bg-4); }
+.mpk-kind[aria-pressed="true"] { background: var(--bg-5); }
+.mpk-kind:is(:hover, [aria-pressed="true"]) .mpk-text span { color: var(--text-2); }
+.mpk-field { display: grid; align-content: start; gap: 6px; min-width: 0; }
+.mpk-field > span { color: var(--text-3); font-size: 12px; line-height: 16px; }
+.mpk-label { display: flex; align-items: center; gap: 4px; color: var(--text-3); font-size: 12px; line-height: 16px; }
+.mpk-info { position: relative; display: grid; place-items: center; width: 16px; height: 16px; flex: none; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--text-3); }
+.mpk-info::before { content: ''; position: absolute; inset: -4px; }
+.mpk-info:is(:hover, :focus) { color: var(--text-1); }
+.mpk-scrim .mpk-info svg.lucide { width: 13px; height: 13px; }
+.mpk-tip { position: absolute; top: calc(100% + 6px); left: -8px; z-index: 6; width: max-content; max-width: 256px; }
+.mpk-info:is(:hover, :focus) .mpk-tip { opacity: 1; transform: none; transition-delay: .08s; }
+.mpk-field input, .mpk-field textarea { width: 100%; padding: 7px 12px; border: 1px solid var(--border-3); border-radius: var(--r-lg); outline: 0; background: var(--bg-1); color: var(--text-1); font: 13.5px/20px var(--font-ui); letter-spacing: inherit; resize: vertical; transition: border-color .15s; }
+.mpk-field :is(input, textarea)::placeholder { color: var(--text-3); }
+.mpk-field :is(input, textarea):focus { border-color: var(--border-4); }
+.mpk-field small { color: var(--text-3); font-size: 12px; line-height: 16px; }
+.mpk-field.mpk-bad :is(input, textarea) { border-color: var(--danger-fg); }
+.mpk-field.mpk-bad small { color: var(--danger-fg); }
+.mpk-found { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--r-lg); background: var(--success-bg); }
+.mpk-foot { display: flex; flex: none; justify-content: flex-end; gap: 8px; padding: 12px 24px; border-top: 1px solid var(--border-2); }
+
+/* hover hints: a short name under its control, 200ms in and gone at once */
+.mpk-tip, .mpk-scrim [data-tip]::after { padding: 5px 8px; border-radius: var(--r-md); background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--border-3), 0 6px 16px rgb(0 0 0 / .4); color: var(--text-1); font: 500 12px/16px var(--font-ui); letter-spacing: -.15px; text-align: left; white-space: normal;
+  opacity: 0; transform: scale(.98); transition: opacity .15s ease-out, transform .15s ease-out; pointer-events: none; }
+.mpk-scrim [data-tip] { position: relative; }
+.mpk-scrim [data-tip]::after { content: attr(data-tip); position: absolute; top: calc(100% + 6px); right: 0; z-index: 6; white-space: nowrap; }
+.mpk-scrim [data-tip]:is(:hover, :focus-visible)::after { opacity: 1; transform: none; transition-delay: .2s; }
+.mpk-btn:has(> svg) { padding-left: 10px; }
+.mpk-btn:has(> :is(.lucide-arrow-right, .lucide-chevron-down)) { padding: 0 10px 0 12px; }
+.mpk-btn > svg.lucide { color: var(--text-2); transition: color .15s; }
+.mpk-btn:hover > svg.lucide { color: var(--text-1); }
+.mpk-btn.mpk-action, .mpk-btn.mpk-action:hover > svg.lucide, .mpk-btn.mpk-action > svg.lucide { color: var(--action-fg); }
+.mpk-btn.mpk-action { background: var(--action-bg); box-shadow: none; }
+.mpk-btn.mpk-action:hover { background: var(--action-bg-hover); }
+
+/* no hover on touch: the tray says what the latest pick does */
+@media (hover: none) {
+  .mpk-last { display: block; }
+}
+@media (max-width: 860px) {
+  .mpk-scrim { padding: 16px; }
+  .mpk-wall { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .mpk-rows { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .mpk-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mpk-find { flex-wrap: wrap; }
+  .mpk-find .mpk-seg { width: 100%; }
+  .mpk-find .mpk-seg button { flex: 1; }
+  .mpk-search { flex: 1 0 100%; }
+}
+@media (max-width: 600px) {
+  .mpk-scrim { padding: 0; }
+  .mpk-modal { height: 100%; border: 0; border-radius: 0; }
+  .mpk-head { flex-wrap: wrap; padding: 16px 16px 0; }
+  .mpk-heading { flex: 1 1 calc(100% - 100px); }
+  .mpk-head .mpk-btn { order: 3; width: 100%; height: 42px; }
+  .mpk-tools { padding: 12px 16px 8px; }
+  .mpk-search input, .mpk-field input, .mpk-field textarea { font-size: 16px; }
+  .mpk-scroll { padding: 10px 16px 36px; }
+  .mpk-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mpk-tile { height: 112px; padding: 8px 6px 10px; }
+  .mpk-about { font-size: 11.5px; line-height: 1.3; }
+  .mpk-bar { padding: 10px 16px; }
+  .mpk-fields { padding: 18px 16px; }
+  .mpk-kind { flex-direction: column; align-items: flex-start; }
+  .mpk-foot { padding: 12px 16px; }
+  .mpk-foot .mpk-btn { height: 42px; }
+  .mpk-foot .mpk-primary { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mpk-scrim, .mpk-modal, .mpk-toast, .mpk-tick, .mpk-ok, .mpk-done, .mpk-picks li { animation: none; }
+  .mpk-tray, .mpk-switch::after, .mpk-face > * { transition: none; }
+}

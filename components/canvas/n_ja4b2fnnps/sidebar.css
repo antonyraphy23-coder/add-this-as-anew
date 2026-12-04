@@ -1,0 +1,218 @@
+/* Sidebar and shelves: the MCPs & skills modal. What you have is on the left, the library on the right.
+   Colours, corners and type come from the app's tokens. */
+/* DESIGN.md, "Words and glyphs": Inter 4.1 from rsms.me, never the Google Fonts build */
+@font-face { font-family: InterVariable; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/fonts/InterVariable.woff2') format('woff2'); }
+.mcn-scrim { --font-ui: InterVariable, Inter, ui-sans-serif, system-ui, sans-serif; --edge: inset 0 0 0 1px rgb(255 255 255 / .18); --focus: var(--text-3); --soft: cubic-bezier(.22, 1, .36, 1); position: fixed; inset: 0; z-index: 80; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; padding: 24px; background: rgb(0 0 0 / .6);
+  color: var(--text-2); font: 13.5px/20px var(--font-ui); font-feature-settings: normal; letter-spacing: -.15px; animation: mcn-fade .15s ease-out; }
+.mcn-scrim *, .mcn-scrim *::before, .mcn-scrim *::after { box-sizing: border-box; }
+.mcn-scrim button { cursor: pointer; }
+.mcn-scrim :is(h2, h3, h4, p, ul) { margin: 0; padding: 0; list-style: none; }
+.mcn-scrim svg.lucide { width: 16px; height: 16px; flex: none; stroke-width: 1.6; }
+.mcn-scrim button:focus-visible { outline: 1px solid var(--focus); outline-offset: 2px; }
+@keyframes mcn-fade { from { opacity: 0; } }
+@keyframes mcn-rise { from { opacity: 0; transform: scale(.96); } }
+
+/* controls */
+.mcn-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 30px; padding: 0 12px; flex: none; border: 0; border-radius: var(--r-md);
+  background: none; box-shadow: var(--edge); color: var(--text-1); font: 500 13.5px/18px var(--font-ui); letter-spacing: inherit; white-space: nowrap; transition: background-color .15s, box-shadow .15s, color .15s; }
+.mcn-btn:hover { background: var(--bg-4); }
+.mcn-btn.mcn-primary { background: var(--bg-5); }
+.mcn-btn.mcn-primary:hover { background: var(--bg-6); }
+.mcn-btn.mcn-quiet { box-shadow: none; color: var(--text-2); }
+.mcn-btn.mcn-quiet:hover { background: var(--bg-4); color: var(--text-1); }
+.mcn-x { display: grid; place-items: center; width: 30px; height: 30px; flex: none; padding: 0; border: 0; border-radius: var(--r-md); background: none; color: var(--text-3); transition: background-color .15s, color .15s; }
+.mcn-x:hover { background: var(--bg-4); color: var(--text-1); }
+.mcn-seg { display: inline-flex; flex: none; height: 32px; padding: 3px; border-radius: var(--r-lg); background: var(--bg-inset); box-shadow: inset 0 0 0 1px var(--border-3); }
+.mcn-seg button { display: inline-flex; flex: 1; align-items: center; justify-content: center; gap: 6px; height: 26px; padding: 0 12px; border: 0; border-radius: 9px; background: none; color: var(--text-3); font: 500 13.5px/18px var(--font-ui); letter-spacing: inherit; white-space: nowrap; transition: background-color .15s, box-shadow .15s, color .15s; }
+.mcn-seg button:hover { color: var(--text-1); }
+.mcn-seg button[aria-pressed="true"] { background: var(--bg-5); box-shadow: inset 0 0 0 1px var(--border-4); color: var(--text-1); }
+.mcn-switch { position: relative; width: 28px; height: 16px; flex: none; padding: 0; border: 0; border-radius: var(--r-pill); background: #0A0A0A; box-shadow: inset 0 0 0 1px var(--border-4); transition: background-color .08s, box-shadow .08s; }
+.mcn-switch::before { content: ''; position: absolute; inset: -12px -6px; }
+.mcn-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--text-4); transition: transform .18s var(--soft), background-color .08s; }
+.mcn-switch[aria-checked="true"] { background: var(--action-bg); box-shadow: none; }
+.mcn-switch[aria-checked="true"]::after { background: var(--action-fg); transform: translateX(12px) scale(1.08); }
+
+/* logo + name, used by rows, cards and what the dialog found */
+.mcn-tile { display: grid; place-items: center; width: 32px; height: 32px; flex: none; overflow: hidden; border-radius: var(--r-sm); background: var(--bg-3); box-shadow: inset 0 0 0 1px var(--border-2); color: var(--text-1); font: 500 14px/1 var(--font-ui); }
+.mcn-tile svg:not(.lucide) { width: 17px; height: 17px; }
+.mcn-scrim .mcn-tile svg.lucide { width: 16px; height: 16px; }
+.mcn-tile img { width: 19px; height: 19px; border-radius: 4px; object-fit: contain; }
+.mcn-text { flex: 1; min-width: 0; }
+.mcn-text > * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mcn-text strong { color: var(--text-1); font-size: 14px; font-weight: 500; line-height: 19px; }
+.mcn-text strong small { margin-left: 8px; color: var(--success-fg); font-size: 12px; font-weight: 400; }
+.mcn-text span { color: var(--text-3); font-size: 12.5px; line-height: 17.5px; }
+
+.mcn-paste { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 2px; padding: 12px; border: 0; border-radius: var(--r-lg); background: var(--bg-1); box-shadow: inset 0 0 0 1px var(--border-1); color: var(--text-1); font: inherit; letter-spacing: inherit; text-align: left; transition: background-color .15s, box-shadow .15s, color .15s; }
+.mcn-empty { display: grid; justify-items: center; gap: 4px; padding: 40px 16px; text-align: center; }
+.mcn-empty strong { color: var(--text-1); font-size: 13.5px; font-weight: 500; overflow-wrap: anywhere; }
+.mcn-empty p { color: var(--text-3); }
+.mcn-empty div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+
+.mcn-toast { position: absolute; bottom: 16px; left: 50%; z-index: 4; display: flex; align-items: center; gap: 8px; width: max-content; max-width: min(420px, calc(100% - 32px)); min-height: 44px; padding: 8px 12px; border-radius: var(--r-xl);
+  background: var(--bg-3); box-shadow: var(--edge), 0 12px 32px rgb(0 0 0 / .5); color: var(--text-1); font-size: 13px; line-height: 18px; white-space: nowrap; transform: translateX(-50%); animation: mcn-fade .15s ease-out; }
+.mcn-toast span { overflow: hidden; text-overflow: ellipsis; }
+.mcn-toast svg.lucide { color: var(--success-fg); }
+.mcn-toast svg.mcn-alert { color: var(--danger-fg); }
+.mcn-toast button { height: 28px; margin-right: -4px; padding: 0 10px; border: 0; border-radius: var(--r-sm); background: var(--bg-5); box-shadow: var(--edge); color: var(--text-1); font: 500 12.5px/16px var(--font-ui); letter-spacing: inherit; transition: background-color .15s; }
+.mcn-toast button:hover { background: var(--bg-6); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mcn-scrim, .mcn-scrim *, .mcn-scrim *::after { animation: none !important; transition: none !important; }
+}
+
+/* frame: sidebar + main */
+.mcn-modal { position: relative; isolation: isolate; display: grid; grid-template: minmax(0, 1fr) / 236px minmax(0, 1fr); width: min(1080px, 100%); height: min(720px, 100%); min-height: 0; overflow: hidden;
+  border-radius: var(--r-2xl); background: var(--surface-overlay); box-shadow: 0 32px 90px rgb(0 0 0 / .6); animation: mcn-rise .25s var(--soft); }
+.mcn-modal::after { content: ''; position: absolute; inset: 0; z-index: 5; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--border-3); pointer-events: none; }
+.mcn-modal > [role="status"] { position: absolute; inset: auto 0 0; z-index: 3; }
+.mcn-side { display: flex; flex-direction: column; min-height: 0; padding: 20px 8px 8px; border-right: 1px solid var(--border-1); background: var(--bg-0); }
+.mcn-side h2 { margin: 0 10px 14px; color: var(--text-1); font: 500 15px/30px var(--font-ui); letter-spacing: inherit; }
+.mcn-side h3 { margin: 20px 10px 6px; color: var(--text-3); font: 500 12px/18px var(--font-ui); letter-spacing: inherit; }
+.mcn-side ul { display: grid; gap: 2px; }
+.mcn-side .mcn-mine { flex: 1; align-content: start; min-height: 0; margin: 0 -4px; padding: 2px 4px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--border-3) transparent; }
+.mcn-side li button { display: flex; align-items: center; gap: 10px; width: 100%; height: 34px; padding: 0 10px; border: 0; border-radius: var(--r-md); background: none; color: var(--text-2); font: 14px/18px var(--font-ui); letter-spacing: inherit; text-align: left; transition: background-color .15s, color .15s; }
+.mcn-side li button > svg.lucide { color: var(--text-3); }
+.mcn-side li button:is(:hover, [aria-current]) > svg.lucide { color: var(--text-1); }
+.mcn-side li button:hover { background: var(--bg-2); color: var(--text-1); }
+.mcn-side li button[aria-current] { background: var(--bg-3); color: var(--text-1); font-weight: 500; }
+.mcn-side li button > span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mcn-side li small { color: var(--text-3); font-size: 12px; font-weight: 400; }
+.mcn-side li small.mcn-amber { color: var(--warning-fg); }
+.mcn-side .mcn-tile { width: 20px; height: 20px; border-radius: 4px; background: none; box-shadow: none; font-size: 12px; }
+.mcn-side .mcn-tile :is(img, svg:not(.lucide), svg.lucide) { width: 16px; height: 16px; }
+.mcn-side .mcn-off .mcn-tile { color: var(--text-4); filter: grayscale(1) brightness(.7); }
+.mcn-side .mcn-fresh button { animation: mcn-new 2.4s ease-out; }
+@keyframes mcn-new { 0%, 40% { background-color: var(--success-bg); } }
+.mcn-side > p { margin: 0 10px; color: var(--text-3); font-size: 12px; line-height: 18px; }
+
+.mcn-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.mcn-head { display: flex; align-items: flex-start; gap: 8px; padding: 20px 16px 14px 24px; }
+.mcn-title { flex: 1; min-width: 0; }
+.mcn-title h3 { color: var(--text-1); font: 500 24px/30px var(--font-ui); letter-spacing: -.4px; }
+.mcn-title h3:focus { outline: none; }
+.mcn-title p { margin-top: 2px; color: var(--text-3); }
+.mcn-back { display: inline-flex; align-items: center; gap: 6px; height: 30px; margin: 0 0 0 -10px; padding: 0 12px 0 10px; border: 0; border-radius: var(--r-md); background: none; color: var(--text-2); font: 13.5px/18px var(--font-ui); letter-spacing: inherit; transition: background-color .15s, color .15s; }
+.mcn-back:hover { background: var(--bg-4); color: var(--text-1); }
+/* The search is only words until it's used. Its slot keeps the full width, so nothing beside it moves as it grows. */
+.mcn-slot { display: flex; justify-content: flex-end; width: 240px; height: 32px; padding-right: 8px; flex: none; }
+.mcn-search { display: flex; align-items: center; gap: 8px; min-width: 100px; max-width: 100%; height: 100%; padding: 0 10px; flex: none; border-radius: var(--r-md); background: transparent; color: var(--text-3); cursor: text; transition: min-width .22s var(--soft), background-color .15s, color .15s; }
+.mcn-search:hover { background: color-mix(in srgb, var(--bg-4) 55%, transparent); }
+.mcn-search:is(:focus-within, .mcn-filled) { min-width: 100%; background: var(--bg-4); }
+.mcn-search:focus-within { color: var(--text-1); }
+.mcn-search.mcn-keyed:has(input:focus) { outline: 1px solid var(--focus); outline-offset: 2px; }
+.mcn-search.mcn-filled { padding-right: 1px; }
+.mcn-words { position: relative; flex: 1 0 auto; height: 100%; font: 13.5px/18px var(--font-ui); }
+.mcn-words::after { content: attr(data-words); display: block; padding-right: 2px; visibility: hidden; white-space: pre; pointer-events: none; }
+.mcn-search input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: var(--text-1); font: inherit; letter-spacing: inherit; text-overflow: ellipsis; }
+.mcn-search input::placeholder { color: var(--text-3); opacity: 1; }
+.mcn-search .mcn-x:hover { background: var(--bg-6); }
+.mcn-head > .mcn-x { margin: 1px 0 0; }
+.mcn-add { position: relative; flex: none; }
+.mcn-add > .mcn-btn { height: 32px; }
+.mcn-add > .mcn-btn[aria-expanded="true"] { background: var(--bg-6); }
+.mcn-menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 4; display: grid; gap: 2px; width: 264px; padding: 6px; border-radius: var(--r-xl); background: var(--bg-3); box-shadow: var(--edge), 0 16px 40px rgb(0 0 0 / .55); transform-origin: top right; animation: mcn-rise .15s var(--soft); }
+.mcn-menu button { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 0; border-radius: var(--r-md); background: none; color: var(--text-3); font: inherit; letter-spacing: inherit; text-align: left; transition: background-color .15s, color .15s; }
+.mcn-menu button:hover { background: var(--bg-5); color: var(--text-1); }
+.mcn-menu button:hover .mcn-text span { color: var(--text-2); }
+
+.mcn-tabs { display: flex; gap: 2px; padding: 0 24px 10px; }
+.mcn-tabs button { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; flex: none; border: 0; border-radius: var(--r-md); background: none; color: var(--text-2); font: 13.5px/18px var(--font-ui); letter-spacing: inherit; transition: background-color .15s, box-shadow .15s, color .15s; }
+.mcn-tabs button:hover { background: var(--bg-4); color: var(--text-1); }
+.mcn-tabs button[aria-pressed="true"] { background: var(--bg-5); box-shadow: var(--edge); color: var(--text-1); }
+
+/* shelves */
+.mcn-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 6px 24px 72px; scrollbar-width: thin; scrollbar-color: var(--border-3) transparent; }
+.mcn-shelf + .mcn-shelf { margin-top: 20px; }
+.mcn-shelf h4 { margin-bottom: 4px; color: var(--text-1); font: 500 15px/28px var(--font-ui); letter-spacing: inherit; }
+.mcn-shelf h4 button { display: inline-flex; align-items: center; gap: 4px; margin: 0 -8px; padding: 0 8px; border: 0; border-radius: var(--r-sm); background: none; color: inherit; font: inherit; letter-spacing: inherit; }
+.mcn-shelf h4 svg.lucide { color: var(--text-3); transition: transform .2s var(--soft); }
+.mcn-shelf h4 button:hover svg.lucide { color: var(--text-1); transform: translateX(3px); }
+.mcn-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 24px; }
+.mcn-grid li { display: flex; align-items: center; gap: 4px; min-width: 0; margin: 0 -10px; padding-right: 10px; border-radius: var(--r-lg); transition: background-color .15s; }
+.mcn-grid li:hover { background: var(--bg-4); }
+.mcn-grid li:hover .mcn-text span { color: var(--text-2); }
+.mcn-row { display: flex; flex: 1; align-items: center; gap: 12px; min-width: 0; min-height: 58px; padding: 10px 4px 10px 10px; border: 0; border-radius: var(--r-lg); background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; }
+.mcn-main .mcn-tile { background: var(--bg-4); box-shadow: inset 0 0 0 1px var(--border-3); }
+.mcn-main .mcn-tile :is(img, svg:not(.lucide)) { width: 18px; height: 18px; }
+.mcn-grid .mcn-text span { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.mcn-plus { display: grid; place-items: center; width: 30px; height: 30px; flex: none; padding: 0; border: 0; border-radius: var(--r-md); background: none; color: var(--text-2); transition: background-color .15s, color .15s; }
+button.mcn-plus:hover { background: var(--bg-6); color: var(--text-1); }
+.mcn-plus.mcn-done { color: var(--success-fg); }
+.mcn-scrim .mcn-plus.mcn-done svg.lucide { animation: mcn-pop .2s var(--soft); }
+.mcn-scrim svg.lucide.mcn-spin { color: var(--text-3); animation: mcn-turn .8s linear infinite; }
+@keyframes mcn-turn { to { transform: rotate(1turn); } }
+@keyframes mcn-pop { from { transform: scale(.4); opacity: 0; } }
+.mcn-grid .mcn-btn { height: 28px; padding: 0 10px; border-radius: var(--r-sm); font-size: 12.5px; line-height: 16px; }
+.mcn-grid .mcn-btn:hover { background: var(--bg-6); }
+.mcn-paste:hover { background: var(--bg-4); box-shadow: var(--edge); }
+
+/* one tool */
+.mcn-one { display: flex; align-items: center; gap: 14px; padding: 4px 0 20px; }
+.mcn-main .mcn-one .mcn-tile { width: 48px; height: 48px; border-radius: var(--r-lg); font-size: 20px; }
+.mcn-main .mcn-one .mcn-tile :is(img, svg) { width: 26px; height: 26px; }
+.mcn-facts { margin: 0 0 24px; border-radius: var(--r-xl); background: var(--bg-1); box-shadow: inset 0 0 0 1px var(--border-1); }
+.mcn-facts > div { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; padding: 8px 14px; }
+.mcn-facts > div + div { border-top: 1px solid var(--border-2); }
+.mcn-facts dt { color: var(--text-1); }
+.mcn-facts dd { display: flex; align-items: center; gap: 12px; min-width: 0; margin: 0; overflow-wrap: anywhere; color: var(--text-2); }
+.mcn-facts dd i { width: 6px; height: 6px; margin-right: -4px; flex: none; border-radius: 50%; background: var(--success-fg); }
+.mcn-facts dd i.mcn-amber { background: var(--warning-fg); }
+
+/* hover hints: a short name under its control, 200ms in and gone at once */
+.mcn-scrim [data-tip]::after { padding: 5px 8px; border-radius: var(--r-md); background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--border-3), 0 6px 16px rgb(0 0 0 / .4); color: var(--text-1); font: 500 12px/16px var(--font-ui); letter-spacing: -.15px; text-align: left; white-space: normal;
+  opacity: 0; transform: scale(.98); transition: opacity .15s ease-out, transform .15s ease-out; pointer-events: none; }
+.mcn-scrim [data-tip] { position: relative; }
+.mcn-scrim [data-tip]::after { content: attr(data-tip); position: absolute; top: calc(100% + 6px); right: 0; z-index: 6; white-space: nowrap; }
+.mcn-scrim [data-tip]:is(:hover, :focus-visible)::after { opacity: 1; transform: none; transition-delay: .2s; }
+.mcn-btn:has(> svg) { padding-left: 10px; }
+.mcn-btn:has(> :is(.lucide-arrow-right, .lucide-chevron-down)) { padding: 0 10px 0 12px; }
+.mcn-btn > svg.lucide { color: var(--text-2); transition: color .15s; }
+.mcn-btn:hover > svg.lucide { color: var(--text-1); }
+.mcn-btn.mcn-action, .mcn-btn.mcn-action:hover > svg.lucide, .mcn-btn.mcn-action > svg.lucide { color: var(--action-fg); }
+.mcn-btn.mcn-action { background: var(--action-bg); box-shadow: none; }
+.mcn-btn.mcn-action:hover { background: var(--action-bg-hover); }
+/* not filled in yet: grey with dimmed words, never faded. Pressing it still says what's missing */
+.mcn-btn.mcn-action.mcn-wait, .mcn-btn.mcn-action.mcn-wait:hover { background: var(--bg-5); color: var(--text-3); }
+
+@media (max-width: 860px) {
+  .mcn-scrim { padding: 0; }
+  .mcn-modal { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); height: 100%; border-radius: 0; box-shadow: none; }
+  .mcn-side { padding: 14px 16px 8px; }
+  .mcn-side h2 { margin: 0 0 10px; }
+  .mcn-side ul { display: flex; }
+  .mcn-side nav li { flex: 1; }
+  .mcn-side nav li button { justify-content: center; height: 40px; }
+  .mcn-side nav li button > span:nth-child(2) { flex: none; }
+  .mcn-side h3 { margin: 12px 0 4px; }
+  .mcn-side .mcn-mine { flex: none; margin: 0 -16px; padding: 2px 16px; overflow: auto hidden; scrollbar-width: none; }
+  .mcn-mine li { flex: none; }
+  .mcn-side .mcn-mine li button { height: 40px; }
+  .mcn-side > p { margin: 0; }
+  .mcn-close { position: absolute; top: 12px; right: 12px; z-index: 2; }
+  .mcn-head { flex-wrap: wrap; padding: 18px 16px 12px; }
+  .mcn-title { flex: 1 0 100%; }
+  /* the whole line is there to tap, its magnifier on the title's left edge */
+  .mcn-slot { flex: 1; width: auto; min-width: 0; height: 44px; }
+  .mcn-search, .mcn-search:is(:focus-within, .mcn-filled) { flex: 1; min-width: 0; max-width: none; margin-left: -10px; }
+  .mcn-words { flex: 1; min-width: 0; overflow: hidden; }
+  .mcn-words { font-size: 16px; }
+  .mcn-add > .mcn-btn { height: 44px; }
+  .mcn-tabs { padding: 0 16px 8px; }
+  .mcn-tabs button { height: 40px; }
+  .mcn-tabs button:first-child { margin-left: 0; }
+  .mcn-scroll { padding: 8px 16px 72px; }
+  .mcn-plus { width: 44px; height: 44px; }
+  .mcn-seg { height: 42px; }
+  .mcn-side { border: 0; }
+}
+@media (max-width: 640px) {
+  .mcn-grid { grid-template-columns: minmax(0, 1fr); }
+  .mcn-one { flex-wrap: wrap; }
+  .mcn-one .mcn-text { flex-basis: calc(100% - 82px); }
+  .mcn-one .mcn-text span { white-space: normal; }
+  .mcn-one .mcn-btn { flex: 1 0 100%; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mcn-scrim, .mcn-scrim *, .mcn-scrim *::after { animation: none !important; transition: none !important; }
+}

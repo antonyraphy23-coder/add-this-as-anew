@@ -237,6 +237,21 @@
         }
       ],
       "description": "Log in to OriginKit: the opening animation plays, then you log in, describe your idea and start creating your website with AI."
+    },
+    {
+      "id": "23f79eed-7505-40c6-a7e9-0cf00d4f36a2",
+      "path": "/mcps-skills",
+      "title": "MCPs & skills",
+      "sections": [
+        {
+          "id": "29651420-eb76-4729-b2a8-7d5ed3856b48",
+          "slug": "no-box",
+          "props": {},
+          "themeMatched": true,
+          "name": "No box"
+        }
+      ],
+      "description": "OriginKit's MCPs and skills: connect tools like Notion and Figma, and write, link or upload skills that teach the AI how you work."
     }
   ]
 }
